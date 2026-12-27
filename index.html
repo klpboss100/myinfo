@@ -176,8 +176,8 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
  header{grid-template-columns:minmax(0,1fr) auto;align-items:center}header .logo{display:flex}
  .compose,.tiles{display:none}
  header .search{display:none;grid-column:1/-1;order:3}header.find .search{display:block}
- #cats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 4px}
- #cats button{border:0;background:none;padding:2px 0;font-size:12px;border-radius:10px}
+ #cats{display:grid;grid-template-columns:repeat(6,1fr);gap:8px 4px}
+ #cats button{border:0;background:none;padding:2px 0;font-size:12px;line-height:1.3;border-radius:10px;display:flex;flex-direction:column;align-items:center}
  #cats .ic{margin:0 auto 4px;width:min(46px,100%);height:46px}
  #cats button[aria-pressed=true]{font-weight:700}#cats button[aria-pressed=true] .ic{outline:2px solid var(--c);outline-offset:1px}
  #tabs{position:fixed;z-index:10;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 0 calc(8px + env(safe-area-inset-bottom));align-items:end}
@@ -306,12 +306,12 @@ import{getAuth,inMemoryPersistence,initializeAuth,createUserWithEmailAndPassword
 import{getFirestore,getDocFromServer,getDocsFromServer,getDoc,collection,doc,onSnapshot,query,orderBy,limit,addDoc,setDoc,updateDoc,deleteDoc,arrayUnion,arrayRemove}from"./lib/firebase-firestore.js";
 // 분류: 그림, 글자 색, 바탕 색
 const SITE="사이트 추천";
-const CAT={AI:["🤖","#6d3fc0","#f0e9fc"],"여행":["✈️","#0b6b9c","#e2f2fb"],"건강":["🌿","#1c7441","#e3f5ea"],"사업":["📈","#a84a00","#ffeddc"],"상품":["🛍️","#a02a63","#fce6ef"],"공급처":["🏭","#6a5210","#f6efd6"],"바이어":["🤝","#0f6860","#dcf3ef"],[SITE]:["🔗","#565c6b","#eceef2"]};
+const CAT={AI:["🤖","#6d3fc0","#f0e9fc"],"여행":["✈️","#0b6b9c","#e2f2fb"],"건강":["🌿","#1c7441","#e3f5ea"],"사업":["📈","#a84a00","#ffeddc"],"상품":["🛍️","#a02a63","#fce6ef"],"공급처":["🏭","#6a5210","#f6efd6"],"바이어":["🤝","#0f6860","#dcf3ef"],"아이디어":["💡","#7a5200","#fff3c9"],"분류용 기록":["🗃️","#3f5170","#e4eaf4"],[SITE]:["🔗","#565c6b","#eceef2"]};
 const DREAM="이룸 리스트",DLOOK=["🌟","#7a5200","#fff3cf"];
 const PHOTO="사진첩",PLOOK=["📷","#1f5fa8","#e1edfb"];
 const CATS=Object.keys(CAT);
 // 메뉴에 마우스를 올리면 나오는 설명
-const TIP={"홈":"새 글과 최근 글을 한눈에 보기","전체":"올라온 글 모두 보기","추천글":"추천을 많이 받은 글 모아 보기",[PHOTO]:"제목과 사진만 간단히 올리기",[DREAM]:"이루고 싶은 것을 연도별로 적고 서로 보기",AI:"AI 정보 관련 추천","여행":"여행 정보 추천","건강":"건강 정보 추천","사업":"사업 정보 추천","상품":"상품 정보 추천","공급처":"공급처 추천","바이어":"바이어 추천",[SITE]:"유튜브 등 좋은 사이트를 제목과 링크로 추천"};
+const TIP={"홈":"새 글과 최근 글을 한눈에 보기","전체":"올라온 글 모두 보기","추천글":"추천을 많이 받은 글 모아 보기",[PHOTO]:"제목과 사진만 간단히 올리기",[DREAM]:"이루고 싶은 것을 연도별로 적고 서로 보기",AI:"AI 정보 관련 추천","여행":"여행 정보 추천","건강":"건강 정보 추천","사업":"사업 정보 추천","상품":"상품 정보 추천","공급처":"공급처 추천","바이어":"바이어 추천","아이디어":"떠오른 아이디어 나누기","분류용 기록":"분류해서 남겨둘 내용 기록하기",[SITE]:"유튜브 등 좋은 사이트를 제목과 링크로 추천"};
 // 없어진 분류(기타, 회사)의 글은 '사이트 추천'에 보여줍니다.
 const catOf=p=>p.cat===PHOTO||CAT[p.cat]?p.cat:SITE;
 const look=c=>c===DREAM?DLOOK:c===PHOTO?PLOOK:CAT[c]||CAT[SITE];
@@ -513,7 +513,7 @@ function render(){
   }
   else if(tab==="새 글")out=section("새로 올라온 글",unread,"새 글을 모두 읽었어요.");
   else if(tab==="추천글")out=section("추천 많은 순서",liked,"아직 추천받은 글이 없어요. 좋은 글에 👍를 눌러보세요.");
-  else out=section(look(tab)[0]+" "+tab+(tab===SITE?"":" 정보"),all.filter(p=>catOf(p)===tab),"아직 글이 없어요. 첫 정보를 올려보세요.");
+  else out=section(look(tab)[0]+" "+tab+([SITE,"아이디어","분류용 기록"].includes(tab)?"":" 정보"),all.filter(p=>catOf(p)===tab),"아직 글이 없어요. 첫 정보를 올려보세요.");
   const dream=tab===DREAM&&!q&&!author;$("#iroom").hidden=!dream;$("#main").hidden=dream;
   if(sel){const ok=new Set(shown.filter(mayDel).map(p=>p.id));if(!ok.size)sel=null;else sel.forEach(i=>ok.has(i)||sel.delete(i))}
   const li=out.findIndex(e=>e.matches(".list,.gallery"));
