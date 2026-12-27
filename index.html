@@ -69,11 +69,20 @@ header{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,270px);gap:
 .sub1{font-size:13px;color:#454d66;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .foot{grid-area:f;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 6px;font-size:12.5px;color:var(--sub)}.nums{display:flex;margin:0 -5px 0 auto}
 .post .mini{min-height:28px;padding:2px 5px;font-size:12.5px;text-decoration:none;display:inline-flex;align-items:center}
+.danger{background:#b3261e;border:0;color:#fff;font-weight:700;border-radius:9px;padding:7px 16px;min-height:38px}.danger:disabled{background:#c9cedb;color:#4b5268;cursor:default}
+#selbar{position:fixed;z-index:12;left:50%;transform:translateX(-50%);bottom:20px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #aab3c8;border-radius:14px;padding:9px 12px 9px 18px;box-shadow:0 8px 28px rgba(20,28,55,.2);max-width:calc(100vw - 16px);white-space:nowrap}#selbar b{margin-right:8px}#seldel{min-width:104px}
+.selon{position:relative}.selon>:not(.pickov){pointer-events:none}.pickov{position:absolute;inset:0;z-index:2;cursor:pointer;border-radius:12px;padding:6px}.pickov input{position:absolute;right:10px;top:10px;width:24px;height:24px;margin:0;accent-color:var(--main);cursor:pointer}
+.selon:has(:checked) .pickov{outline:3px solid var(--main);outline-offset:-3px;background:rgba(39,67,196,.09)}.seldim{opacity:.4}
+.selon .tools2,.seldim .tools2{visibility:hidden}.selon .shotacts{display:none}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}.pgrid .pic{cursor:pointer}.in .pgrid input{position:absolute;min-height:0;padding:0;right:7px;top:7px;width:24px;height:24px;margin:0;accent-color:var(--main)}.pgrid .pic:has(:checked){outline:4px solid var(--main);outline-offset:-4px}.pgrid .pic:has(:checked) img{opacity:.55}
+.acts button.danger{background:#b3261e;color:#fff;border:0}.acts button.danger:disabled{background:#c9cedb;color:#4b5268}
+body:has(#selbar:not([hidden])) #toast{bottom:88px}
+.headr{display:flex;gap:8px;align-items:center}
 #mode{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}#mode button{border:0;background:none;padding:4px 11px;min-height:32px;font-size:13px}#mode button[aria-pressed=true]{background:var(--soft);color:var(--main);font-weight:700}#mode :focus-visible{outline-offset:-3px}
 @media(min-width:821px){
  .rows .list{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
  .rows .post{border:0;border-top:1px solid #e6e9f1;border-radius:0;padding:5px 12px;align-items:center;grid-template-columns:32px 74px minmax(0,1fr) auto 142px 104px 58px;grid-template-rows:auto;grid-template-areas:"ic cat m bad by nums tools"}
- .rows .post:first-child{border-top:0}.rows .post:hover{background:#f8f9fc}.rows .post.pin{background:#f3f6ff}
+ .rows .pickov{border-radius:0}.rows .pickov input{top:9px}.rows .post:first-child{border-top:0}.rows .post:hover{background:#f8f9fc}.rows .post.pin{background:#f3f6ff}
  .rows .tags,.rows .foot{display:contents}.rows .cat{grid-area:cat;font-size:12.5px}.rows .bads{grid-area:bad;flex-wrap:nowrap}.rows .by{grid-area:by;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;color:var(--sub);white-space:nowrap}.rows .nums{grid-area:nums;margin:0}
  .rows .pmain{flex-direction:row;align-items:center;gap:9px}.rows .title{display:block;white-space:nowrap;text-overflow:ellipsis;flex:0 1 auto;min-width:45%;max-width:75%;min-width:0}.rows .sub1{flex:1 1 0;min-width:0}
 }
@@ -152,6 +161,8 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
 #toast{position:fixed;inset:auto;margin:0;border:0;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:11px 18px;width:max-content;max-width:90vw}
 .login{max-width:420px;margin:8vh auto;padding:20px}
 @media(max-width:820px){
+ #selbar{bottom:calc(84px + env(safe-area-inset-bottom));padding:8px 10px 8px 14px;gap:6px}#selbar b{margin-right:2px;font-size:13px}#seldel{min-width:92px;padding:7px 10px}
+ .rows .pickov input,.list .pickov input{top:50%;right:14px;margin-top:-12px}.selon .nums{visibility:hidden}
  #mode{display:none}
  .list{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
  .post{border:0;border-top:1px solid #e6e9f1;border-radius:0;padding:9px 10px 7px 12px;gap:1px 10px;grid-template-columns:34px minmax(0,1fr) auto;grid-template-rows:auto;grid-template-areas:"ic bad bad" "ic m tools" "ic f f"}
@@ -173,11 +184,11 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
  #tabs button{border:0;background:none;font-size:11.5px;padding:0;min-height:44px;color:var(--sub)}#tabs button i{display:block;font-style:normal;font-size:19px;line-height:1.35}
  #tabs button[aria-pressed=true]{color:var(--main);font-weight:700}
  #tabs .plus i{width:44px;height:44px;border-radius:50%;background:var(--main);color:#fff;margin:-24px auto 2px;display:grid;place-items:center;font-size:26px}
- #toast{bottom:92px}
+ #toast{bottom:92px}body:has(#selbar:not([hidden])) #toast{bottom:160px}
 }
 /* 손가락으로 누르는 기기: 버튼은 넉넉하게. 입력칸은 16px보다 작으면 아이폰이 화면을 확대합니다. */
 @media(pointer:coarse){
- .plain,.lnk,.mini,.acts button,.tools button,.in .tools select{min-height:40px}
+ .plain,.danger,.lnk,.mini,.acts button,.tools button,.in .tools select{min-height:40px}
  .sheet textarea,.sheet input,.search,.in input,.in textarea,.in select,.in .tools select,#body{font-size:16px}
  #body font[size="3"]{font-size:16px}
 }
@@ -223,6 +234,7 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
   </section>
   <p style="margin-top:20px"><button class="plain" id="more" hidden>더 오래된 글 불러오기</button></p>
 </div>
+<div id="selbar" role="group" aria-label="골라서 지우기" hidden><b id="selcnt" role="status"></b><button type="button" class="plain" id="selall">모두 선택</button><button type="button" class="plain" id="seloff">취소</button><button type="button" id="seldel" class="danger">삭제</button></div>
 <div id="tabs" role="navigation" aria-label="아래 메뉴"></div>
 </div>
 
@@ -394,6 +406,7 @@ function removePost(p){
 function acts(p){
   return h("div",{class:"acts"},
     p.uid===me?h("button",{type:"button","data-k":p.id+"e",onclick:()=>{$("#view").close();fix(p)}},"✏️ 수정"):null,
+    p.uid===me&&p.photos&&!psel?h("button",{type:"button","data-k":p.id+"g",onclick:()=>{psel=new Set();detail()}},"🖼️ 사진 골라 지우기"):null,
     upBtn(p),
     h("button",{type:"button","data-k":p.id+"f",onclick:()=>forward(p)},"전달"),
     h("button",{type:"button","data-k":p.id+"y",onclick:()=>copyPost(p)},"복사"),
@@ -430,13 +443,38 @@ function modeBtns(){
   const b=(v,t)=>h("button",{type:"button","data-k":"m"+v,"aria-pressed":rows===v,onclick:()=>{rows=v;try{localStorage.setItem("view-mode",v?"rows":"cards")}catch{}render()}},t);
   return h("div",{id:"mode",role:"group","aria-label":"보기 방식"},b(false,"▦ 카드"),b(true,"☰ 목록"));
 }
-function section(title,list,empty){return[h("h2",{},title),list.length?h("div",{class:"list"},...list.map(card)):h("div",{class:"empty"},empty)]}
+// 여러 글 골라서 지우기. sel이 있으면 고르는 중입니다.
+let sel=null,shown=[],arm=0;
+function item(p,make){
+  const e=make(p); if(!sel)return shown.push(p),e;
+  shown.push(p);[...e.children].forEach(c=>c.inert=true);
+  if(!mayDel(p)){e.classList.add("seldim");return e}
+  const c=h("input",{type:"checkbox","data-k":"s"+p.id,"aria-label":p.title+" 고르기"});c.checked=sel.has(p.id);
+  c.onchange=()=>{c.checked?sel.add(p.id):sel.delete(p.id);selBar()};
+  e.classList.add("selon");e.append(h("label",{class:"pickov"},c));return e;
+}
+const selBtn=()=>shown.some(mayDel)&&!sel?h("button",{type:"button",class:"plain","data-k":"sel",onclick:()=>{sel=new Set();render()}},"☑ 선택"):null;
+function selBar(){
+  clearTimeout(arm);arm=0;const n=sel?sel.size:0,can=shown.filter(mayDel);
+  $("#selbar").hidden=!sel;$("#selcnt").textContent=n?n+"개 선택":"지울 것을 고르세요";
+  $("#seldel").disabled=!n;$("#seldel").textContent="삭제";$("#selall").textContent=n&&n===can.length?"모두 해제":"모두 선택";
+}
+$("#seloff").onclick=()=>{sel=null;render()};
+$("#selall").onclick=()=>{const can=shown.filter(mayDel);sel=new Set(sel.size===can.length?[]:can.map(p=>p.id));render()};
+$("#seldel").onclick=async()=>{
+  if(!arm){$("#seldel").textContent=sel.size+"개 삭제?";toast("한 번 더 누르면 "+sel.size+"개가 모두 삭제됩니다. 되돌릴 수 없습니다.");arm=setTimeout(selBar,4000);return}
+  clearTimeout(arm);arm=0;
+  const list=shown.filter(p=>sel.has(p.id)&&mayDel(p));sel=null;render();
+  const done=await Promise.all(list.map(p=>deleteDoc(ref(p)).then(()=>{dropImgs(idsIn(p.html));return true},e=>{console.error(e);return false})));
+  const ok=done.filter(Boolean).length,bad=done.length-ok;toast(bad?ok+"개를 삭제했고, "+bad+"개는 지우지 못했습니다.":ok+"개를 삭제했습니다.");
+};
+function section(title,list,empty){return[h("h2",{},title),list.length?h("div",{class:"list"},...list.map(p=>item(p,card))):h("div",{class:"empty"},empty)]}
 function render(){
   const key=document.activeElement?.dataset?.k, scope=document.activeElement?.closest?.("#detail")?"#detail":"body";
   if($("#view").open)markRead(db.posts.find(p=>p.id===openId));
   // 공지는 언제나 맨 위, 그다음은 새 글 순서입니다.
   const all=[...db.posts].sort((a,b)=>!!b.pinned-!!a.pinned||b.createdAt-a.createdAt);
-  const go=t=>()=>{tab=t;author=null;$("#q").value="";$("#side").classList.remove("open");render();scrollTo(0,0)}, on=t=>tab===t&&!author;
+  const go=t=>()=>{tab=t;author=null;sel=null;$("#q").value="";$("#side").classList.remove("open");render();scrollTo(0,0)}, on=t=>tab===t&&!author;
   const liked=all.filter(p=>ups(p).length).sort(byUps), unread=all.filter(news).sort((a,b)=>lastAt(b)-lastAt(a));
   const lnk=(t,i,label,n)=>h("button",{class:"lnk",type:"button","data-k":"n"+t,"data-nav":t,"data-tip":TIP[t],"aria-description":TIP[t],"aria-pressed":on(t),onclick:go(t)},h("i",{},i),label,n==null?null:h("span",{class:"n"},n));
   $("#nav").replaceChildren(lnk("홈","🏠","홈"),lnk(DREAM,"🌟",DREAM),lnk("전체","🗂️","전체 글",all.length),lnk("추천글","👍","추천글",liked.length),lnk(PHOTO,"📷",PHOTO,all.filter(isPhoto).length),h("p",{class:"cap"},"분류"),...CATS.map(c=>lnk(c,look(c)[0],c,all.filter(p=>catOf(p)===c).length)));
@@ -445,7 +483,7 @@ function render(){
   $("#cats").replaceChildren(...[...CATS,PHOTO,DREAM].map(c=>h("button",{type:"button","data-k":"c"+c,"aria-pressed":on(c),style:"--c:"+look(c)[1],onclick:go(c)},icon(c),c===DREAM?"이룸":c)));
   const tb=(t,i,label,fn,cls)=>h("button",{type:"button",class:cls,"data-k":"t"+t,"data-tab":t,"aria-pressed":cls?null:on(t),onclick:fn||go(t)},h("i",{"aria-hidden":"true"},i),label);
   $("#tabs").replaceChildren(tb("홈","🏠","홈"),tb(DREAM,"🌟","이룸"),tb("write","+","글쓰기",()=>edit(),"plus"),tb("추천글","👍","추천글"),tb("menu","👤","내 정보",()=>{$("#side").classList.add("open");$("#sideclose").focus()}));
-  const q=$("#q").value.trim().toLowerCase(); let out;
+  const q=$("#q").value.trim().toLowerCase(); let out;shown=[];
   if(q){
     const r=all.filter(p=>[p.title,p.body,p.link,catOf(p),...p.comments.map(c=>c.text)].join(" ").toLowerCase().includes(q));
     out=section(`검색 결과 ${r.length}개`,r,"찾는 글이 없어요. 다른 낱말로 찾아보세요.");
@@ -455,21 +493,23 @@ function render(){
     const tile=(t,i,bg,n,label)=>h("button",{class:"tile",type:"button","data-k":"b"+t,onclick:go(t)},h("span",{class:"ic",style:"background:"+bg,"aria-hidden":"true"},i),h("span",{},h("b",{},n),h("small",{},label)));
     out=[h("div",{class:"tiles"},tile("새 글","🔔","#fde8e6",unread.length,"새로 올라온 글"),tile("추천글","👍","#fff6d9",liked.length,"추천받은 글")),
       ...(pins.length?section("📌 공지",pins):[]),
-      ...(fresh.length?[h("div",{class:"head"},h("h2",{},"새로 올라왔어요 "+fresh.length),h("button",{class:"plain",type:"button",onclick:readAll},"모두 읽음")),h("div",{class:"list"},...fresh.map(card))]:[]),
+      ...(fresh.length?[h("div",{class:"head"},h("h2",{},"새로 올라왔어요 "+fresh.length),h("button",{class:"plain",type:"button",onclick:readAll},"모두 읽음")),h("div",{class:"list"},...fresh.map(p=>item(p,card)))]:[]),
       ...(rest.length||!all.length?section("최근 글",rest,"첫 글을 올려보세요."):[])];
   }else if(tab==="전체")out=section("전체 글",all,"첫 글을 올려보세요.");
   else if(tab===DREAM)out=[];
   else if(tab===PHOTO){
     const ph=all.filter(isPhoto);
     out=[h("div",{class:"head"},h("h2",{},"📷 사진첩"),h("button",{class:"primary",type:"button","data-k":"addph",onclick:()=>photoEdit()},"사진 올리기")),
-      ph.length?h("div",{class:"gallery"},...ph.map(shot)):h("div",{class:"empty"},"아직 사진이 없어요. 제목과 사진만 넣어 가볍게 올려보세요.")];
+      ph.length?h("div",{class:"gallery"},...ph.map(p=>item(p,shot))):h("div",{class:"empty"},"아직 사진이 없어요. 제목과 사진만 넣어 가볍게 올려보세요.")];
   }
   else if(tab==="새 글")out=section("새로 올라온 글",unread,"새 글을 모두 읽었어요.");
   else if(tab==="추천글")out=section("추천 많은 순서",liked,"아직 추천받은 글이 없어요. 좋은 글에 👍를 눌러보세요.");
   else out=section(look(tab)[0]+" "+tab+(tab===SITE?"":" 정보"),all.filter(p=>catOf(p)===tab),"아직 글이 없어요. 첫 정보를 올려보세요.");
   const dream=tab===DREAM&&!q&&!author;$("#iroom").hidden=!dream;$("#main").hidden=dream;
-  const li=out.findIndex(e=>e.classList.contains("list"));
-  if(li>0){const e=out[li-1];if(e.tagName==="H2")out[li-1]=h("div",{class:"head"},e,modeBtns());else e.append(modeBtns())}
+  if(sel){const ok=new Set(shown.filter(mayDel).map(p=>p.id));if(!ok.size)sel=null;else sel.forEach(i=>ok.has(i)||sel.delete(i))}
+  const li=out.findIndex(e=>e.matches(".list,.gallery"));
+  if(li>0){const e=out[li-1],b=h("div",{class:"headr"},selBtn(),out[li].matches(".list")?modeBtns():null);if(e.tagName==="H2")out[li-1]=h("div",{class:"head"},e,b);else e.append(b)}
+  selBar();
   $("#main").classList.toggle("rows",rows);
   if(!q&&!author&&TIP[tab]&&tab!=="홈"&&tab!=="전체"&&!dream)out.splice(1,0,h("p",{class:"desc"},TIP[tab]));
   $("#main").replaceChildren(...out);$("#tip").matches(":popover-open")&&$("#tip").hidePopover();
@@ -478,14 +518,32 @@ function render(){
   if($("#view").open)detail();
   if(key)[...document.querySelectorAll(scope+" [data-k]")].find(e=>e.dataset.k===key)?.focus({preventScroll:true});
 }
+// 글 안의 사진 골라서 지우기 (글쓴이만)
+let psel=null,psaving=false;
+function photoPick(p){
+  const ids=[...new Set(idsIn(p.html))],cnt=h("b",{role:"status"},"지울 사진을 고르세요"),del=twice(h("button",{type:"button",class:"danger"},"고른 사진 삭제"),"정말 삭제?",()=>dropPhotos(p),"한 번 더 누르면 고른 사진이 삭제됩니다. 되돌릴 수 없습니다.");
+  const upd=()=>{cnt.textContent=psel.size?psel.size+"장 선택":"지울 사진을 고르세요";del.disabled=!psel.size};
+  psel.forEach(i=>ids.includes(i)||psel.delete(i));
+  const g=h("div",{class:"pgrid"},...ids.map((i,n)=>{const e=h("img",{alt:""}),c=h("input",{type:"checkbox","data-k":"ph"+i,"aria-label":(n+1)+"번째 사진 고르기"});fill(e,i);c.checked=psel.has(i);c.onchange=()=>{c.checked?psel.add(i):psel.delete(i);upd()};return h("label",{class:"pic"},e,c)}));
+  upd();return h("div",{},g,h("div",{class:"acts",style:"margin-top:10px;align-items:center"},cnt,del,h("button",{type:"button",onclick:()=>{psel=null;detail()}},"취소")));
+}
+async function dropPhotos(p){
+  if(psaving)return;const old=[...new Set(idsIn(p.html))],ids=old.filter(i=>!psel.has(i)),n=old.length-ids.length;
+  if(isPhoto(p)&&!ids.length)return toast("사진첩 글에는 사진이 한 장은 있어야 합니다. 모두 지우려면 글을 삭제해 주세요.");
+  const box=clean(parse(p.html),h("div"),true);box.querySelectorAll("img").forEach(e=>ids.includes(e.dataset.img)||e.remove());
+  psaving=true;
+  try{await store(p.id,{html:ids.length||p.body||p.tables?box.innerHTML:"",photos:ids.length},ids,old,isPhoto(p)?300:132);psel=null;toast("사진 "+n+"장을 삭제했습니다.")}
+  catch(e){console.error(e);toast("사진을 지우지 못했습니다. 잠시 후 다시 해주세요.")}
+  finally{psaving=false;if($("#view").open)detail()}
+}
 function detail(){
   const p=db.posts.find(x=>x.id===openId); if(!p)return $("#view").close();
   $("#viewTitle").textContent=p.title;
   const tools=h("div",{class:"acts"},h("button",{type:"button","data-k":"pin",onclick:()=>run(updateDoc(ref(p),{pinned:!p.pinned}))},p.pinned?"공지 내리기":"공지로 올리기"));
-  $("#detail").replaceChildren(...[tags(p),h("div",{class:"meta"},...by(p)),bodyEl(p),linkEl(p),acts(p),ups(p).length?h("div",{class:"meta"},"추천한 사람: "+ups(p).map(u=>person(u).name).join(", ")):null,tools,
+  $("#detail").replaceChildren(...[tags(p),h("div",{class:"meta"},...by(p)),psel?photoPick(p):bodyEl(p),linkEl(p),psel?null:acts(p),ups(p).length?h("div",{class:"meta"},"추천한 사람: "+ups(p).map(u=>person(u).name).join(", ")):null,psel?null:tools,
     h("div",{class:"comments"},...p.comments.map(c=>h("div",{class:"comment"},av(c.uid),h("div",{},h("div",{class:"meta"},h("b",{},person(c.uid).name),when(c.createdAt),c.uid===me||admin?h("button",{type:"button",class:"plain",onclick:()=>run(updateDoc(ref(p),{comments:arrayRemove(c)}))},"삭제"):null),h("p",{},c.text)))))].filter(Boolean));
 }
-function show(id){openId=id;$("#ctext").value="";if(!$("#view").open)$("#view").showModal();render()}
+function show(id){openId=id;psel=null;$("#ctext").value="";if(!$("#view").open)$("#view").showModal();render()}
 const B=$("#body"); let draft=false,range=null,busy=false;
 // 사이트 추천은 제목과 링크만 받습니다. 이미 적은 내용이 있으면 잃지 않도록 내용 칸을 보여줍니다.
 const hasBody=()=>!!B.textContent.trim()||!!B.querySelector("img,table");
@@ -570,7 +628,7 @@ document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{
   const w=nowW(), to=b.dataset.p==="in"?SIZES.find(x=>x>w):SIZES.findLast(x=>x<w);
   if(to)resize(pic,to); psize();
 });
-$("#detail").addEventListener("click",e=>{if(e.target.tagName==="IMG"&&e.target.src){$("#big img").src=e.target.src;$("#big").showModal()}});
+$("#detail").addEventListener("click",e=>{if(e.target.tagName==="IMG"&&e.target.src&&!psel){$("#big img").src=e.target.src;$("#big").showModal()}});
 $("#big").onclick=e=>{if(e.target===$("#big"))$("#big").close()};
 const say=t=>{$("#err").textContent=t;$("#err").hidden=!t};
 async function shrink(file){
@@ -871,7 +929,7 @@ else{
   onAuthStateChanged(auth,u=>{
     offs.forEach(f=>f());offs=[];offPosts?.();offPosts=null;
     document.querySelectorAll("dialog[open]").forEach(d=>d.close());
-    db.posts=[];PEOPLE=[];draft=false;imgs.clear();iroom.reset();$("#side").classList.remove("open");invites=[];admin=false;$("#invite").hidden=true;me=u?u.uid:null;tab="홈";author=null;$("#q").value="";
+    db.posts=[];PEOPLE=[];draft=false;imgs.clear();iroom.reset();$("#side").classList.remove("open");invites=[];admin=false;$("#invite").hidden=true;me=u?u.uid:null;tab="홈";author=null;sel=null;$("#selbar").hidden=true;$("#q").value="";
     if(!u){document.title=window.SITE_NAME;return only("#login")}
     loadSeen();stop("불러오는 중입니다.");
     offs=[iroom.watch(),
