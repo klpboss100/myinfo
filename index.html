@@ -60,6 +60,7 @@ header{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,270px);gap:
 .top{display:flex;gap:11px}.top>div{flex:1;min-width:0}.top .meta{min-height:20px}.thumb{width:66px;height:66px;border-radius:9px;object-fit:cover;flex:none;background:var(--bg)}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:12px}
 .shot{display:grid;gap:6px;align-content:start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 8px 10px;min-width:0}.shot:hover{border-color:var(--main)}
+.shotbox{display:grid;align-content:start;min-width:0}.shotacts{display:flex;justify-content:flex-end}
 .pic{position:relative;display:block;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--bg)}.pic img{width:100%;height:100%;object-fit:cover;display:block}
 .pic .cnt,.pic .tag{position:absolute;font-size:12px}.pic .cnt{right:6px;bottom:6px;background:rgba(20,28,55,.8);color:#fff;border-radius:6px;padding:1px 7px}.pic .tag{left:6px;top:6px}
 #plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}#plist .pic button{position:absolute;right:4px;top:4px;border:0;border-radius:7px;background:rgba(20,28,55,.85);color:#fff;font-size:12.5px;padding:5px 9px}
@@ -367,7 +368,7 @@ async function forward(p){
 }
 function removePost(p){
   const ids=idsIn(p.html);$("#view").close();
-  run(deleteDoc(ref(p)).then(()=>{toast("글을 삭제했습니다.");return dropImgs(ids)}));
+  run(deleteDoc(ref(p)).then(()=>{toast("글을 삭제했습니다.");return dropImgs(ids)},e=>{if(p.uid===me||e.code!=="permission-denied")throw e;console.error(e);toast("관리자 삭제 권한이 아직 켜지지 않았습니다. Firebase 보안 규칙을 새것으로 바꿔주세요.")}));
 }
 function acts(p){
   return h("div",{class:"acts"},
@@ -375,22 +376,27 @@ function acts(p){
     upBtn(p),
     h("button",{type:"button","data-k":p.id+"f",onclick:()=>forward(p)},"전달"),
     h("button",{type:"button","data-k":p.id+"y",onclick:()=>copyPost(p)},"복사"),
-    p.uid===me?twice(h("button",{type:"button","data-k":p.id+"d"},"삭제"),"삭제?",()=>removePost(p),"한 번 더 누르면 글이 삭제됩니다."):null);
+    delBtn(p,"d"));
 }
+// 삭제: 글쓴이와 관리자에게만 보입니다. 실제 권한은 Firebase 보안 규칙이 정합니다.
+const mayDel=p=>p.uid===me||admin;
+const delBtn=(p,k,cls)=>mayDel(p)?twice(h("button",{type:"button",class:cls||"","data-k":p.id+k},"🗑️ 삭제"),"삭제?",()=>removePost(p),p.uid===me?"한 번 더 누르면 글이 삭제됩니다.":"관리자로 삭제합니다. 한 번 더 누르면 "+person(p.uid).name+" 님의 글이 삭제됩니다."):null;
+const fixBtn=p=>p.uid===me?h("button",{type:"button",class:"mini","data-k":p.id+"e",onclick:()=>fix(p)},"✏️ 수정"):null;
 function extra(p){const t=[];if(p.photos)t.push("사진 "+p.photos+"장");if(p.tables)t.push("표 "+p.tables+"개");return t.length?h("div",{class:"meta"},t.join(", ")+" 있음"):null}
 function card(p){
   const c=p.comments.length;
   return h("article",{class:"post"},
     h("div",{class:"top"},icon(catOf(p)),h("div",{},tags(p),h("button",{class:"title",type:"button","data-k":p.id+"o",onclick:()=>show(p.id)},p.title)),okImg(p.thumb)?h("img",{class:"thumb",src:p.thumb,alt:""}):null),
     p.body?h("p",{class:"text"},p.body):null,extra(p),linkEl(p),
-    h("div",{class:"meta foot"},...by(p),h("span",{class:"r"},upBtn(p),h("button",{type:"button",class:"mini","data-k":p.id+"c","aria-label":"댓글 "+c+"개",onclick:()=>show(p.id)},"💬 "+c),p.uid===me?h("button",{type:"button",class:"mini","data-k":p.id+"e",onclick:()=>fix(p)},"✏️ 수정"):null)));
+    h("div",{class:"meta foot"},...by(p),h("span",{class:"r"},upBtn(p),h("button",{type:"button",class:"mini","data-k":p.id+"c","aria-label":"댓글 "+c+"개",onclick:()=>show(p.id)},"💬 "+c),fixBtn(p),delBtn(p,"x","mini"))));
 }
 const isPhoto=p=>p.kind==="photo";
 const fix=p=>isPhoto(p)?photoEdit(p):edit(p);
 function shot(p){
-  return h("button",{type:"button",class:"shot","data-k":p.id+"o",onclick:()=>show(p.id)},
+  return h("article",{class:"shotbox"},h("button",{type:"button",class:"shot","data-k":p.id+"o",onclick:()=>show(p.id)},
     h("span",{class:"pic"},okImg(p.thumb)?h("img",{src:p.thumb,alt:""}):null,p.photos>1?h("span",{class:"cnt"},p.photos+"장"):null,news(p)?h("span",{class:"tag new"},news(p)):null),
-    h("b",{},p.title),h("span",{class:"meta"},av(p.uid),person(p.uid).name,h("span",{},day(p.createdAt)),h("span",{},"👍 "+ups(p).length+"  💬 "+p.comments.length)));
+    h("b",{},p.title),h("span",{class:"meta"},av(p.uid),person(p.uid).name,h("span",{},day(p.createdAt)),h("span",{},"👍 "+ups(p).length+"  💬 "+p.comments.length))),
+    mayDel(p)?h("div",{class:"shotacts"},fixBtn(p),delBtn(p,"x","mini")):null);
 }
 function section(title,list,empty){return[h("h2",{},title),list.length?h("div",{class:"list"},...list.map(card)):h("div",{class:"empty"},empty)]}
 function render(){
@@ -441,7 +447,7 @@ function detail(){
   $("#viewTitle").textContent=p.title;
   const tools=h("div",{class:"acts"},h("button",{type:"button","data-k":"pin",onclick:()=>run(updateDoc(ref(p),{pinned:!p.pinned}))},p.pinned?"공지 내리기":"공지로 올리기"));
   $("#detail").replaceChildren(...[tags(p),h("div",{class:"meta"},...by(p)),bodyEl(p),linkEl(p),acts(p),ups(p).length?h("div",{class:"meta"},"추천한 사람: "+ups(p).map(u=>person(u).name).join(", ")):null,tools,
-    h("div",{class:"comments"},...p.comments.map(c=>h("div",{class:"comment"},av(c.uid),h("div",{},h("div",{class:"meta"},h("b",{},person(c.uid).name),when(c.createdAt),c.uid===me?h("button",{type:"button",class:"plain",onclick:()=>run(updateDoc(ref(p),{comments:arrayRemove(c)}))},"삭제"):null),h("p",{},c.text)))))].filter(Boolean));
+    h("div",{class:"comments"},...p.comments.map(c=>h("div",{class:"comment"},av(c.uid),h("div",{},h("div",{class:"meta"},h("b",{},person(c.uid).name),when(c.createdAt),c.uid===me||admin?h("button",{type:"button",class:"plain",onclick:()=>run(updateDoc(ref(p),{comments:arrayRemove(c)}))},"삭제"):null),h("p",{},c.text)))))].filter(Boolean));
 }
 function show(id){openId=id;$("#ctext").value="";if(!$("#view").open)$("#view").showModal();render()}
 const B=$("#body"); let draft=false,range=null,busy=false;
@@ -781,7 +787,7 @@ $("#nform").onsubmit=e=>{e.preventDefault();const name=$("#nname").value.trim();
 $("#rename").onclick=askName;
 $("#logout").onclick=async()=>{await iroom.flush();signOut(auth)};
 $("#more").onclick=()=>{max+=300;watchPosts()};
-let invites=[];
+let invites=[],admin=false; // admin: 초대 명단을 읽을 수 있는 사람(관리자)
 const imsg=t=>{$("#imsg").textContent=t;$("#imsg").hidden=!t};
 function drawInvites(){
   $("#ilist").replaceChildren(...(invites.length?invites.map(m=>h("div",{},h("b",{},m),h("div",{class:"acts"},
@@ -829,11 +835,11 @@ else{
   onAuthStateChanged(auth,u=>{
     offs.forEach(f=>f());offs=[];offPosts?.();offPosts=null;
     document.querySelectorAll("dialog[open]").forEach(d=>d.close());
-    db.posts=[];PEOPLE=[];draft=false;imgs.clear();iroom.reset();$("#side").classList.remove("open");invites=[];$("#invite").hidden=true;me=u?u.uid:null;tab="홈";author=null;$("#q").value="";
+    db.posts=[];PEOPLE=[];draft=false;imgs.clear();iroom.reset();$("#side").classList.remove("open");invites=[];admin=false;$("#invite").hidden=true;me=u?u.uid:null;tab="홈";author=null;$("#q").value="";
     if(!u){document.title=window.SITE_NAME;return only("#login")}
     loadSeen();stop("불러오는 중입니다.");
     offs=[iroom.watch(),
-      onSnapshot(collection(fs,"invites"),s=>{invites=s.docs.map(d=>d.id);$("#invite").hidden=false;if($("#invbox").open)drawInvites()},()=>{}),
+      onSnapshot(collection(fs,"invites"),s=>{invites=s.docs.map(d=>d.id);$("#invite").hidden=false;if(!admin){admin=true;render()}if($("#invbox").open)drawInvites()},()=>{}),
       onSnapshot(collection(fs,"members"),s=>{PEOPLE=s.docs.filter(d=>d.data().name).map((d,i)=>({id:d.id,name:d.data().name,iroom:d.data().iroom,color:COLORS[i%COLORS.length]}));render();if(!s.metadata.fromCache&&!PEOPLE.some(p=>p.id===me))askName()},denied)
     ];
     watchPosts();

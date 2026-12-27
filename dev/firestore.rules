@@ -18,7 +18,7 @@ service cloud.firestore {
       allow read, write: if isOwner();
     }
 
-    // 글: 4명만 봅니다. 내용 수정과 삭제는 글쓴이만 됩니다.
+    // 글: 초대한 사람만 봅니다. 수정은 글쓴이만, 삭제는 글쓴이와 관리자가 합니다.
     match /posts/{id} {
       allow read: if isMember();
       allow create: if isMember() && request.resource.data.uid == request.auth.uid;
@@ -27,10 +27,10 @@ service cloud.firestore {
         && (resource.data.uid == request.auth.uid
             || request.resource.data.diff(resource.data).affectedKeys()
                  .hasOnly(['useful', 'tried', 'pinned', 'comments']));
-      allow delete: if isMember() && resource.data.uid == request.auth.uid;
+      allow delete: if isOwner() || (isMember() && resource.data.uid == request.auth.uid);
     }
 
-    // 사진: 4명이 함께 보고, 올린 사람만 바꾸거나 지웁니다.
+    // 사진: 초대한 사람이 함께 보고, 바꾸기는 올린 사람만, 지우기는 관리자도 합니다.
     match /images/{id} {
       allow read: if isMember();
       allow create: if isMember() && request.resource.data.uid == request.auth.uid
@@ -38,10 +38,10 @@ service cloud.firestore {
       allow update: if isMember() && resource.data.uid == request.auth.uid
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.data.size() < 500000;
-      allow delete: if isMember() && resource.data.uid == request.auth.uid;
+      allow delete: if isOwner() || (isMember() && resource.data.uid == request.auth.uid);
     }
 
-    // 표시 이름: 4명이 함께 보고, 본인 것만 바꿉니다.
+    // 표시 이름: 초대한 사람이 함께 보고, 본인 것만 바꿉니다.
     match /members/{uid} {
       allow read: if isMember();
       allow write: if isMember() && request.auth.uid == uid;
