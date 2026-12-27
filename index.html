@@ -212,6 +212,7 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
   <div id="people"></div>
   <p class="cap">설정</p>
   <button class="lnk" id="invite" hidden data-tip="이메일로 새 친구 초대하기"><i>✉️</i>친구 초대</button>
+  <button class="lnk" id="backup" data-tip="글과 사진을 내 컴퓨터에 파일로 저장하기 (관리자)" hidden><i>💾</i>백업<span class="n" id="bklast"></span></button>
   <button class="lnk" id="rename" data-tip="친구들에게 보이는 이름 바꾸기"><i>✏️</i>내 이름 바꾸기</button>
   <button class="lnk" id="logout" data-tip="이 기기에서 나가기"><i>🚪</i>로그아웃</button>
 </aside>
@@ -273,6 +274,14 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
   <button class="primary" id="psubmit">올리기</button>
 </form></dialog>
 
+<dialog id="bkbox" aria-labelledby="bkTitle"><div class="in">
+  <div class="bar"><h2 id="bkTitle">💾 백업</h2><button type="button" class="plain" data-close>닫기</button></div>
+  <p>모든 글, 사진, 댓글, 이룸 리스트를 <b>파일 하나</b>로 만들어 이 기기에 저장합니다. 저장한 파일은 인터넷 없이도 열어볼 수 있습니다.</p>
+  <p>친구들의 글도 들어 있으니 다른 사람에게 보내지 마세요. 이메일과 비밀번호는 들어가지 않습니다.</p>
+  <p id="bkmsg" role="status"></p>
+  <button type="button" class="primary" id="bkgo">백업 파일 만들기</button>
+</div></dialog>
+
 <dialog id="view" aria-labelledby="viewTitle"><div class="in">
   <div class="bar"><h2 id="viewTitle">글 보기</h2><button type="button" class="plain" data-close>닫기</button></div>
   <div id="detail" class="in" style="padding:0"></div>
@@ -294,7 +303,7 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
 <script type="module">
 import{initializeApp}from"./lib/firebase-app.js";
 import{getAuth,inMemoryPersistence,initializeAuth,createUserWithEmailAndPassword,sendEmailVerification,onAuthStateChanged,signInWithEmailAndPassword,sendPasswordResetEmail,signOut}from"./lib/firebase-auth.js";
-import{getFirestore,getDoc,collection,doc,onSnapshot,query,orderBy,limit,addDoc,setDoc,updateDoc,deleteDoc,arrayUnion,arrayRemove}from"./lib/firebase-firestore.js";
+import{getFirestore,getDocFromServer,getDocsFromServer,getDoc,collection,doc,onSnapshot,query,orderBy,limit,addDoc,setDoc,updateDoc,deleteDoc,arrayUnion,arrayRemove}from"./lib/firebase-firestore.js";
 // 분류: 그림, 글자 색, 바탕 색
 const SITE="사이트 추천";
 const CAT={AI:["🤖","#6d3fc0","#f0e9fc"],"여행":["✈️","#0b6b9c","#e2f2fb"],"건강":["🌿","#1c7441","#e3f5ea"],"사업":["📈","#a84a00","#ffeddc"],"상품":["🛍️","#a02a63","#fce6ef"],"공급처":["🏭","#6a5210","#f6efd6"],"바이어":["🤝","#0f6860","#dcf3ef"],[SITE]:["🔗","#565c6b","#eceef2"]};
@@ -860,8 +869,56 @@ $("#irCol").onclick=()=>{if(!D||D.cols.length>=12)return;addCol();save();draw([0
 addEventListener("resize",fit);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)flush()});
 addEventListener("beforeunload",e=>{if(dirty){flush();e.preventDefault()}});
-return{watch,reset,flush,show};
+return{watch,reset,flush,show,upgrade};
 })();
+// 백업: 모든 내용을 HTML 파일 하나로 만듭니다. 되살릴 때 쓰는 원본 자료도 파일 안에 함께 넣습니다.
+let bking=false;
+const bkKey=()=>"backup-"+me;
+function bkLast(){
+  let t=0;try{t=+localStorage.getItem(bkKey())||0}catch{}
+  const d=Math.floor((Date.now()-t)/864e5);$("#bklast").textContent=!t?"아직 안 함":d<1?"오늘":d+"일 전";
+}
+const BKCSS="body{margin:0;background:#edf0f5;color:#1a2238;font:15px/1.6 'Malgun Gothic','Apple SD Gothic Neo',sans-serif;word-break:keep-all;overflow-wrap:anywhere}main{max-width:820px;margin:auto;padding:24px 16px 60px}h1{font-size:24px;margin:0}h2{font-size:19px;margin:32px 0 10px}article{background:#fff;border:1px solid #d5dae5;border-radius:12px;padding:16px 18px;margin:0 0 14px}h3{margin:2px 0 4px;font-size:18px}small{color:#586078}img{max-width:100%;height:auto;border-radius:8px}table{border-collapse:collapse;max-width:100%}td,th{border:1px solid #aab3c8;padding:6px 9px;text-align:left;vertical-align:top;white-space:pre-wrap}.p{white-space:pre-wrap;margin:8px 0}.c{border-top:1px solid #e6e9f1;margin-top:10px;padding-top:8px}.miss{color:#b3261e}.w{overflow-x:auto}";
+async function makeBackup(say){
+  const at=Date.now(),snap=await getDocsFromServer(query(collection(fs,"posts"),orderBy("createdAt","desc"))),ms=await getDocsFromServer(collection(fs,"members"));
+  const posts=snap.docs.map(d=>({comments:[],...d.data(),id:d.id})),mem=ms.docs.map(d=>({...d.data(),id:d.id})),nm=i=>mem.find(m=>m.id===i)?.name||"이전 참가자";
+  const total=posts.reduce((n,p)=>n+idsIn(p.html).length,0);let done=0,missing=0;const parts=[];
+  const add=e=>parts.push(new Blob([e.outerHTML,"\n"]));
+  const time=t=>new Date(t).toLocaleString("ko-KR",{dateStyle:"long",timeStyle:"short"});
+  for(const p of posts){
+    const body=p.html?clean(parse(p.html),h("div"),true):p.body?h("p",{class:"p"},p.body):null;
+    if(body)for(const e of body.querySelectorAll("img")){
+      let d=null;try{d=(await getDocFromServer(doc(fs,"images",e.dataset.img))).data()?.data}catch(x){if(!navigator.onLine||x.code==="unavailable"||x.code==="resource-exhausted")throw x;console.error(x)}
+      if(okImg(d))e.setAttribute("src",d);else{missing++;e.replaceWith(h("p",{class:"miss"},"(사진을 찾지 못했습니다)"))}
+      say("사진을 담는 중입니다. "+(++done)+" / "+total);
+    }
+    const u=safeLink(p.link);
+    add(h("article",{},h("small",{},(p.pinned?"📌 공지 · ":"")+look(catOf(p))[0]+" "+catOf(p)+" · "+nm(p.uid)+" · "+time(p.createdAt)+" · 👍 "+ups(p).length),h("h3",{},p.title),body,u?h("p",{},h("a",{href:u.href},u.href)):null,
+      ...p.comments.map(c=>h("div",{class:"c"},h("small",{},"💬 "+nm(c.uid)+" · "+time(c.createdAt)),h("div",{class:"p"},c.text)))));
+  }
+  const lists=[];
+  for(const m of mem)if(m.iroom)try{
+    const x=iroom.upgrade(m.iroom),rs=x.rows.filter(r=>r.c.some(c=>c.t.trim()));if(!rs.length)continue;
+    lists.push(h("article",{},h("h3",{},"🌟 "+(m.name||"이전 참가자")+" 님의 이룸 리스트"),h("div",{class:"w"},h("table",{},h("tr",{},h("th",{},"연도"),...x.cols.map(c=>h("th",{},c))),...rs.map(r=>h("tr",{},h("th",{},r.y),...r.c.map(c=>h("td",{},c.t+(c.d?"\n✓ 이뤘어요!":"")))))))));
+  }catch(e){console.error(e)}
+  const raw=JSON.stringify({app:"MYINFO",version:1,at,posts,members:mem}).replace(/</g,"\\u003c");
+  const head='<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'"><title>MYINFO 백업</title><style>'+BKCSS+'</style></head><body><main>'
+    +h("div",{},h("h1",{},"MYINFO 백업"),h("small",{},time(at)+" · 글 "+posts.length+"개, 사진 "+(total-missing)+"장, 이룸 리스트 "+lists.length+"개")).outerHTML;
+  const blob=new Blob([head,"<h2>이룸 리스트</h2>",...(lists.length?lists.map(e=>e.outerHTML):["<p>없음</p>"]),"<h2>글</h2>",...(parts.length?parts:["<p>없음</p>"]),'</main><script type="application/json" id="myinfo-data">',raw,"</"+"script></body></html>"],{type:"text/html;charset=utf-8"});
+  return{blob,at,posts:posts.length,photos:total-missing,missing};
+}
+$("#backup").onclick=()=>{$("#bkmsg").textContent="";$("#side").classList.remove("open");$("#bkbox").showModal()};
+$("#bkgo").onclick=async()=>{
+  if(bking)return;bking=true;const b=$("#bkgo"),say=t=>$("#bkmsg").textContent=t;b.disabled=true;say("글을 모으는 중입니다.");
+  try{
+    if(!navigator.onLine)throw Error("offline");
+    const x=await makeBackup(say),t=new Date(x.at),z=n=>String(n).padStart(2,"0"),name=`MYINFO-backup-${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())}.html`,a=h("a",{href:URL.createObjectURL(x.blob),download:name});
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
+    try{localStorage.setItem(bkKey(),x.at)}catch{}bkLast();
+    say(`글 ${x.posts}개와 사진 ${x.photos}장을 담았습니다. 다운로드 폴더에서 "${name}" 파일을 확인하세요.`+(x.missing?` 사진 ${x.missing}장은 찾지 못해 빠졌습니다.`:""));
+  }catch(e){console.error(e);say(e.code==="resource-exhausted"?"오늘 읽을 수 있는 양을 다 썼습니다. 내일 다시 해주세요.":"백업하지 못했습니다. 파일은 만들어지지 않았습니다. 인터넷 연결을 확인하고 다시 눌러주세요.")}
+  finally{bking=false;b.disabled=false}
+};
 const only=id=>["#login","#wait","#app"].forEach(x=>$(x).hidden=x!==id);
 const stop=t=>{$("#wait").textContent=t;only("#wait")};
 let app,second,auth,fs,offs=[],offPosts;
@@ -929,11 +986,11 @@ else{
   onAuthStateChanged(auth,u=>{
     offs.forEach(f=>f());offs=[];offPosts?.();offPosts=null;
     document.querySelectorAll("dialog[open]").forEach(d=>d.close());
-    db.posts=[];PEOPLE=[];draft=false;imgs.clear();iroom.reset();$("#side").classList.remove("open");invites=[];admin=false;$("#invite").hidden=true;me=u?u.uid:null;tab="홈";author=null;sel=null;$("#selbar").hidden=true;$("#q").value="";
+    db.posts=[];PEOPLE=[];draft=false;imgs.clear();iroom.reset();$("#side").classList.remove("open");invites=[];admin=false;$("#backup").hidden=$("#invite").hidden=true;me=u?u.uid:null;tab="홈";author=null;sel=null;$("#selbar").hidden=true;$("#q").value="";
     if(!u){document.title=window.SITE_NAME;return only("#login")}
     loadSeen();stop("불러오는 중입니다.");
     offs=[iroom.watch(),
-      onSnapshot(collection(fs,"invites"),s=>{invites=s.docs.map(d=>d.id);$("#invite").hidden=false;if(!admin){admin=true;render()}if($("#invbox").open)drawInvites()},()=>{}),
+      onSnapshot(collection(fs,"invites"),s=>{invites=s.docs.map(d=>d.id);$("#invite").hidden=false;if(!admin){admin=true;$("#backup").hidden=false;bkLast();render()}if($("#invbox").open)drawInvites()},()=>{}),
       onSnapshot(collection(fs,"members"),s=>{PEOPLE=s.docs.filter(d=>d.data().name).map((d,i)=>({id:d.id,name:d.data().name,iroom:d.data().iroom,color:COLORS[i%COLORS.length]}));render();if(!s.metadata.fromCache&&!PEOPLE.some(p=>p.id===me))askName()},denied)
     ];
     watchPosts();
