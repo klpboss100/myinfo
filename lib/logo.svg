@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MYINFO">
+<path fill="#2743c4" d="M18 4h28a14 14 0 0 1 14 14v20a14 14 0 0 1-14 14H31L18.6 61.4A2 2 0 0 1 15 60v-8.3A14 14 0 0 1 4 38V18A14 14 0 0 1 18 4z"/>
+<circle cx="32" cy="16.5" r="5" fill="#ffc83d"/>
+<rect x="27.5" y="25" width="9" height="19" rx="4.5" fill="#fff"/>
+</svg>

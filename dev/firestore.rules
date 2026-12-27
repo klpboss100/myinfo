@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 방장: 친구를 초대하고 취소할 수 있습니다.
+    function isOwner() {
+      return request.auth != null && request.auth.token.email == 'a@example.com';
+    }
+
+    // 방장이거나, 초대받고 이메일을 확인한 사람만 들어옵니다.
+    function isMember() {
+      return isOwner() || (request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/invites/$(request.auth.token.email)));
+    }
+
+    match /invites/{email} {
+      allow read, write: if isOwner();
+    }
+
+    // 글: 4명만 봅니다. 내용 수정과 삭제는 글쓴이만 됩니다.
+    match /posts/{id} {
+      allow read: if isMember();
+      allow create: if isMember() && request.resource.data.uid == request.auth.uid;
+      allow update: if isMember()
+        && request.resource.data.uid == resource.data.uid
+        && (resource.data.uid == request.auth.uid
+            || request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['useful', 'tried', 'pinned', 'comments']));
+      allow delete: if isMember() && resource.data.uid == request.auth.uid;
+    }
+
+    // 사진: 4명이 함께 보고, 올린 사람만 바꾸거나 지웁니다.
+    match /images/{id} {
+      allow read: if isMember();
+      allow create: if isMember() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.data.size() < 500000;
+      allow update: if isMember() && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.data.size() < 500000;
+      allow delete: if isMember() && resource.data.uid == request.auth.uid;
+    }
+
+    // 표시 이름: 4명이 함께 보고, 본인 것만 바꿉니다.
+    match /members/{uid} {
+      allow read: if isMember();
+      allow write: if isMember() && request.auth.uid == uid;
+    }
+
+    // 보관함: 본인만 봅니다.
+    match /saves/{uid} {
+      allow read, write: if isMember() && request.auth.uid == uid;
+    }
+  }
+}
