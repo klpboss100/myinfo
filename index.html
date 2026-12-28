@@ -42,8 +42,8 @@ button{cursor:pointer}
 .sheet .y{position:sticky;left:0;z-index:2;background:#f4f6fa;min-width:98px;width:98px;border-right:2px solid #b7c1d6!important}.sheet thead .y{padding:9px 11px}
 .sheet .y input{font-weight:700;font-size:16px;padding:9px 0 0 11px;min-height:34px}
 .sheet textarea{resize:none;padding:9px 11px 4px;min-height:44px;overflow:hidden;line-height:1.5}
-.sheet .done{border:0;background:none;font-size:12.5px;color:var(--sub);padding:4px 11px 8px;min-height:32px;visibility:hidden}.sheet .has .done{visibility:visible}
-.sheet .ok{background:#e3f5ea}.sheet .ok textarea{color:#1c7441;font-weight:600}.sheet .ok .done{color:#1c7441;font-weight:700}
+.sheet .ok{background:#e3f5ea}.sheet .ok textarea{color:#1c7441;font-weight:600}#irMine td.ok:not(.goal)::after{content:"✓ 이뤘어요!";display:block;padding:0 11px 8px;font-size:12.5px;font-weight:700;color:#1c7441}
+#irMine td{cursor:text}#irView ul{list-style:none;margin:0;padding:0}#irView li{display:flex;gap:6px}#irView li i{font-style:normal}#irView .fin{color:#1c7441}#irWho #irPrint{margin-left:auto;border-radius:10px;padding:4px 13px}
 .sheet .x{position:absolute;right:3px;top:5px;border:0;background:none;color:var(--sub);border-radius:6px;width:28px;height:28px;font-size:16px;line-height:1}.sheet .x:hover{background:#fde8e6;color:#b3261e}.sheet .x.sure{width:auto;padding:0 7px;font-size:12px;background:#b3261e;color:#fff}
 #irWho{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}#irWho button{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 13px 4px 5px;min-height:36px}#irWho button[aria-pressed=true]{background:var(--soft);border-color:var(--main);color:var(--main);font-weight:700}
 #irTabs{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:12px}#irTabs button{border:0;background:none;border-radius:9px;padding:7px 16px;min-height:38px;font-weight:600;color:var(--sub)}#irTabs button[aria-pressed=true]{background:var(--main);color:#fff}
@@ -54,9 +54,9 @@ button{cursor:pointer}
 #plGoal{background:#fff8df;border:1px solid #ecdca0;border-radius:10px;padding:9px 13px;margin:0 0 10px;font-size:13.5px}#plJump{display:none}
 #plSheet th,#plSheet td{min-width:118px}#plSheet table{table-layout:fixed;min-width:860px}#plSheet .y{width:76px;min-width:76px;padding:11px 6px;text-align:center}#plSheet .y b{display:block;font-size:17px;letter-spacing:.03em;color:var(--main)}#plSheet .y small{color:var(--sub);font-weight:400}
 #plSheet .wk,#plSheet td .dt.wk{display:none}#plSheet td{cursor:text}#plSheet td.none{cursor:default}
-#plSheet thead th{padding:9px 11px}#plSheet td .dt{display:block;padding:6px 11px 0;font-size:11.5px;color:var(--sub)}#plSheet .its{padding:3px 8px 8px 11px;min-height:58px}#plSheet td.goal .its{padding-top:8px;min-height:78px}#plSheet textarea{min-height:0;padding:2px 0;flex:1;min-width:0}#plSheet td.goal textarea{font-weight:600}
+#plSheet thead th{padding:9px 11px}#plSheet td .dt{display:block;padding:6px 11px 0;font-size:11.5px;color:var(--sub)}.sheet .its{padding:9px 8px 8px 11px;min-height:58px}#plSheet .its{padding-top:3px}#plSheet td.goal .its{padding-top:8px;min-height:78px}.sheet .its textarea{min-height:0;padding:2px 0;flex:1;min-width:0}#plSheet td.goal textarea{font-weight:600}
 .it{display:flex;align-items:flex-start;gap:7px}.it input,.sheet .it input{flex:none;width:16px;height:16px;margin:5px 0 0;padding:0;min-height:0;accent-color:#1c7441;cursor:pointer}.it:not(.has) input{display:none}
-#plSheet .fin textarea,.wkcard .fin span{color:#1c7441;text-decoration:line-through;text-decoration-color:#7fb595}#plSheet .ok textarea{font-weight:400}
+.sheet .fin textarea,.wkcard .fin span{color:#1c7441;text-decoration:line-through;text-decoration-color:#7fb595}#plSheet .ok textarea{font-weight:400}
 .wkcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px 14px;margin:12px 0 0}.wkcard .head{margin:0 0 8px}.wkcard h3{margin:0;font-size:16px}.wkcard small{color:var(--sub);font-weight:400;font-size:12.5px}.wkin{display:grid;grid-template-columns:1fr 2fr;gap:18px}.wkin>div+div{border-left:1px solid var(--line);padding-left:18px}.wkcard ul{list-style:none;margin:4px 0 0;padding:0}.wkcard label{display:flex;gap:8px;align-items:flex-start;padding:4px 0;cursor:pointer;overflow-wrap:anywhere}.wkcard input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:#1c7441}.wkcard p{margin:6px 0 0;color:var(--sub)}
 #prMon{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#prMon button,#prYear button{border:1px solid var(--line);background:#fff;border-radius:9px;min-height:40px;font-weight:600}#prYear button{padding:0 16px}
 #paper{display:none}
@@ -211,7 +211,7 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
  html,body{background:#fff!important;height:auto!important;overflow:visible!important}
  body:has(#paper>*)>*:not(#paper){display:none!important}#paper{display:block;color:#000;font-size:10pt;line-height:1.4;overflow-wrap:anywhere;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  #paper h1{font-size:17pt;margin:0 0 5pt}#paper h1 small{font-size:12pt;font-weight:400}#paper .pg{margin:0 0 7pt;font-size:9.5pt}#paper ul{list-style:none;margin:0;padding:0}#paper li{display:flex;gap:4pt}#paper li i{font-style:normal}#paper small{color:#444}
- #paper table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8pt}#paper td,#paper th{border:.6pt solid #888;padding:2.5pt 4pt;vertical-align:top;text-align:left}#paper tbody td{height:35pt}#paper .m{width:34pt;text-align:center}#paper td small{font-size:7pt}#paper td.none{background:#eee}#paper tr,#paper .pw,#paper .pgoal{break-inside:avoid}#paper thead{display:table-header-group}
+ #paper table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8pt}#paper td,#paper th{border:.6pt solid #888;padding:2.5pt 4pt;vertical-align:top;text-align:left}#paper tbody td{height:35pt}#paper .pdream table{font-size:9.5pt}#paper .pdream tbody td{height:60pt}#paper .pdream .m{font-size:11pt;width:48pt;white-space:nowrap}#paper .m{width:34pt;text-align:center}#paper td small{font-size:7pt}#paper td.none{background:#eee}#paper tr,#paper .pw,#paper .pgoal{break-inside:avoid}#paper thead{display:table-header-group}
  #paper .pgoal{border:1.2pt solid #333;border-radius:5pt;padding:6pt 9pt;min-height:74pt;margin-bottom:8pt}#paper .pw{display:grid;grid-template-columns:78pt 1fr;border:.6pt solid #888;border-bottom:0;min-height:152pt}#paper .w5 .pw{min-height:121pt}#paper .pw:last-child{border-bottom:.6pt solid #888}#paper .pw>*{padding:6pt 8pt}#paper .pw>div{border-right:.6pt solid #888}#paper .pw small{display:block}
 }
 @media(pointer:coarse){
@@ -808,6 +808,47 @@ $("#form").cat.append(...CATS.map(c=>h("option",{value:c},look(c)[0]+" "+c)));
 $("#form").cat.onchange=fitForm;
 
 document.title=window.SITE_NAME;
+// 저장된 칸을 할 일 목록으로 바꿉니다. k가 없는 예전 칸은 칸 전체의 체크를 따릅니다.
+function todos(v){const a=(v?.t||"").split("\n").filter(x=>x.trim());return a.map((t,i)=>({t,d:v.k?.length===a.length?v.k[i]==="1":!!v.d}))}
+const pack=a=>{a=a.filter(x=>x.t.trim());return{t:a.map(x=>x.t).join("\n"),d:a.length>0&&a.every(x=>x.d),k:a.map(x=>x.d?1:0).join("")}};
+const growBox=t=>{t.style.height="auto";t.style.height=t.scrollHeight+"px"};
+// 할 일을 한 줄씩 적고 체크하는 칸. 연도 리스트와 월/주간 계획이 함께 씁니다.
+function todoCell(td,items,{label,hint,save:save0,paste}){
+  const wrap=h("div",{class:"its"});td.items=items;
+  const save=()=>{save0(pack(td.items));tint()},tint=()=>{const a=td.items.filter(x=>x.t.trim());td.classList.toggle("ok",a.length>0&&a.every(x=>x.d))};
+  // 할 일 한 줄. Enter를 누르거나 여러 줄을 붙여 넣으면 다음 할 일로 나뉩니다.
+  td.lay=(at,pos)=>{
+    if(!td.items.length)td.items=[{t:"",d:false}];
+    wrap.replaceChildren(...td.items.map((x,i)=>{
+      const c=h("input",{type:"checkbox","aria-label":"끝냄: "+x.t}),t=h("textarea",{rows:1,maxlength:300,"aria-label":label+" "+(i+1)+"번째",placeholder:i||td.items.length>1?"":hint||""}),e=h("div",{class:"it"},c,t);
+      const look=()=>{const has=!!x.t.trim();if(!has)x.d=false;c.checked=x.d;c.setAttribute("aria-label","끝냄: "+x.t);e.classList.toggle("has",has);e.classList.toggle("fin",x.d)};
+      t.value=x.t;look();
+      c.onchange=()=>{x.d=c.checked;look();save()};
+      const typed=()=>{
+        if(!td.items.includes(x))return; // 이미 나뉜 줄에서 늦게 온 입력 신호는 무시합니다.
+        if(!t.value.includes("\n")){x.t=t.value;growBox(t);look();return save()}
+        const a=t.value.replace(/\r/g,"").split("\n"),left=t.value.slice(0,t.selectionStart).split("\n"),n=td.items.indexOf(x),room=20-td.items.length+1;
+        if(a.length>room){toast("한 칸에는 할 일을 20개까지 적을 수 있습니다.");a.push(a.splice(room-1).join(" ").trim().slice(0,300))}
+        td.items.splice(n,1,...a.map((v,j)=>({t:v,d:x.d&&j===0})));td.lay(n+Math.min(left.length,a.length)-1,left.at(-1).length);save();
+      };
+      t.oninput=ev=>{if(!ev.isComposing||!t.value.includes("\n"))typed()};t.addEventListener("compositionend",()=>{if(t.value.includes("\n"))typed()});
+      t.onkeydown=ev=>{
+        if(ev.key!=="Backspace"||ev.isComposing||t.selectionStart||t.selectionEnd||!i)return;
+        const p=td.items[i-1];if((p.t+x.t).length>300)return;ev.preventDefault();const n=p.t.length;if(!p.t.trim())p.d=x.d;p.t+=x.t;td.items.splice(i,1);td.lay(i-1,n);save();
+      };
+      if(paste)t.onpaste=ev=>paste(ev,t);
+      t.onblur=()=>{if(!t.value.trim()&&td.items.length>1)setTimeout(()=>{if(!t.isConnected||document.activeElement===t||x.t.trim())return;if(td.contains(document.activeElement)){const q=td.items.indexOf(x);td.items.splice(q,1);e.remove();return}td.items=td.items.filter(z=>z.t.trim());td.lay()},150)};
+      return e;
+    }));
+    wrap.querySelectorAll("textarea").forEach(growBox);tint();
+    if(at!=null){const t=wrap.querySelectorAll("textarea")[at];t?.focus();t?.setSelectionRange(pos,pos)}
+  };
+  td.onclick=e=>{if(e.target===td||e.target===wrap)[...wrap.querySelectorAll("textarea")].at(-1).focus()};
+  td.append(wrap);td.lay();return td;
+}
+const marks=v=>h("ul",{},...todos(v).map(x=>h("li",{class:x.d?"fin":""},h("i",{},x.d?"☑":"☐"),h("span",{},x.t))));
+// 인쇄: 인쇄용 종이를 따로 만들어 그것만 찍습니다.
+function printPaper(land,page){$("#paper").replaceChildren(h("style",{},"@page{size:A4 "+(land?"landscape":"portrait")+";margin:10mm}"),page);window.print()}
 // 이룸 리스트: 원본은 본인 칸(saves)에 저장하고, 표는 친구들이 읽는 칸(members)에도 복사합니다.
 const iroom=(()=>{
 const T=$("#irMine table"),FIRST=2027,GOAL="월/주/일 목표",HINT=["예: 제주 한 달 살기","예: 매일 30분 걷기","예: 책 한 권 쓰기"];
@@ -832,10 +873,9 @@ function upgrade(x){
 let D=null,dirty=false,timer,who=null,ready=false,view=null,pane="year";
 const filled=x=>x.rows.some(r=>r.c.some(c=>c.t.trim()));
 const say=t=>$("#irSave").textContent=t;
-const norm=x=>x&&JSON.stringify([x.g,x.cols,x.rows.map(r=>[r.y,r.c.map(c=>[c.t,c.d])])]);
-const grow=t=>{t.style.height="auto";t.style.height=t.scrollHeight+"px"};
-const fit=()=>T.querySelectorAll("textarea").forEach(grow);
-function count(x=D){if(x===D&&view)return;const a=x.rows.flatMap(r=>r.c.slice(0,x.cols.length-x.g)).filter(c=>c.t.trim()),d=a.filter(c=>c.d).length;$("#irText").replaceChildren("이룬 것 ",el("b","",{textContent:d})," / 적은 것 "+a.length);$("#irBar").style.width=(a.length?d/a.length*100:0)+"%"}
+const norm=x=>x&&JSON.stringify([x.g,x.cols,x.rows.map(r=>[r.y,r.c.map(c=>{const p=pack(todos(c));return[p.t,p.k]})])]);
+const fit=()=>T.querySelectorAll("textarea").forEach(growBox);
+function count(x=D){if(x===D&&view)return;const a=x.rows.flatMap(r=>r.c.slice(0,x.cols.length-x.g)).flatMap(todos),d=a.filter(c=>c.d).length;$("#irText").replaceChildren("이룬 것 ",el("b","",{textContent:d})," / 적은 것 "+a.length);$("#irBar").style.width=(a.length?d/a.length*100:0)+"%"}
 function save(){dirty=true;say("저장하는 중입니다");count();clearTimeout(timer);timer=setTimeout(flush,700)}
 async function flush(){
   clearTimeout(timer);if(!dirty||!D||!who)return;dirty=false;
@@ -852,7 +892,7 @@ function watch(){
     const old=s.data()?.iroom&&!s.data().iroomOpen&&!s.metadata.fromCache&&filled(n);
     ready=true;show();if(!n)return;
     if(norm(n)===norm(D)){if(old){dirty=true;flush()}return}
-    const at=T.contains(document.activeElement)?document.activeElement.dataset.at:null;
+    const at=T.contains(document.activeElement)?document.activeElement.closest("[data-at]")?.dataset.at:null;
     D=JSON.parse(JSON.stringify(n));draw(at);if(old){dirty=true;flush()}
   },e=>{console.error(e);say("이룸 리스트를 불러오지 못했습니다. 새로고침해 주세요.")});
 }
@@ -870,7 +910,7 @@ function show(){
     return plan.show();
   }
   const had=document.activeElement?.dataset?.who;
-  $("#irWho").replaceChildren(who1(me,"내 리스트"),...PEOPLE.filter(p=>p.id!==me).map(p=>who1(p.id,p.name)));
+  $("#irWho").replaceChildren(who1(me,"내 리스트"),...PEOPLE.filter(p=>p.id!==me).map(p=>who1(p.id,p.name)),h("button",{type:"button",id:"irPrint","data-k":"irprint",onclick:printList},"🖨️ 인쇄"));
   if(had)document.querySelector('#irWho [data-who="'+had+'"]')?.focus();
   $("#irTitle").textContent="🌟 "+(f?f.name+" 님의":"나의")+" 이룸 리스트";
   $("#irMine").hidden=$(".irb").hidden=!!f;$("#irView").hidden=!f;
@@ -883,7 +923,14 @@ function show(){
   const k=x.cols.length-x.g;
   $("#irView").replaceChildren(h("div",{class:"sheet",tabindex:"0"},h("table",{},
     h("thead",{},h("tr",{},h("th",{class:"y",scope:"col"},"연도"),...x.cols.map((c,j)=>h("th",{scope:"col",class:j>=k?"goal":""},c)))),
-    h("tbody",{},...x.rows.filter(r=>r.c.some(c=>c.t.trim())).map(r=>h("tr",{},h("th",{class:"y",scope:"row"},r.y),...r.c.map((c,j)=>h("td",{class:j>=k?"goal":c.d?"ok":"","data-v":r.y+","+j},c.t,j<k&&c.d?h("small",{},"✓ 이뤘어요!"):null))))))));
+    h("tbody",{},...x.rows.filter(r=>r.c.some(c=>c.t.trim())).map(r=>h("tr",{},h("th",{class:"y",scope:"row"},r.y),...r.c.map((c,j)=>h("td",{class:j>=k?"goal":c.d?"ok":"","data-v":r.y+","+j},marks(c),j<k&&c.d?h("small",{},"✓ 이뤘어요!"):null))))))));
+}
+// 지금 보고 있는 연도 리스트를 인쇄합니다. 내 것은 빈 해도 넣어 손으로 적을 수 있게 합니다.
+function printList(){
+  const f=PEOPLE.find(p=>p.id===view),x=f?f.iroom&&upgrade(f.iroom):D;if(!x)return toast("인쇄할 내용이 없습니다.");
+  const rs=f?x.rows.filter(r=>r.c.some(c=>c.t.trim())):x.rows;if(!rs.length)return toast("인쇄할 내용이 없습니다.");
+  printPaper(true,h("div",{class:"pdream"},h("h1",{},(f?f.name+" 님의":"나의")+" 이룸 리스트"),h("p",{class:"pg"},"이루고 싶은 것을 기록하고, 이미 이루어졌다고 믿으며, 그 모습으로 오늘을 사는 습관 들이기"),
+    h("table",{},h("thead",{},h("tr",{},h("th",{class:"m"},"연도"),...x.cols.map(c=>h("th",{},c)))),h("tbody",{},...rs.map(r=>h("tr",{},h("th",{class:"m"},r.y),...r.c.map(c=>h("td",{},marks(c)))))))));
 }
 function reset(){clearTimeout(timer);ready=false;view=null;pane="year";$("#irq").value="";$("#irHits").hidden=true;$("#irHits").replaceChildren();$("#irView").replaceChildren();$("#irWho").replaceChildren();D=null;dirty=false;who=null;say("");T.tHead.replaceChildren();T.tBodies[0].replaceChildren();$("#irText").textContent=""}
 function xbtn(label,has,fn){const b=el("button","x",{type:"button",textContent:"×"});b.setAttribute("aria-label",label);b.title=label;b.onclick=()=>{if(!has()||b.classList.contains("sure"))return fn();b.classList.add("sure");b.textContent="지울까요?";setTimeout(()=>{b.classList.remove("sure");b.textContent="×"},3000)};return b}
@@ -902,17 +949,14 @@ function draw(focus){
       if(!/^\d{4}$/.test(inp.value)||v<1900){inp.value=r.y;return}r.y=v;D.rows.sort((a,b)=>a.y-b.y);save();draw()};
     y.append(inp);tr.append(y);
     r.c.forEach((c,j)=>{
-      const g=goalAt(j),td=el("td",g>=0?"goal":""),t=el("textarea","",{value:c.t,rows:1,maxLength:500}),b=el("button","done",{type:"button"});
-      t.dataset.at=i+","+j;t.setAttribute("aria-label",r.y+"년 "+D.cols[j]);if(i===0)t.placeholder=(g<0&&HINT[j])||"";
-      const look=()=>{const has=!!c.t.trim();if(!has)c.d=false;td.classList.toggle("has",has);td.classList.toggle("ok",c.d);b.textContent=c.d?"✓ 이뤘어요!":"○ 이뤘어요";b.setAttribute("aria-pressed",c.d)};
-      t.oninput=()=>{c.t=t.value;grow(t);look();save()};
-      t.onkeydown=e=>{if(g<0&&e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$(`[data-at="${i+1},${j}"]`)?.focus()}};
-      t.onpaste=e=>{const s=e.clipboardData.getData("text/plain").replace(/\r/g,"").replace(/\n$/,"");if(!s.includes("\t"))return;e.preventDefault();
-        let lost=false;s.split("\n").forEach((l,a)=>l.split("\t").forEach((v,k)=>{if(!D.cols[j+k]){if(v.trim())lost=true;return}if(!D.rows[i+a]&&D.rows.length<80)addRow();const q=D.rows[i+a]?.c[j+k];if(q)q.t=v.slice(0,500)}));save();draw([i,j]);if(lost)toast("칸이 모자라 오른쪽 일부는 넣지 못했습니다. 칸을 추가한 뒤 다시 붙여 넣어주세요.")};
-      b.onclick=()=>{c.d=!c.d;look();save()};
-      look();td.append(t);if(g<0)td.append(b);tr.append(td)});
+      const g=goalAt(j),td=el("td",g>=0?"goal":"");td.dataset.at=i+","+j;
+      todoCell(td,todos(c),{label:r.y+"년 "+D.cols[j],hint:i===0&&g<0&&HINT[j]||"",save:v=>{Object.assign(c,v);save()},
+        // 엑셀에서 복사한 표는 여러 칸에 나누어 넣습니다.
+        paste:e=>{const s=e.clipboardData.getData("text/plain").replace(/\r/g,"").replace(/\n$/,"");if(!s.includes("\t"))return;e.preventDefault();
+          let lost=false;s.split("\n").forEach((l,a)=>l.split("\t").forEach((v,k)=>{if(!D.cols[j+k]){if(v.trim())lost=true;return}if(!D.rows[i+a]&&D.rows.length<80)addRow();const q=D.rows[i+a]?.c[j+k];if(q)Object.assign(q,pack([{t:v.slice(0,500),d:false}]))}));save();draw([i,j]);if(lost)toast("칸이 모자라 오른쪽 일부는 넣지 못했습니다. 칸을 추가한 뒤 다시 붙여 넣어주세요.")}});
+      tr.append(td)});
     return tr}));
-  fit();count();if(focus)$(`[data-at="${focus}"]`)?.focus();
+  fit();count();if(focus)$(`[data-at="${focus}"] textarea`)?.focus();
 }
 function addRow(){D.rows.push({y:Math.max(...D.rows.map(r=>r.y))+1,c:D.cols.map(cell)})}
 function addCol(){const k=D.cols.length-D.g;D.cols.splice(k,0,"이룸 "+(k+1));D.rows.forEach(r=>r.c.splice(k,0,cell()))}
@@ -925,7 +969,7 @@ function find(){
   const box=$("#irHits"),ws=$("#irq").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   box.hidden=!ws.length;if(!ws.length)return box.replaceChildren();
   const has=t=>ws.every(w=>t.toLowerCase().includes(w)),title=t=>ws.join("").length>1&&has(t),hits=[];
-  const sheet=(x,name,fid)=>x.rows.forEach((row,i)=>row.c.forEach((c,j)=>{if(c.t.trim()&&(has(c.t)||title(x.cols[j])))hits.push({top:has(c.t),where:"🌟 "+name+" · "+row.y+"년 · "+x.cols[j],t:c.t,d:j<x.cols.length-x.g&&c.d,go(){pane="year";view=fid;show();flash(fid?$(`#irView [data-v="${row.y},${j}"]`):$(`[data-at="${i},${j}"]`))}})}));
+  const sheet=(x,name,fid)=>x.rows.forEach((row,i)=>row.c.forEach((c0,j)=>todos(c0).forEach((c,n)=>{if(has(c.t)||title(x.cols[j]))hits.push({top:has(c.t),where:"🌟 "+name+" · "+row.y+"년 · "+x.cols[j],t:c.t,d:j<x.cols.length-x.g&&c.d,go(){pane="year";view=fid;show();flash(fid?$(`#irView [data-v="${row.y},${j}"]`):[...document.querySelectorAll(`[data-at="${i},${j}"] textarea`)].find((t,z,a)=>t.value===c.t&&(z===n||a[n]?.value!==c.t)))}})})));
   if(D)sheet(D,"내 리스트",null);
   plan.list().forEach(p=>{if(has(p.t)||(p.goal&&title("이달의 목표")))hits.push({top:has(p.t),where:"🗓️ 내 계획 · "+p.where,t:p.t,d:p.d,go(){pane="plan";show();flash(plan.at(p))}})});
   PEOPLE.filter(p=>p.id!==me&&p.iroom).forEach(p=>{try{sheet(upgrade(p.iroom),p.name,p.id)}catch(e){console.error(e)}});
@@ -936,7 +980,7 @@ function find(){
 }
 $("#irq").oninput=find;
 $("#irq").onkeydown=e=>{if(e.isComposing)return;if(e.key==="Enter")$("#irHits button")?.click();if(e.key==="Escape"){e.target.value="";find()}};
-const goals=y=>D?D.rows.filter(r=>r.y===y).flatMap(r=>r.c.slice(0,D.cols.length-D.g)).filter(c=>c.t.trim()).map(c=>(c.d?"✓ ":"")+c.t.trim()):[];
+const goals=y=>D?D.rows.filter(r=>r.y===y).flatMap(r=>r.c.slice(0,D.cols.length-D.g)).flatMap(todos).map(x=>(x.d?"✓ ":"")+x.t.trim()):[];
 addEventListener("resize",fit);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)flush()});
 addEventListener("beforeunload",e=>{if(dirty){flush();e.preventDefault()}});
@@ -951,16 +995,12 @@ function weeksOf(y,m){
   for(let t=f;t<=n;t+=7)a.push(s(new Date(y,m,t-3))+" ~ "+s(new Date(y,m,t+3)));return a;
 }
 function weekNow(){const d=new Date(),t=new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7+3);return{y:t.getFullYear(),m:t.getMonth(),w:Math.ceil(t.getDate()/7)}}
-// 저장된 칸을 할 일 목록으로 바꿉니다. k가 없는 예전 칸은 칸 전체의 체크를 따릅니다.
-function todos(v){const a=(v?.t||"").split("\n").filter(x=>x.trim());return a.map((t,i)=>({t,d:v.k?.length===a.length?v.k[i]==="1":!!v.d}))}
-const pack=a=>{a=a.filter(x=>x.t.trim());return{t:a.map(x=>x.t).join("\n"),d:a.length>0&&a.every(x=>x.d),k:a.map(x=>x.d?1:0).join("")}};
 const plan=(()=>{
 const T=$("#plSheet table"),MIN=2026;
 let P={},dirty=new Set(),who=null,timer,year=0,drawn="",loaded=false;
 const say=t=>$("#plSave").textContent=t;
 const get=(y,k)=>P[y]?.[k]||{t:"",d:false};
-const grow=t=>{t.style.height="auto";t.style.height=t.scrollHeight+"px"};
-const fit=()=>{if(!$("#plan").hidden)T.querySelectorAll("textarea").forEach(grow)};
+const fit=()=>{if(!$("#plan").hidden)T.querySelectorAll("textarea").forEach(growBox)};
 function set(y,k,v){(P[y]=P[y]||{})[k]=v;dirty.add(y+"|"+k);say("저장하는 중입니다");clearTimeout(timer);timer=setTimeout(flush,700)}
 async function flush(){
   clearTimeout(timer);if(!dirty.size||!who)return;
@@ -981,38 +1021,9 @@ function watch(){
 const same=(a,b)=>a.t===b.t&&a.k===b.k;
 function sync(){T.querySelectorAll("td[data-pl]").forEach(td=>{const v=pack(todos(get(year,td.dataset.pl)));if(!same(pack(td.items),v)){td.items=todos(v);td.lay()}})}
 function box(m,w,label,hint){
-  const k=(m+1)+"_"+w,wrap=h("div",{class:"its"}),td=h("td",{class:w?"":"goal","data-pl":k}),y=year;
-  td.items=todos(get(y,k));
-  const save=()=>{set(y,k,pack(td.items));tint()},tint=()=>{const a=td.items.filter(x=>x.t.trim());td.classList.toggle("ok",a.length>0&&a.every(x=>x.d))};
-  // 할 일 한 줄. Enter를 누르거나 여러 줄을 붙여 넣으면 다음 할 일로 나뉩니다.
-  td.lay=(at,pos)=>{
-    if(!td.items.length)td.items=[{t:"",d:false}];
-    wrap.replaceChildren(...td.items.map((x,i)=>{
-      const c=h("input",{type:"checkbox","aria-label":"끝냄: "+x.t}),t=h("textarea",{rows:1,maxlength:300,"aria-label":label+" "+(i+1)+"번째",placeholder:i||td.items.length>1?"":hint||""}),e=h("div",{class:"it"},c,t);
-      const look=()=>{const has=!!x.t.trim();if(!has)x.d=false;c.checked=x.d;c.setAttribute("aria-label","끝냄: "+x.t);e.classList.toggle("has",has);e.classList.toggle("fin",x.d)};
-      t.value=x.t;look();
-      c.onchange=()=>{x.d=c.checked;look();save()};
-      const typed=()=>{
-        if(!td.items.includes(x))return; // 이미 나뉜 줄에서 늦게 온 입력 신호는 무시합니다.
-        if(!t.value.includes("\n")){x.t=t.value;grow(t);look();return save()}
-        const a=t.value.replace(/\r/g,"").split("\n"),left=t.value.slice(0,t.selectionStart).split("\n"),n=td.items.indexOf(x),room=20-td.items.length+1;
-        if(a.length>room){toast("한 칸에는 할 일을 20개까지 적을 수 있습니다.");a.push(a.splice(room-1).join(" ").trim().slice(0,300))}
-        td.items.splice(n,1,...a.map((v,j)=>({t:v,d:x.d&&j===0})));td.lay(n+Math.min(left.length,a.length)-1,left.at(-1).length);save();
-      };
-      t.oninput=ev=>{if(!ev.isComposing||!t.value.includes("\n"))typed()};t.addEventListener("compositionend",()=>{if(t.value.includes("\n"))typed()});
-      t.onkeydown=ev=>{
-        if(ev.key!=="Backspace"||ev.isComposing||t.selectionStart||t.selectionEnd||!i)return;
-        const p=td.items[i-1];if((p.t+x.t).length>300)return;ev.preventDefault();const n=p.t.length;if(!p.t.trim())p.d=x.d;p.t+=x.t;td.items.splice(i,1);td.lay(i-1,n);save();
-      };
-      t.onblur=()=>{if(!t.value.trim()&&td.items.length>1)setTimeout(()=>{if(!t.isConnected||document.activeElement===t||x.t.trim())return;if(td.contains(document.activeElement)){const q=td.items.indexOf(x);td.items.splice(q,1);e.remove();return}td.items=td.items.filter(z=>z.t.trim());td.lay()},150)};
-      return e;
-    }));
-    wrap.querySelectorAll("textarea").forEach(grow);tint();
-    if(at!=null){const t=wrap.querySelectorAll("textarea")[at];t?.focus();t?.setSelectionRange(pos,pos)}
-  };
+  const k=(m+1)+"_"+w,y=year,td=h("td",{class:w?"":"goal","data-pl":k});
   if(!w)td.append(h("span",{class:"dt wk"},"이달의 목표"));
-  td.onclick=e=>{if(e.target===td||e.target===wrap)[...wrap.querySelectorAll("textarea")].at(-1).focus()};
-  td.append(wrap);td.lay();return td;
+  return todoCell(td,todos(get(y,k)),{label,hint,save:v=>set(y,k,v)});
 }
 function draw(){
   const c=weekNow();drawn=year+"|"+c.y+c.m+c.w;$("#plYear").textContent=year+"년";$("#plPrev").disabled=year<=MIN;
@@ -1050,10 +1061,8 @@ function card(){
     h("div",{class:"wkin"},part(0,(c.m+1)+"월 목표","이달의 목표를 적어보세요."),part(c.w,"이번 주 · "+dt,"이번 주에 할 일을 적어보세요.")));
 }
 function open(){iroom.pane("plan");tab=DREAM;author=null;sel=null;$("#q").value="";const c=weekNow();if(year!==Math.max(MIN,c.y)){year=Math.max(MIN,c.y);drawn=""}render();now(false)}
-// 인쇄: 인쇄용 종이를 따로 만들어 그것만 찍습니다.
-const mark=x=>h("li",{class:x.d?"fin":""},h("i",{},x.d?"☑":"☐"),h("span",{},x.t));
 function paper(what){
-  const y=year,g=iroom.goals(y),li=(m,w)=>h("ul",{},...todos(get(y,(m+1)+"_"+w)).map(mark)),goal=g.length?h("p",{class:"pg"},h("b",{},y+"년에 이룰 것: "),g.join(" · ")):null;
+  const y=year,g=iroom.goals(y),li=(m,w)=>marks(get(y,(m+1)+"_"+w)),goal=g.length?h("p",{class:"pg"},h("b",{},y+"년에 이룰 것: "),g.join(" · ")):null;
   if(what==="year")return h("div",{class:"pyear"},h("h1",{},y+"년 월/주간 계획"),goal,h("table",{},h("thead",{},h("tr",{},h("th",{class:"m"},"월"),h("th",{},"이달의 목표"),...WK.map(w=>h("th",{},w)))),
     h("tbody",{},...MON.map((n,m)=>{const ws=weeksOf(y,m);return h("tr",{},h("th",{class:"m"},n),h("td",{},li(m,0)),...WK.map((_,i)=>ws[i]?h("td",{},h("small",{},ws[i]),li(m,i+1)):h("td",{class:"none"})))}))));
   const m=+what;return h("div",{class:"pmonth"+(weeksOf(y,m).length>4?" w5":"")},h("h1",{},y+"년 "+(m+1)+"월 ",h("small",{},MON[m])),goal,h("div",{class:"pgoal"},h("b",{},"이달의 목표"),li(m,0)),...weeksOf(y,m).map((d,i)=>h("div",{class:"pw"},h("div",{},h("b",{},WK[i]),h("small",{},d)),li(m,i+1))));
@@ -1063,8 +1072,7 @@ $("#plPrint").onclick=()=>{
   $("#prYear").replaceChildren(b("year",year+"년 한 해 표 (가로)"));$("#prMon").replaceChildren(...MON.map((n,m)=>b(m,(m+1)+"월")));$("#prbox").showModal();
 };
 function print(v){
-  $("#prbox").close();$("#paper").replaceChildren(h("style",{},"@page{size:A4 "+(v==="year"?"landscape":"portrait")+";margin:10mm}"),paper(v));
-  window.print();
+  $("#prbox").close();printPaper(v==="year",paper(v));
 }
 // 찾기에 쓰는 할 일 목록과, 찾은 할 일이 있는 칸으로 가기
 const list=()=>Object.keys(P).sort().flatMap(y=>MON.flatMap((_,m)=>[0,...weeksOf(+y,m).map((_,i)=>i+1)].flatMap(w=>todos(P[y][(m+1)+"_"+w]).map((x,i)=>({...x,y:+y,k:(m+1)+"_"+w,i,goal:!w,where:y+"년 "+(m+1)+"월 "+(w?WK[w-1]:"이달의 목표")})))));
@@ -1108,7 +1116,7 @@ async function makeBackup(say){
   const lists=[];
   for(const m of mem)if(m.iroom)try{
     const x=iroom.upgrade(m.iroom),rs=x.rows.filter(r=>r.c.some(c=>c.t.trim()));if(!rs.length)continue;
-    lists.push(h("article",{},h("h3",{},"🌟 "+(m.name||"이전 참가자")+" 님의 이룸 리스트"),h("div",{class:"w"},h("table",{},h("tr",{},h("th",{},"연도"),...x.cols.map(c=>h("th",{},c))),...rs.map(r=>h("tr",{},h("th",{},r.y),...r.c.map(c=>h("td",{},c.t+(c.d?"\n✓ 이뤘어요!":"")))))))));
+    lists.push(h("article",{},h("h3",{},"🌟 "+(m.name||"이전 참가자")+" 님의 이룸 리스트"),h("div",{class:"w"},h("table",{},h("tr",{},h("th",{},"연도"),...x.cols.map(c=>h("th",{},c))),...rs.map(r=>h("tr",{},h("th",{},r.y),...r.c.map(c=>h("td",{},todos(c).map(x=>(x.d?"✓ ":"· ")+x.t).join("\n")))))))));
   }catch(e){console.error(e)}
   await plan.flush();const mine=(await getDocFromServer(doc(fs,"saves",me))).data()?.plan||{},plans=[];
   for(const y of Object.keys(mine).sort()){
