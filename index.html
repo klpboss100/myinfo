@@ -50,6 +50,7 @@ button{cursor:pointer}
 #irFind{display:inline-block;margin:0 0 12px 10px;vertical-align:top;width:min(340px,100%)}#irq{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px 14px}
 #irHits{background:#fff;border:1px solid var(--main);border-radius:12px;margin-bottom:12px;max-height:340px;overflow:auto}#irHits p{margin:0;padding:10px 14px;color:var(--sub);font-size:13px}#irHits button{display:block;width:100%;text-align:left;border:0;border-top:1px solid #e6e9f1;background:none;padding:9px 14px;min-height:44px;overflow-wrap:anywhere}#irHits button:hover{background:#f3f6ff}#irHits button:focus-visible{outline-offset:-2px}#irHits small{display:block;color:var(--sub);font-size:12px}#irHits mark{background:#ffe48a;color:inherit;border-radius:3px}
 .hit{animation:hit 2.6s ease-out}@keyframes hit{0%,60%{background:#ffe48a;box-shadow:inset 0 0 0 3px #e0a800}}
+#view .bar{position:sticky;top:0;z-index:3;background:#fff;padding:8px 0;margin-top:-8px}
 .plbar{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}.plbar b{font-size:19px;min-width:74px;text-align:center}#plPrev,#plNext{font-size:18px;min-width:38px}#plSave{font-size:13px;color:var(--sub)}#plan .desc{margin:10px 0 0}
 #plGoal{background:#fff8df;border:1px solid #ecdca0;border-radius:10px;padding:9px 13px;margin:0 0 10px;font-size:13.5px}#plJump{display:none}
 #plSheet th,#plSheet td{min-width:118px}#plSheet table{table-layout:fixed;min-width:860px}#plSheet .y{width:76px;min-width:76px;padding:11px 6px;text-align:center}#plSheet .y b{display:block;font-size:17px;letter-spacing:.03em;color:var(--main)}#plSheet .y small{color:var(--sub);font-weight:400}
@@ -789,6 +790,17 @@ $("#form").onsubmit=async e=>{
   finally{busy=false;$("#submit").disabled=false;$("#submit").textContent=label}
 };
 $("#cform").onsubmit=e=>{e.preventDefault();const t=$("#ctext").value.trim(),p=db.posts.find(x=>x.id===openId);if(!t||!p)return;$("#ctext").value="";run(updateDoc(ref(p),{comments:arrayUnion({id:uid(),uid:me,text:t,createdAt:Date.now()})}))};
+// 창 바깥을 누르면 닫습니다. 글쓰기처럼 내용을 적는 창은 실수로 닫히지 않게 뺍니다.
+["#view","#prbox","#bkbox"].forEach(id=>{
+  const d=$(id);let down=false;
+  const out=e=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};
+  d.addEventListener("pointerdown",e=>down=out(e));
+  d.addEventListener("click",e=>{
+    if(!down||!out(e))return;down=false;
+    if(id==="#view"&&$("#ctext").value.trim())return toast("쓰던 댓글이 있습니다. 등록하거나, 그냥 닫으려면 '닫기'를 눌러주세요.");
+    d.close();
+  });
+});
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 $("#write").onclick=()=>edit();
 const tipOff=()=>{const t=$("#tip");if(t.matches(":popover-open"))t.hidePopover()};
