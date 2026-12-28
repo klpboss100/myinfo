@@ -52,7 +52,13 @@ button{cursor:pointer}
 .hit{animation:hit 2.6s ease-out}@keyframes hit{0%,60%{background:#ffe48a;box-shadow:inset 0 0 0 3px #e0a800}}
 #view .bar{position:sticky;top:0;z-index:3;background:#fff;padding:8px 0;margin-top:-8px}
 .plbar{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}.plbar b{font-size:19px;min-width:74px;text-align:center}#plPrev,#plNext{font-size:18px;min-width:38px}#plSave{font-size:13px;color:var(--sub)}#plan .desc{margin:10px 0 0}
-#plGoal{background:#fff8df;border:1px solid #ecdca0;border-radius:10px;padding:9px 13px;margin:0 0 10px;font-size:13.5px}#plJump{display:none}
+#plGoal{background:#fff8df;border:1px solid #ecdca0;border-radius:10px;padding:12px 15px;margin:0 0 10px;font-size:18px;font-weight:600;line-height:1.5}#plGoal b{color:var(--main);font-weight:800}
+.grip{flex:none;border:0;background:none;color:#5d6783;font-size:19px;line-height:1;width:20px;height:24px;padding:0;margin:0 -5px 0 -5px;border-radius:6px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.grip:hover{background:#e2e8fb;color:var(--main)}.it:not(.has) .grip{display:none}
+#ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;background:var(--ink);color:#fff;border-radius:9px;padding:7px 12px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 6px 20px rgba(20,28,55,.3)}
+.dragging,.dragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}.lift{opacity:.35}.sheet td.over{box-shadow:inset 0 0 0 3px var(--main);background:#e9eeff}.it.before{box-shadow:0 -2px 0 var(--main)}
+#itmenu{position:fixed;inset:auto;margin:0;border:1px solid #aab3c8;border-radius:12px;padding:5px;background:#fff;box-shadow:0 8px 28px rgba(20,28,55,.2)}#itmenu button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 14px;min-height:42px;border-radius:8px}#itmenu button:hover{background:var(--soft)}
+#carry{position:fixed;z-index:12;left:50%;transform:translateX(-50%);bottom:20px;display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--main);border-radius:14px;padding:9px 12px 9px 18px;box-shadow:0 8px 28px rgba(20,28,55,.2);width:max-content;max-width:calc(100vw - 16px)}#carry[hidden]{display:none}#carry button{white-space:nowrap}
+.carrying .sheet td,.carrying .sheet td *{cursor:copy}.carrying .sheet td:not(.none):hover{box-shadow:inset 0 0 0 3px var(--main)}body:has(#carry:not([hidden])) #toast{bottom:92px}#plJump{display:none}
 #plSheet th,#plSheet td{min-width:118px}#plSheet table{table-layout:fixed;min-width:860px}#plSheet .y{width:76px;min-width:76px;padding:11px 6px;text-align:center}#plSheet .y b{display:block;font-size:17px;letter-spacing:.03em;color:var(--main)}#plSheet .y small{color:var(--sub);font-weight:400}
 #plSheet .wk,#plSheet td .dt.wk{display:none}#plSheet td{cursor:text}#plSheet td.none{cursor:default}
 #plSheet thead th{padding:9px 11px}#plSheet td .dt{display:block;padding:6px 11px 0;font-size:11.5px;color:var(--sub)}.sheet .its{padding:9px 8px 8px 11px;min-height:58px}#plSheet .its{padding-top:3px}#plSheet td.goal .its{padding-top:8px;min-height:78px}.sheet .its textarea{min-height:0;padding:2px 0;flex:1;min-width:0}#plSheet td.goal textarea{font-weight:600}
@@ -181,6 +187,7 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
  #selbar{bottom:calc(84px + env(safe-area-inset-bottom));padding:8px 10px 8px 14px;gap:6px}#selbar b{margin-right:2px;font-size:13px}#seldel{min-width:92px;padding:7px 10px}
  .rows .pickov input,.list .pickov input{top:50%;right:14px;margin-top:-12px}.selon .nums{visibility:hidden}
  #mode{display:none}
+ #plGoal{font-size:17px}.grip{width:30px;height:32px;margin:-2px -6px 0 -2px;font-size:22px}#carry{bottom:calc(84px + env(safe-area-inset-bottom))}body:has(#carry:not([hidden])) #toast{bottom:164px}
  #irFind{display:block;margin:0 0 12px;width:100%}#irq{font-size:16px}#irTabs{display:flex}#irTabs button{flex:1;padding:7px 6px}
  #plJump{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:10px}#plJump button{border:1px solid var(--line);background:#fff;border-radius:9px;min-height:40px;font-size:12.5px;font-weight:700;padding:0}#plJump .cur{background:var(--main);color:#fff}
  #plSheet{background:none;border:0;overflow:visible}#plSheet table{min-width:0}#plSheet table,#plSheet tbody,#plSheet tr,#plSheet th,#plSheet td{display:block;width:auto;min-width:0}#plSheet thead,#plSheet td.none{display:none}
@@ -313,6 +320,8 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
 </form></dialog>
 
 <div id="paper" aria-hidden="true"></div>
+<div id="itmenu" popover role="group" aria-label="할 일 복사와 옮기기"><button type="button" data-a="text">📋 글자 복사</button><button type="button" data-a="cell">📋 이 칸 모두 글자 복사</button><button type="button" data-a="copy">➕ 다른 칸에 똑같이 넣기</button><button type="button" data-a="move">↔️ 다른 칸으로 옮기기</button></div>
+<div id="carry" role="status" hidden><b id="carrytxt"></b><button type="button" class="plain" id="carryoff">취소</button></div>
 <dialog id="prbox" aria-labelledby="prTitle"><div class="in">
   <div class="bar"><h2 id="prTitle">🖨️ 계획표 인쇄</h2><button type="button" class="plain" data-close>닫기</button></div>
   <b>한 해를 표 하나로</b><div id="prYear" class="acts"></div>
@@ -559,7 +568,7 @@ function render(){
   else if(tab==="새 글")out=section("새로 올라온 글",unread,"새 글을 모두 읽었어요.");
   else if(tab==="추천글")out=section("추천 많은 순서",liked,"아직 추천받은 글이 없어요. 좋은 글에 👍를 눌러보세요.");
   else out=section(look(tab)[0]+" "+tab+([SITE,"아이디어","분류용 기록"].includes(tab)?"":" 정보"),all.filter(p=>catOf(p)===tab),"아직 글이 없어요. 첫 정보를 올려보세요.");
-  const dream=tab===DREAM&&!q&&!author;$("#iroom").hidden=!dream;$("#main").hidden=dream;
+  const dream=tab===DREAM&&!q&&!author;$("#iroom").hidden=!dream;$("#main").hidden=dream;if(!dream&&carry)carryOff();
   if(sel){const ok=new Set(shown.filter(mayDel).map(p=>p.id));if(!ok.size)sel=null;else sel.forEach(i=>ok.has(i)||sel.delete(i))}
   const li=out.findIndex(e=>e.matches(".list,.gallery"));
   if(li>0){const e=out[li-1],b=h("div",{class:"headr"},selBtn(),out[li].matches(".list")?modeBtns():null);if(e.tagName==="H2")out[li-1]=h("div",{class:"head"},e,b);else e.append(b)}
@@ -825,16 +834,16 @@ function todos(v){const a=(v?.t||"").split("\n").filter(x=>x.trim());return a.ma
 const pack=a=>{a=a.filter(x=>x.t.trim());return{t:a.map(x=>x.t).join("\n"),d:a.length>0&&a.every(x=>x.d),k:a.map(x=>x.d?1:0).join("")}};
 const growBox=t=>{t.style.height="auto";t.style.height=t.scrollHeight+"px"};
 // 할 일을 한 줄씩 적고 체크하는 칸. 연도 리스트와 월/주간 계획이 함께 씁니다.
-function todoCell(td,items,{label,hint,save:save0,paste}){
+function todoCell(td,items,{label,hint,save:save0,paste,live}){
   const wrap=h("div",{class:"its"});td.items=items;
-  const save=()=>{save0(pack(td.items));tint()},tint=()=>{const a=td.items.filter(x=>x.t.trim());td.classList.toggle("ok",a.length>0&&a.every(x=>x.d))};
+  const save=td.keep=()=>{save0(pack(td.items));tint()},tint=()=>{const a=td.items.filter(x=>x.t.trim());td.classList.toggle("ok",a.length>0&&a.every(x=>x.d))};
   // 할 일 한 줄. Enter를 누르거나 여러 줄을 붙여 넣으면 다음 할 일로 나뉩니다.
   td.lay=(at,pos)=>{
     if(!td.items.length)td.items=[{t:"",d:false}];
     wrap.replaceChildren(...td.items.map((x,i)=>{
-      const c=h("input",{type:"checkbox","aria-label":"끝냄: "+x.t}),t=h("textarea",{rows:1,maxlength:300,"aria-label":label+" "+(i+1)+"번째",placeholder:i||td.items.length>1?"":hint||""}),e=h("div",{class:"it"},c,t);
+      const c=h("input",{type:"checkbox","aria-label":"끝냄: "+x.t}),t=h("textarea",{rows:1,maxlength:300,"aria-label":label+" "+(i+1)+"번째",placeholder:i||td.items.length>1?"":hint||""}),g=h("button",{type:"button",class:"grip",title:"끌어서 옮기기, 누르면 복사","aria-label":"옮기기와 복사: "+x.t},"⠿"),e=h("div",{class:"it"},c,t,g);
       const look=()=>{const has=!!x.t.trim();if(!has)x.d=false;c.checked=x.d;c.setAttribute("aria-label","끝냄: "+x.t);e.classList.toggle("has",has);e.classList.toggle("fin",x.d)};
-      t.value=x.t;look();
+      t.value=x.t;look();grip(g,td,x,live);
       c.onchange=()=>{x.d=c.checked;look();save()};
       const typed=()=>{
         if(!td.items.includes(x))return; // 이미 나뉜 줄에서 늦게 온 입력 신호는 무시합니다.
@@ -856,8 +865,77 @@ function todoCell(td,items,{label,hint,save:save0,paste}){
     if(at!=null){const t=wrap.querySelectorAll("textarea")[at];t?.focus();t?.setSelectionRange(pos,pos)}
   };
   td.onclick=e=>{if(e.target===td||e.target===wrap)[...wrap.querySelectorAll("textarea")].at(-1).focus()};
+  // 다른 칸에서 온 할 일 넣기, 이 칸에서 빼기
+  td.put=(x,at)=>{const a=td.items.filter(z=>z.t.trim());if(a.length>=20){toast("이 칸에는 할 일이 이미 20개 있습니다.");return false}a.splice(at??a.length,0,x);td.items=a;td.lay();save();return true};
+  td.take=x=>{td.items=td.items.filter(z=>z!==x&&z.t.trim());td.lay();save()};
   td.append(wrap);td.lay();return td;
 }
+// 할 일 옮기기와 복사: ⠿를 끌면 옮기고, 누르면 메뉴가 나옵니다. 휴대폰에서는 메뉴로 옮길 칸을 고르는 편이 쉽습니다.
+let carry=null,menuFor=null;
+const glow=td=>{td.classList.remove("hit");void td.offsetWidth;td.classList.add("hit");setTimeout(()=>td.classList.remove("hit"),2700)};
+const short=t=>[...t].length>16?[...t].slice(0,16).join("")+"…":t;
+const dropAt=(x,y)=>{const td=document.elementFromPoint(x,y)?.closest?.("#iroom td");return td?.put?td:null};
+// 넣은 뒤에 원래 자리에서 뺍니다. 순서를 지켜야 잘못되어도 내용이 사라지지 않습니다.
+function place(src,td,at,move){
+  const {x}=src,from=src.td;
+  if(move&&td===from){
+    if(!td.items.includes(x))return toast("그 사이 내용이 바뀌었습니다. 다시 해주세요.");
+    const a=td.items.filter(z=>z.t.trim()),i=a.indexOf(x);let to=at??a.length;if(to>i)to--;if(to===i)return;
+    a.splice(i,1);a.splice(to,0,x);td.items=a;td.lay();td.keep();return glow(td);
+  }
+  if(!td.put({t:x.t,d:move&&x.d},at))return;
+  glow(td);
+  if(!move)return toast("복사해서 넣었습니다.");
+  if(from.isConnected&&from.items.includes(x))from.take(x);
+  else{const v=src.live.get(),a=todos(v),i=a.findIndex(z=>z.t===x.t);if(i<0)return toast("넣었습니다. 원래 칸은 내용이 바뀌어 그대로 두었습니다.");a.splice(i,1);src.live.save(pack(a))}
+  toast("옮겼습니다.");
+}
+function grip(g,td,x,live){
+  let moved=false;
+  g.onclick=()=>{if(moved)return moved=false;openMenu(g,{td,x,live})};
+  g.onpointerdown=e=>{
+    if(e.button||carry)return;const x0=e.clientX,y0=e.clientY;let on=false,over=null,at=null,ghost,px=x0,py=y0,raf=0;moved=false;
+    const clear=()=>{over?.classList.remove("over");document.querySelectorAll(".it.before").forEach(n=>n.classList.remove("before"))};
+    const aim=()=>{clear();over=dropAt(px,py);at=null;if(!over)return;over.classList.add("over");const its=[...over.querySelectorAll(".it.has")],i=its.findIndex(n=>{const b=n.getBoundingClientRect();return py<b.top+b.height/2});if(i>=0){at=i;its[i].classList.add("before")}};
+    const roll=()=>{ // 화면 끝으로 끌면 저절로 넘어갑니다.
+      const dy=py<70?-12:py>innerHeight-90?12:0,sh=td.closest(".sheet"),b=sh?.getBoundingClientRect(),dx=b&&sh.scrollWidth>sh.clientWidth?(px<b.left+40?-10:px>b.right-40?10:0):0;
+      if(dy)scrollBy(0,dy);if(dx)sh.scrollLeft+=dx;if(dx||dy)aim();raf=requestAnimationFrame(roll)};
+    const mv=ev=>{
+      if(ev.pointerId!==e.pointerId)return;px=ev.clientX;py=ev.clientY;
+      if(!on){if(Math.hypot(px-x0,py-y0)<6)return;on=moved=true;ghost=h("div",{id:"ghost"},x.t);document.body.append(ghost);document.body.classList.add("dragging");g.closest(".it").classList.add("lift");roll()}
+      ghost.style.transform="translate("+(px+12)+"px,"+(py+8)+"px)";aim();
+    };
+    const end=ok=>ev=>{
+      if(ev.pointerId!=null&&ev.pointerId!==e.pointerId)return;if(ev.type==="keydown"&&ev.key!=="Escape")return;
+      cancelAnimationFrame(raf);for(const[k,f]of L)document.removeEventListener(k,f);
+      if(!on)return;const to=over,i=at;clear();ghost.remove();document.body.classList.remove("dragging");g.closest(".it")?.classList.remove("lift");setTimeout(()=>moved=false,50);
+      if(ok&&to)place({td,x,live},to,i,!(ev.ctrlKey||ev.altKey));
+    };
+    const L=[["pointermove",mv],["pointerup",end(true)],["pointercancel",end(false)],["keydown",end(false)]];
+    for(const[k,f]of L)document.addEventListener(k,f);
+  };
+}
+function openMenu(g,src){
+  menuFor=src;const m=$("#itmenu");m.showPopover();const b=g.getBoundingClientRect(),w=m.offsetWidth,hh=m.offsetHeight;
+  m.style.left=Math.max(8,Math.min(innerWidth-w-8,b.right-w))+"px";m.style.top=(b.bottom+hh+8>innerHeight?Math.max(8,b.top-hh-4):b.bottom+4)+"px";m.querySelector("button").focus();
+}
+async function clip(t){try{await navigator.clipboard.writeText(t);toast("복사했습니다. 붙여 넣을 곳에서 Ctrl + V를 누르세요.")}catch(e){console.error(e);toast("복사하지 못했습니다. 글자를 끌어서 선택한 뒤 복사해 주세요.")}}
+$("#itmenu").onclick=e=>{
+  const a=e.target.closest("button")?.dataset.a,s=menuFor;if(!a||!s)return;$("#itmenu").hidePopover();
+  if(a==="text")return clip(s.x.t);
+  if(a==="cell")return clip(s.td.items.filter(z=>z.t.trim()).map(z=>z.t).join("\n"));
+  carry={...s,move:a==="move"};document.body.classList.add("carrying");$("#carrytxt").textContent="'"+short(s.x.t)+"' "+(carry.move?"옮길 칸을 누르세요":"복사할 칸을 누르세요");$("#carry").hidden=false;
+};
+function carryOff(){carry=null;document.body.classList.remove("carrying");$("#carry").hidden=true}
+$("#carryoff").onclick=carryOff;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&carry)carryOff()});
+// 칸을 고르는 동안에는 칸을 눌러도 글자가 써지지 않습니다.
+$("#iroom").addEventListener("mousedown",e=>{if(carry&&e.target.closest("td"))e.preventDefault()},true);
+$("#iroom").addEventListener("click",e=>{
+  const td=carry&&e.target.closest("td");if(!td)return;e.preventDefault();e.stopPropagation();
+  if(!td.put)return toast("이 칸에는 넣을 수 없습니다. 내 칸을 눌러주세요.");
+  const c=carry;carryOff();place(c,td,null,c.move);
+},true);
 const marks=v=>h("ul",{},...todos(v).map(x=>h("li",{class:x.d?"fin":""},h("i",{},x.d?"☑":"☐"),h("span",{},x.t))));
 // 인쇄: 인쇄용 종이를 따로 만들어 그것만 찍습니다.
 function printPaper(land,page){$("#paper").replaceChildren(h("style",{},"@page{size:A4 "+(land?"landscape":"portrait")+";margin:10mm}"),page);window.print()}
@@ -944,7 +1022,7 @@ function printList(){
   printPaper(true,h("div",{class:"pdream"},h("h1",{},(f?f.name+" 님의":"나의")+" 이룸 리스트"),h("p",{class:"pg"},"이루고 싶은 것을 기록하고, 이미 이루어졌다고 믿으며, 그 모습으로 오늘을 사는 습관 들이기"),
     h("table",{},h("thead",{},h("tr",{},h("th",{class:"m"},"연도"),...x.cols.map(c=>h("th",{},c)))),h("tbody",{},...rs.map(r=>h("tr",{},h("th",{class:"m"},r.y),...r.c.map(c=>h("td",{},marks(c)))))))));
 }
-function reset(){clearTimeout(timer);ready=false;view=null;pane="year";$("#irq").value="";$("#irHits").hidden=true;$("#irHits").replaceChildren();$("#irView").replaceChildren();$("#irWho").replaceChildren();D=null;dirty=false;who=null;say("");T.tHead.replaceChildren();T.tBodies[0].replaceChildren();$("#irText").textContent=""}
+function reset(){clearTimeout(timer);carryOff();ready=false;view=null;pane="year";$("#irq").value="";$("#irHits").hidden=true;$("#irHits").replaceChildren();$("#irView").replaceChildren();$("#irWho").replaceChildren();D=null;dirty=false;who=null;say("");T.tHead.replaceChildren();T.tBodies[0].replaceChildren();$("#irText").textContent=""}
 function xbtn(label,has,fn){const b=el("button","x",{type:"button",textContent:"×"});b.setAttribute("aria-label",label);b.title=label;b.onclick=()=>{if(!has()||b.classList.contains("sure"))return fn();b.classList.add("sure");b.textContent="지울까요?";setTimeout(()=>{b.classList.remove("sure");b.textContent="×"},3000)};return b}
 function draw(focus){
   const h=el("tr"),y0=el("th","y",{textContent:"연도"});y0.scope="col";h.append(y0);
@@ -962,7 +1040,7 @@ function draw(focus){
     y.append(inp);tr.append(y);
     r.c.forEach((c,j)=>{
       const g=goalAt(j),td=el("td",g>=0?"goal":"");td.dataset.at=i+","+j;
-      todoCell(td,todos(c),{label:r.y+"년 "+D.cols[j],hint:i===0&&g<0&&HINT[j]||"",save:v=>{Object.assign(c,v);save()},
+      todoCell(td,todos(c),{label:r.y+"년 "+D.cols[j],hint:i===0&&g<0&&HINT[j]||"",save:v=>{Object.assign(c,v);save()},live:{get:()=>D?.rows.find(z=>z.y===r.y)?.c[j],save:v=>{const q=D?.rows.find(z=>z.y===r.y)?.c[j];if(!q)return;Object.assign(q,v);save();draw()}},
         // 엑셀에서 복사한 표는 여러 칸에 나누어 넣습니다.
         paste:e=>{const s=e.clipboardData.getData("text/plain").replace(/\r/g,"").replace(/\n$/,"");if(!s.includes("\t"))return;e.preventDefault();
           let lost=false;s.split("\n").forEach((l,a)=>l.split("\t").forEach((v,k)=>{if(!D.cols[j+k]){if(v.trim())lost=true;return}if(!D.rows[i+a]&&D.rows.length<80)addRow();const q=D.rows[i+a]?.c[j+k];if(q)Object.assign(q,pack([{t:v.slice(0,500),d:false}]))}));save();draw([i,j]);if(lost)toast("칸이 모자라 오른쪽 일부는 넣지 못했습니다. 칸을 추가한 뒤 다시 붙여 넣어주세요.")}});
@@ -1035,7 +1113,7 @@ function sync(){T.querySelectorAll("td[data-pl]").forEach(td=>{const v=pack(todo
 function box(m,w,label,hint){
   const k=(m+1)+"_"+w,y=year,td=h("td",{class:w?"":"goal","data-pl":k});
   if(!w)td.append(h("span",{class:"dt wk"},"이달의 목표"));
-  return todoCell(td,todos(get(y,k)),{label,hint,save:v=>set(y,k,v)});
+  return todoCell(td,todos(get(y,k)),{label,hint,save:v=>set(y,k,v),live:{get:()=>get(y,k),save:v=>{set(y,k,v);if(year===y)sync()}}});
 }
 function draw(){
   const c=weekNow();drawn=year+"|"+c.y+c.m+c.w;$("#plYear").textContent=year+"년";$("#plPrev").disabled=year<=MIN;
