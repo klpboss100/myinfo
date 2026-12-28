@@ -47,6 +47,9 @@ button{cursor:pointer}
 .sheet .x{position:absolute;right:3px;top:5px;border:0;background:none;color:var(--sub);border-radius:6px;width:28px;height:28px;font-size:16px;line-height:1}.sheet .x:hover{background:#fde8e6;color:#b3261e}.sheet .x.sure{width:auto;padding:0 7px;font-size:12px;background:#b3261e;color:#fff}
 #irWho{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}#irWho button{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 13px 4px 5px;min-height:36px}#irWho button[aria-pressed=true]{background:var(--soft);border-color:var(--main);color:var(--main);font-weight:700}
 #irTabs{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:12px}#irTabs button{border:0;background:none;border-radius:9px;padding:7px 16px;min-height:38px;font-weight:600;color:var(--sub)}#irTabs button[aria-pressed=true]{background:var(--main);color:#fff}
+#irFind{display:inline-block;margin:0 0 12px 10px;vertical-align:top;width:min(340px,100%)}#irq{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px 14px}
+#irHits{background:#fff;border:1px solid var(--main);border-radius:12px;margin-bottom:12px;max-height:340px;overflow:auto}#irHits p{margin:0;padding:10px 14px;color:var(--sub);font-size:13px}#irHits button{display:block;width:100%;text-align:left;border:0;border-top:1px solid #e6e9f1;background:none;padding:9px 14px;min-height:44px;overflow-wrap:anywhere}#irHits button:hover{background:#f3f6ff}#irHits button:focus-visible{outline-offset:-2px}#irHits small{display:block;color:var(--sub);font-size:12px}#irHits mark{background:#ffe48a;color:inherit;border-radius:3px}
+.hit{animation:hit 2.6s ease-out}@keyframes hit{0%,60%{background:#ffe48a;box-shadow:inset 0 0 0 3px #e0a800}}
 .plbar{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}.plbar b{font-size:19px;min-width:74px;text-align:center}#plPrev,#plNext{font-size:18px;min-width:38px}#plSave{font-size:13px;color:var(--sub)}#plan .desc{margin:10px 0 0}
 #plGoal{background:#fff8df;border:1px solid #ecdca0;border-radius:10px;padding:9px 13px;margin:0 0 10px;font-size:13.5px}#plJump{display:none}
 #plSheet th,#plSheet td{min-width:118px}#plSheet table{table-layout:fixed;min-width:860px}#plSheet .y{width:76px;min-width:76px;padding:11px 6px;text-align:center}#plSheet .y b{display:block;font-size:17px;letter-spacing:.03em;color:var(--main)}#plSheet .y small{color:var(--sub);font-weight:400}
@@ -177,7 +180,7 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
  #selbar{bottom:calc(84px + env(safe-area-inset-bottom));padding:8px 10px 8px 14px;gap:6px}#selbar b{margin-right:2px;font-size:13px}#seldel{min-width:92px;padding:7px 10px}
  .rows .pickov input,.list .pickov input{top:50%;right:14px;margin-top:-12px}.selon .nums{visibility:hidden}
  #mode{display:none}
- #irTabs{display:flex}#irTabs button{flex:1;padding:7px 6px}
+ #irFind{display:block;margin:0 0 12px;width:100%}#irq{font-size:16px}#irTabs{display:flex}#irTabs button{flex:1;padding:7px 6px}
  #plJump{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:10px}#plJump button{border:1px solid var(--line);background:#fff;border-radius:9px;min-height:40px;font-size:12.5px;font-weight:700;padding:0}#plJump .cur{background:var(--main);color:#fff}
  #plSheet{background:none;border:0;overflow:visible}#plSheet table{min-width:0}#plSheet table,#plSheet tbody,#plSheet tr,#plSheet th,#plSheet td{display:block;width:auto;min-width:0}#plSheet thead,#plSheet td.none{display:none}
  #plSheet tbody tr{border:1px solid #cfd6e4!important;border-radius:12px;overflow:hidden;background:#fff;margin-bottom:12px;scroll-margin-top:12px}#plSheet tr>*{border-right:0!important;border-top:0!important}#plSheet .y{position:static;width:auto;text-align:left;padding:9px 12px}#plSheet .y b{display:inline;margin-right:7px}#plSheet .wk{display:inline;font-weight:700}#plSheet td .dt.wk{display:block}#plSheet .its,#plSheet td.goal .its{min-height:44px;padding-top:3px}.it input,.sheet .it input{width:22px;height:22px;margin-top:4px}.wkin{grid-template-columns:1fr;gap:12px}.wkin>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px}.wkcard label{padding:7px 0}#prMon{grid-template-columns:repeat(4,1fr)}
@@ -252,6 +255,8 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
     <div class="irh"><div><h2 id="irTitle">🌟 나의 이룸 리스트</h2><p>이루고 싶은 것을 기록하고, 이미 이루어졌다고 믿으며, 그 모습으로 오늘을 사는 습관 들이기</p></div>
     <div class="prog"><span id="irText"></span><div class="track"><i id="irBar"></i></div></div></div>
     <div id="irTabs" role="group" aria-label="연도 리스트와 월/주간 계획 바꾸기"><button type="button" data-pane="year" aria-pressed="true">🌟 연도 리스트</button><button type="button" data-pane="plan" aria-pressed="false">🗓️ 월/주간 계획</button></div>
+    <div id="irFind"><input type="search" id="irq" maxlength="60" autocomplete="off" placeholder="🔍 이룸 리스트와 계획에서 찾기" aria-label="이룸 리스트와 월/주간 계획에서 제목과 내용 찾기"></div>
+    <div id="irHits" role="region" aria-label="찾은 결과" hidden></div>
     <div id="plan" hidden>
       <div class="plbar"><button type="button" class="plain" id="plPrev" aria-label="이전 해">‹</button><b id="plYear" role="status"></b><button type="button" class="plain" id="plNext" aria-label="다음 해">›</button><button type="button" class="plain" id="plNow">이번 주로</button><button type="button" class="plain" id="plPrint">🖨️ 인쇄</button><span id="plSave" role="status"></span></div>
       <p id="plGoal"></p>
@@ -854,6 +859,7 @@ function watch(){
 // 누구의 표를 볼지 고르는 단추와, 친구 표(읽기만 가능)
 function show(){
   if($("#iroom").hidden||!me)return;
+  if($("#irq").value.trim()&&!$("#irHits").contains(document.activeElement))find();
   if(view&&!PEOPLE.some(p=>p.id===view))view=null;
   const f=PEOPLE.find(p=>p.id===view),who1=(id,label)=>h("button",{type:"button","data-k":"w"+id,"data-who":id,"aria-pressed":(view||me)===id,onclick:()=>{view=id===me?null:id;show()}},av(id),label);
   document.querySelectorAll("#irTabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pane===pane));
@@ -877,9 +883,9 @@ function show(){
   const k=x.cols.length-x.g;
   $("#irView").replaceChildren(h("div",{class:"sheet",tabindex:"0"},h("table",{},
     h("thead",{},h("tr",{},h("th",{class:"y",scope:"col"},"연도"),...x.cols.map((c,j)=>h("th",{scope:"col",class:j>=k?"goal":""},c)))),
-    h("tbody",{},...x.rows.filter(r=>r.c.some(c=>c.t.trim())).map(r=>h("tr",{},h("th",{class:"y",scope:"row"},r.y),...r.c.map((c,j)=>h("td",{class:j>=k?"goal":c.d?"ok":""},c.t,j<k&&c.d?h("small",{},"✓ 이뤘어요!"):null))))))));
+    h("tbody",{},...x.rows.filter(r=>r.c.some(c=>c.t.trim())).map(r=>h("tr",{},h("th",{class:"y",scope:"row"},r.y),...r.c.map((c,j)=>h("td",{class:j>=k?"goal":c.d?"ok":"","data-v":r.y+","+j},c.t,j<k&&c.d?h("small",{},"✓ 이뤘어요!"):null))))))));
 }
-function reset(){clearTimeout(timer);ready=false;view=null;pane="year";$("#irView").replaceChildren();$("#irWho").replaceChildren();D=null;dirty=false;who=null;say("");T.tHead.replaceChildren();T.tBodies[0].replaceChildren();$("#irText").textContent=""}
+function reset(){clearTimeout(timer);ready=false;view=null;pane="year";$("#irq").value="";$("#irHits").hidden=true;$("#irHits").replaceChildren();$("#irView").replaceChildren();$("#irWho").replaceChildren();D=null;dirty=false;who=null;say("");T.tHead.replaceChildren();T.tBodies[0].replaceChildren();$("#irText").textContent=""}
 function xbtn(label,has,fn){const b=el("button","x",{type:"button",textContent:"×"});b.setAttribute("aria-label",label);b.title=label;b.onclick=()=>{if(!has()||b.classList.contains("sure"))return fn();b.classList.add("sure");b.textContent="지울까요?";setTimeout(()=>{b.classList.remove("sure");b.textContent="×"},3000)};return b}
 function draw(focus){
   const h=el("tr"),y0=el("th","y",{textContent:"연도"});y0.scope="col";h.append(y0);
@@ -913,6 +919,23 @@ function addCol(){const k=D.cols.length-D.g;D.cols.splice(k,0,"이룸 "+(k+1));D
 $("#irRow").onclick=()=>{if(!D||D.rows.length>=80)return;addRow();save();draw([D.rows.length-1,0])};
 $("#irCol").onclick=()=>{if(!D||D.cols.length>=12)return;addCol();save();draw([0,D.cols.length-D.g-1])};
 document.querySelectorAll("#irTabs button").forEach(b=>b.onclick=()=>{pane=b.dataset.pane;show();if(pane==="plan")plan.now(false)});
+// 찾기: 내 연도 리스트, 친구들의 연도 리스트, 내 월/주간 계획에서 칸 제목과 내용을 찾습니다.
+const flash=e=>{if(!e)return toast("그 사이 내용이 바뀌었습니다. 다시 찾아주세요.");const b=e.closest("td");b.scrollIntoView({block:"center"});b.classList.remove("hit");void b.offsetWidth;b.classList.add("hit");setTimeout(()=>b.classList.remove("hit"),2700);if(e.tagName==="TEXTAREA")e.focus({preventScroll:true})};
+function find(){
+  const box=$("#irHits"),ws=$("#irq").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  box.hidden=!ws.length;if(!ws.length)return box.replaceChildren();
+  const has=t=>ws.every(w=>t.toLowerCase().includes(w)),title=t=>ws.join("").length>1&&has(t),hits=[];
+  const sheet=(x,name,fid)=>x.rows.forEach((row,i)=>row.c.forEach((c,j)=>{if(c.t.trim()&&(has(c.t)||title(x.cols[j])))hits.push({top:has(c.t),where:"🌟 "+name+" · "+row.y+"년 · "+x.cols[j],t:c.t,d:j<x.cols.length-x.g&&c.d,go(){pane="year";view=fid;show();flash(fid?$(`#irView [data-v="${row.y},${j}"]`):$(`[data-at="${i},${j}"]`))}})}));
+  if(D)sheet(D,"내 리스트",null);
+  plan.list().forEach(p=>{if(has(p.t)||(p.goal&&title("이달의 목표")))hits.push({top:has(p.t),where:"🗓️ 내 계획 · "+p.where,t:p.t,d:p.d,go(){pane="plan";show();flash(plan.at(p))}})});
+  PEOPLE.filter(p=>p.id!==me&&p.iroom).forEach(p=>{try{sheet(upgrade(p.iroom),p.name,p.id)}catch(e){console.error(e)}});
+  hits.sort((a,b)=>b.top-a.top);
+  // 찾은 낱말에 색을 칠합니다.
+  const lit=t=>{const re=new RegExp("("+ws.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","gi");return t.split(re).map((x,i)=>i%2?h("mark",{},x):x)};
+  box.replaceChildren(h("p",{role:"status"},hits.length?hits.length+"개를 찾았습니다."+(hits.length>100?" 100개까지만 보여줍니다.":" 누르면 그 칸으로 갑니다."):"찾는 내용이 없습니다. 다른 낱말로 찾아보세요."),...hits.slice(0,100).map(x=>h("button",{type:"button",onclick:x.go},h("small",{},...lit(x.where)),x.d?"✓ ":"",...lit(x.t))));
+}
+$("#irq").oninput=find;
+$("#irq").onkeydown=e=>{if(e.isComposing)return;if(e.key==="Enter")$("#irHits button")?.click();if(e.key==="Escape"){e.target.value="";find()}};
 const goals=y=>D?D.rows.filter(r=>r.y===y).flatMap(r=>r.c.slice(0,D.cols.length-D.g)).filter(c=>c.t.trim()).map(c=>(c.d?"✓ ":"")+c.t.trim()):[];
 addEventListener("resize",fit);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)flush()});
@@ -1043,13 +1066,19 @@ function print(v){
   $("#prbox").close();$("#paper").replaceChildren(h("style",{},"@page{size:A4 "+(v==="year"?"landscape":"portrait")+";margin:10mm}"),paper(v));
   window.print();
 }
+// 찾기에 쓰는 할 일 목록과, 찾은 할 일이 있는 칸으로 가기
+const list=()=>Object.keys(P).sort().flatMap(y=>MON.flatMap((_,m)=>[0,...weeksOf(+y,m).map((_,i)=>i+1)].flatMap(w=>todos(P[y][(m+1)+"_"+w]).map((x,i)=>({...x,y:+y,k:(m+1)+"_"+w,i,goal:!w,where:y+"년 "+(m+1)+"월 "+(w?WK[w-1]:"이달의 목표")})))));
+function at(p){
+  if(year!==p.y){flush();year=p.y;draw();show()}
+  const a=[...T.querySelectorAll(`[data-pl="${p.k}"] textarea`)];return a[p.i]?.value===p.t?a[p.i]:a.find(t=>t.value===p.t);
+}
 const turn=n=>{flush();year=Math.max(MIN,year+n);draw();show()};
 $("#plPrev").onclick=()=>loaded&&turn(-1);$("#plNext").onclick=()=>loaded&&turn(1);$("#plNow").onclick=()=>now(true);
 function reset(){clearTimeout(timer);P={};dirty=new Set();who=null;year=0;drawn="";loaded=false;say("");T.tHead.replaceChildren();T.tBodies[0].replaceChildren();$("#plGoal").replaceChildren();$("#paper").replaceChildren();$("#plYear").textContent=""}
 addEventListener("resize",fit);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)flush()});
 addEventListener("beforeunload",e=>{if(dirty.size){flush();e.preventDefault()}});
-return{watch,reset,flush,show,now,card};
+return{watch,reset,flush,show,now,card,list,at};
 })();
 // 백업: 모든 내용을 HTML 파일 하나로 만듭니다. 되살릴 때 쓰는 원본 자료도 파일 안에 함께 넣습니다.
 let bking=false;
