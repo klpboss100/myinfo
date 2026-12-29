@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>MYINFO</title>
-<link rel="icon" href="lib/logo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="lib/icon.png">
-<meta name="description" content="정보지식공유">
-<meta property="og:title" content="MYINFO">
-<meta property="og:description" content="정보지식공유">
+<title>이룸 IROOM</title>
+<link rel="icon" href="lib/iroom.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="lib/iroom-icon.png">
+<meta name="description" content="함께 이루는 방. 좋은 정보를 나누고, 이루고 싶은 것을 적고 실천합니다.">
+<meta property="og:title" content="이룸 IROOM">
+<meta property="og:description" content="함께 이루는 방. 좋은 정보를 나누고, 이루고 싶은 것을 적고 실천합니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://klpboss100.github.io/myinfo/">
-<meta property="og:image" content="https://klpboss100.github.io/myinfo/lib/share.png">
+<meta property="og:image" content="https://klpboss100.github.io/myinfo/lib/iroom-share.png">
 <link rel="stylesheet" href="lib/font/font.css">
 <style>
 :root{color-scheme:light;--bg:#edf0f5;--card:#fff;--ink:#1a2238;--sub:#586078;--line:#d5dae5;--main:#2743c4;--soft:#e3e8fb}
@@ -52,7 +52,7 @@ button{cursor:pointer}
 .hit{animation:hit 2.6s ease-out}@keyframes hit{0%,60%{background:#ffe48a;box-shadow:inset 0 0 0 3px #e0a800}}
 #view .bar{position:sticky;top:0;z-index:3;background:#fff;padding:8px 0;margin-top:-8px}
 #guide{max-width:860px}#guide h2{margin:22px 0 12px;font-size:19px}#guide h3{font-size:16px;margin:26px 0 9px}#guide p{margin:5px 0 0}
-.gwhy{background:#fff;border:1px solid var(--line);border-left:5px solid var(--main);border-radius:12px;padding:15px 18px}.gwhy b{font-size:17px}
+.gwhy{background:#fff;border:1px solid var(--line);border-left:5px solid var(--main);border-radius:12px;padding:15px 18px}.gwhy .gt{font-size:17px}
 .gsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gsteps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start}.gsteps i{font-style:normal;font-size:24px}.gsteps button{margin-top:auto;min-height:40px}.gsteps p{padding-bottom:12px}
 #guide details{background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:7px}#guide summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}#guide details>div{padding:0 16px 14px;line-height:1.7}#guide details[open] summary{color:var(--main)}#guide ul{margin:0;padding-left:20px}
 .gask{margin-top:26px;background:var(--soft);border-radius:12px;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -130,8 +130,8 @@ h2{font-size:16px;margin:24px 0 8px;letter-spacing:-.02em}
 .logo{display:flex;align-items:center;gap:9px;line-height:1}
 .logo img{width:40px;height:40px;flex:none}
 .logo span{display:grid;gap:4px}
-.logo b{font-size:23px;font-weight:800;letter-spacing:-.02em}.logo i{font-style:normal;color:var(--main)}
-.logo small{font-size:11px;font-weight:500;letter-spacing:.02em;color:var(--sub);text-align:justify;text-align-last:justify}
+.logo b{font-size:23px;font-weight:800;letter-spacing:-.02em}.logo i{font-style:normal;color:var(--main);font-size:.8em}
+.logo small{font-size:11px;font-weight:500;letter-spacing:.02em;color:var(--sub);}
 .login .logo{justify-content:center;margin-bottom:10px;gap:12px}.login .logo img{width:60px;height:60px}.login .logo b{font-size:34px}.login .logo small{font-size:14px;letter-spacing:.06em}
 .primary{background:var(--main);color:#fff;border:0;border-radius:10px;padding:8px 16px;font-weight:700;min-height:38px;white-space:nowrap}
 .primary:hover{background:#1d349d}
@@ -240,7 +240,7 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
 </head>
 <body>
 <form class="login in" id="login" hidden novalidate>
-  <h1 class="logo"><img src="lib/logo.svg" alt="" width="64" height="64"><span><b>MY<i>INFO</i></b><small>정보지식공유</small></span></h1>
+  <h1 class="logo"><img src="lib/iroom.svg" alt="" width="64" height="64"><span><b>이룸 <i>IROOM</i></b><small>함께 이루는 방</small></span></h1>
   <label>이메일<input name="email" type="email" autocomplete="username"></label>
   <label>비밀번호<input name="pw" type="password" autocomplete="current-password"></label>
   <p class="err" id="lerr" role="alert" hidden></p>
@@ -250,7 +250,7 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
 <p class="login" id="wait" role="status">불러오는 중입니다.</p>
 <div id="app" hidden>
 <aside id="side">
-  <div class="bar"><h1 class="logo"><img src="lib/logo.svg" alt="" width="64" height="64"><span><b>MY<i>INFO</i></b><small>정보지식공유</small></span></h1><button type="button" class="plain" id="sideclose">닫기</button></div>
+  <div class="bar"><h1 class="logo"><img src="lib/iroom.svg" alt="" width="64" height="64"><span><b>이룸 <i>IROOM</i></b><small>함께 이루는 방</small></span></h1><button type="button" class="plain" id="sideclose">닫기</button></div>
   <nav id="nav" aria-label="메뉴"></nav>
   <p class="cap">함께하는 사람</p>
   <div id="people"></div>
@@ -261,7 +261,7 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
   <button class="lnk" id="logout" data-tip="이 기기에서 나가기"><i>🚪</i>로그아웃</button>
 </aside>
 <div class="col">
-  <header><div class="logo"><img src="lib/logo.svg" alt="" width="64" height="64"><span><b>MY<i>INFO</i></b><small>정보지식공유</small></span></div>
+  <header><div class="logo"><img src="lib/iroom.svg" alt="" width="64" height="64"><span><b>이룸 <i>IROOM</i></b><small>함께 이루는 방</small></span></div>
     <button type="button" class="compose" id="write"><span id="meav"></span>오늘 알게 된 좋은 정보가 있나요?<span class="primary">글쓰기</span></button>
     <input class="search" id="q" type="search" placeholder="🔍 제목, 내용, 댓글에서 찾기" aria-label="검색">
     <button type="button" class="plain" id="find" aria-label="검색 열기" aria-expanded="false">🔍</button>
@@ -270,14 +270,14 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
   <main id="main"></main>
   <section id="guide" aria-labelledby="gTitle" hidden>
     <h2 id="gTitle">❓ 사용 안내</h2>
-    <div class="gwhy"><b>좋은 정보는 나누고, 이루고 싶은 것은 적고, 이번 주에 실천합니다.</b>
-      <p>MYINFO는 초대받은 사람들이 함께 쓰는 정보방이자 계획 노트입니다. 내가 알게 된 정보가 다른 사람에게 도움이 되고, 적어둔 꿈이 매주의 할 일로 이어지도록 만들었습니다.</p></div>
+    <div class="gwhy"><b class="gt">좋은 정보는 나누고, 이루고 싶은 것은 적고, 이번 주에 실천합니다.</b>
+      <p><b>이룸</b>은 "이루다"와 방을 뜻하는 ROOM을 합친 이름입니다. 초대받은 사람들이 함께 쓰는 정보방이자 계획 노트입니다. 내가 알게 된 정보가 다른 사람에게 도움이 되고, 적어둔 꿈이 매주의 할 일로 이어지도록 만들었습니다.</p></div>
     <h3>처음 3분 따라 하기</h3>
     <ol class="gsteps"><li><i aria-hidden="true">✍️</i><b>1. 좋은 정보 하나 올리기</b><p><b>글쓰기</b>를 누르고 제목과 내용을 적은 뒤 <b>올리기</b>를 누르세요. 한 줄이어도 좋습니다.</p><button type="button" class="plain" data-do="write">글쓰기</button></li><li><i aria-hidden="true">🌟</i><b>2. 올해 이룰 것 하나 적기</b><p>연도 리스트의 빈칸을 누르고 적으세요. 저장은 저절로 됩니다.</p><button type="button" class="plain" data-do="year">연도 리스트 열기</button></li><li><i aria-hidden="true">🗓️</i><b>3. 이번 주 할 일 적기</b><p>이번 주 칸은 파란 테두리로 표시됩니다. 끝낸 일은 네모를 눌러 체크하세요.</p><button type="button" class="plain" data-do="plan">월/주간 계획 열기</button></li></ol>
     <h3>글과 사진</h3><details><summary>글은 어떻게 올리고 고치나요?</summary><div><b>글쓰기</b>를 누르고 분류를 고른 뒤 제목과 내용을 적습니다. 글자 크기와 색, 사진, 표도 넣을 수 있습니다. 올린 뒤에는 내 글의 ✏️를 눌러 고칩니다.</div></details><details><summary>글이나 사진을 지우려면요?</summary><div>내 글의 🗑️를 두 번 누르면 지워집니다. 여러 개는 목록 위의 <b>☑ 선택</b>으로 한꺼번에 지웁니다. 글에서 사진만 빼려면 글을 열고 <b>🖼️ 사진 골라 지우기</b>를 누르세요. <b>지운 것은 되돌릴 수 없습니다.</b></div></details><details><summary>사진만 올리고 싶어요.</summary><div><b>📷 사진첩</b>에서 <b>사진 올리기</b>를 누르세요. 제목과 사진만 넣으면 됩니다.</div></details><details><summary>👍와 공지는 무엇인가요?</summary><div>도움이 된 글에 👍를 누르면 <b>추천글</b>에 모입니다. 내 글에는 누를 수 없습니다. 모두가 꼭 볼 글은 글을 열고 <b>공지로 올리기</b>를 누르면 맨 위에 나옵니다.</div></details><details><summary>예전 글을 찾고 싶어요.</summary><div>화면 위쪽의 🔍에 낱말을 적으세요. 제목, 내용, 댓글에서 찾습니다. 이룸 리스트와 계획은 <b>이룸 리스트 안의 찾기 칸</b>을 쓰세요.</div></details>
     <h3>이룸 리스트와 계획</h3><details><summary>이룸 리스트는 어떻게 쓰나요?</summary><div><b>연도 리스트</b>에 해마다 이루고 싶은 것을 적고, <b>월/주간 계획</b>에 이달의 목표와 주마다 할 일을 적습니다. 큰 목표를 작은 할 일로 나누어 가는 방식입니다. 한 칸에서 Enter를 누르면 할 일이 하나 더 생깁니다.</div></details><details><summary>적은 것을 다른 칸으로 옮기려면요?</summary><div>할 일 오른쪽의 <b>⠿</b>를 끌어서 원하는 칸에 놓으세요. 휴대폰에서는 ⠿를 짧게 누르고 <b>다른 칸으로 옮기기</b>를 고른 뒤 칸을 누르면 쉽습니다.</div></details><details><summary>종이로 인쇄할 수 있나요?</summary><div>연도 리스트와 월/주간 계획에 있는 <b>🖨️ 인쇄</b>를 누르세요. 인쇄 창에서 <b>PDF로 저장</b>을 고르면 파일로 남습니다.</div></details>
     <h3>누가 볼 수 있나요</h3><details><summary>내가 쓴 것을 누가 보나요?</summary><div><ul><li><b>글, 사진, 댓글, 연도 리스트</b>: 초대받은 사람 모두</li><li><b>월/주간 계획</b>: 나만</li></ul>초대받지 않은 사람은 아무것도 볼 수 없습니다.</div></details><details><summary>관리자는 내 계획을 볼 수 있나요?</summary><div>이 앱 화면에서는 관리자에게도 보이지 않습니다. 다만 앱을 운영하는 사람은 자료를 보관하는 곳(Firebase)에서 볼 수 있습니다. 비밀번호나 계좌번호 같은 것은 어디에도 적지 마세요.</div></details>
-    <h3>로그인과 문제 해결</h3><details><summary>비밀번호를 잊었어요.</summary><div>로그아웃한 뒤 로그인 화면에 이메일을 적고 <b>비밀번호 새로 정하기</b>를 누르세요. 메일이 안 보이면 스팸함도 확인하세요.</div></details><details><summary>친구를 초대하고 싶어요.</summary><div>초대는 관리자가 합니다. 관리자에게 친구의 이메일을 알려주세요.</div></details><details><summary>휴대폰에 앱처럼 두고 싶어요.</summary><div>휴대폰 인터넷으로 MYINFO를 열고, 브라우저 메뉴나 공유 단추에서 <b>홈 화면에 추가</b>를 누르세요.</div></details><details><summary>새 기능이 안 보이거나 화면이 이상해요.</summary><div>컴퓨터에서는 <b>Ctrl + F5</b>를 누르고, 휴대폰에서는 화면을 닫았다가 다시 여세요. 그래도 이상하면 제안함에 알려주세요.</div></details>
+    <h3>로그인과 문제 해결</h3><details><summary>비밀번호를 잊었어요.</summary><div>로그아웃한 뒤 로그인 화면에 이메일을 적고 <b>비밀번호 새로 정하기</b>를 누르세요. 메일이 안 보이면 스팸함도 확인하세요.</div></details><details><summary>친구를 초대하고 싶어요.</summary><div>초대는 관리자가 합니다. 관리자에게 친구의 이메일을 알려주세요.</div></details><details><summary>휴대폰에 앱처럼 두고 싶어요.</summary><div>휴대폰 인터넷으로 이룸을 열고, 브라우저 메뉴나 공유 단추에서 <b>홈 화면에 추가</b>를 누르세요.</div></details><details><summary>새 기능이 안 보이거나 화면이 이상해요.</summary><div>컴퓨터에서는 <b>Ctrl + F5</b>를 누르고, 휴대폰에서는 화면을 닫았다가 다시 여세요. 그래도 이상하면 제안함에 알려주세요.</div></details>
     <div class="gask"><p><b>찾는 답이 없나요?</b> 불편한 점이나 바라는 기능을 제안함에 적어주세요.</p><button type="button" class="primary" data-do="idea">💬 제안하기</button></div>
   </section>
   <section id="iroom" aria-labelledby="irTitle" hidden>
@@ -386,7 +386,7 @@ const DREAM="이룸 리스트",DLOOK=["🌟","#7a5200","#fff3cf"];
 const PHOTO="사진첩",PLOOK=["📷","#1f5fa8","#e1edfb"];
 const CATS=Object.keys(CAT);
 // 메뉴에 마우스를 올리면 나오는 설명
-const TIP={"제안함":"앱에 바라는 점과 불편한 점 적기","사용 안내":"MYINFO의 뜻과 쓰는 방법","홈":"새 글과 최근 글을 한눈에 보기","전체":"올라온 글 모두 보기","추천글":"추천을 많이 받은 글 모아 보기",[PHOTO]:"제목과 사진만 간단히 올리기",[DREAM]:"이루고 싶은 것을 연도별로 적고 서로 보기",AI:"AI 정보 관련 추천","여행":"여행 정보 추천","건강":"건강 정보 추천","사업":"사업 정보 추천","상품":"상품 정보 추천","공급처":"공급처 추천","바이어":"바이어 추천","아이디어":"떠오른 아이디어 나누기","분류용 기록":"분류해서 남겨둘 내용 기록하기",[SITE]:"유튜브 등 좋은 사이트를 제목과 링크로 추천"};
+const TIP={"제안함":"앱에 바라는 점과 불편한 점 적기","사용 안내":"이룸의 뜻과 쓰는 방법","홈":"새 글과 최근 글을 한눈에 보기","전체":"올라온 글 모두 보기","추천글":"추천을 많이 받은 글 모아 보기",[PHOTO]:"제목과 사진만 간단히 올리기",[DREAM]:"이루고 싶은 것을 연도별로 적고 서로 보기",AI:"AI 정보 관련 추천","여행":"여행 정보 추천","건강":"건강 정보 추천","사업":"사업 정보 추천","상품":"상품 정보 추천","공급처":"공급처 추천","바이어":"바이어 추천","아이디어":"떠오른 아이디어 나누기","분류용 기록":"분류해서 남겨둘 내용 기록하기",[SITE]:"유튜브 등 좋은 사이트를 제목과 링크로 추천"};
 // 없어진 분류(기타, 회사)의 글은 '사이트 추천'에 보여줍니다.
 // 제안함: 처리 상태는 tried 칸에 적습니다. 지금 보안 규칙에서 관리자가 남의 글에도 쓸 수 있는 칸이기 때문입니다.
 const IDEA="제안함",ILOOK=["💬","#8a2f5b","#fbe6ef"],GUIDE="사용 안내";
@@ -562,7 +562,7 @@ const helloKey=()=>"guide-"+me;
 function helloDone(){try{localStorage.setItem(helloKey(),"1")}catch{}}
 function hello(){
   try{if(localStorage.getItem(helloKey()))return null}catch{return null}
-  return h("div",{class:"hello"},h("p",{},"👋 ",h("b",{},"MYINFO가 처음이신가요?")," 3분이면 익힐 수 있습니다."),h("button",{type:"button",class:"primary","data-k":"hello",onclick:()=>goTab(GUIDE)},"사용 안내 보기"),h("button",{type:"button",class:"plain",onclick:()=>{helloDone();render()}},"닫기"));
+  return h("div",{class:"hello"},h("p",{},"👋 ",h("b",{},"이룸이 처음이신가요?")," 3분이면 익힐 수 있습니다."),h("button",{type:"button",class:"primary","data-k":"hello",onclick:()=>goTab(GUIDE)},"사용 안내 보기"),h("button",{type:"button",class:"plain",onclick:()=>{helloDone();render()}},"닫기"));
 }
 function goTab(t){tab=t;author=null;sel=null;$("#q").value="";$("#side").classList.remove("open");render();scrollTo(0,0)}
 $("#guide").addEventListener("click",e=>{
@@ -584,9 +584,9 @@ function render(){
   $("#nav").replaceChildren(lnk("홈","🏠","홈"),lnk(DREAM,"🌟",DREAM),lnk("전체","🗂️","전체 글",all.length),lnk("추천글","👍","추천글",liked.length),lnk(PHOTO,"📷",PHOTO,all.filter(isPhoto).length),h("p",{class:"cap"},"분류"),...CATS.map(c=>lnk(c,look(c)[0],c,all.filter(p=>catOf(p)===c).length)),h("p",{class:"cap"},"도움"),lnk(GUIDE,"❓",GUIDE),lnk(IDEA,"💬",IDEA,all.filter(p=>catOf(p)===IDEA).length));
   $("#people").replaceChildren(...PEOPLE.map(p=>h("button",{class:"lnk person",type:"button","data-k":"p"+p.id,"data-tip":p.name+" 님이 올린 글 보기","aria-pressed":author===p.id,onclick:()=>{go("전체")();author=p.id;render()}},av(p.id),p.name,h("span",{class:"n"},all.filter(x=>x.uid===p.id).length))));
   $("#meav").replaceChildren(av(me));
-  $("#cats").replaceChildren(...[...CATS,PHOTO,DREAM].map(c=>h("button",{type:"button","data-k":"c"+c,"aria-pressed":on(c),style:"--c:"+look(c)[1],onclick:go(c)},icon(c),c===DREAM?"이룸":c)));
+  $("#cats").replaceChildren(...[...CATS,PHOTO,DREAM].map(c=>h("button",{type:"button","data-k":"c"+c,"aria-pressed":on(c),style:"--c:"+look(c)[1],onclick:go(c)},icon(c),c)));
   const tb=(t,i,label,fn,cls)=>h("button",{type:"button",class:cls,"data-k":"t"+t,"data-tab":t,"aria-pressed":cls?null:on(t),onclick:fn||go(t)},h("i",{"aria-hidden":"true"},i),label);
-  $("#tabs").replaceChildren(tb("홈","🏠","홈"),tb(DREAM,"🌟","이룸"),tb("write","+","글쓰기",()=>edit(),"plus"),tb("추천글","👍","추천글"),tb("menu","👤","내 정보",()=>{$("#side").classList.add("open");$("#sideclose").focus()}));
+  $("#tabs").replaceChildren(tb("홈","🏠","홈"),tb(DREAM,"🌟","이룸 리스트"),tb("write","+","글쓰기",()=>edit(),"plus"),tb("추천글","👍","추천글"),tb("menu","👤","내 정보",()=>{$("#side").classList.add("open");$("#sideclose").focus()}));
   const q=$("#q").value.trim().toLowerCase(); let out;shown=[];
   if(q){
     const r=all.filter(p=>[p.title,p.body,p.link,catOf(p),...p.comments.map(c=>c.text)].join(" ").toLowerCase().includes(q));
@@ -1265,8 +1265,8 @@ async function makeBackup(say){
     plans.push(h("article",{},h("h3",{},"🗓️ "+y+"년 나의 월/주간 계획"),h("div",{class:"w"},h("table",{},h("tr",{},...["월","이달의 목표",...WK].map(x=>h("th",{},x))),...rs.map(m=>h("tr",{},h("th",{},MON[m]),...[0,1,2,3,4,5].map(w=>h("td",{},has(m,w)?todos(mine[y][(m+1)+"_"+w]).map(x=>(x.d?"✓ ":"· ")+x.t).join("\n"):""))))))));
   }
   const raw=JSON.stringify({app:"MYINFO",version:1,at,posts,members:mem,myPlan:mine}).replace(/</g,"\\u003c");
-  const head='<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'"><title>MYINFO 백업</title><style>'+BKCSS+'</style></head><body><main>'
-    +h("div",{},h("h1",{},"MYINFO 백업"),h("small",{},time(at)+" · 글 "+posts.length+"개, 사진 "+(total-missing)+"장, 이룸 리스트 "+lists.length+"개")).outerHTML;
+  const head='<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'"><title>이룸 백업</title><style>'+BKCSS+'</style></head><body><main>'
+    +h("div",{},h("h1",{},"이룸 백업"),h("small",{},time(at)+" · 글 "+posts.length+"개, 사진 "+(total-missing)+"장, 이룸 리스트 "+lists.length+"개")).outerHTML;
   const blob=new Blob([head,"<h2>이룸 리스트</h2>",...(lists.length?lists.map(e=>e.outerHTML):["<p>없음</p>"]),...(plans.length?["<h2>월/주간 계획</h2>",...plans.map(e=>e.outerHTML)]:[]),"<h2>글</h2>",...(parts.length?parts:["<p>없음</p>"]),'</main><script type="application/json" id="myinfo-data">',raw,"</"+"script></body></html>"],{type:"text/html;charset=utf-8"});
   return{blob,at,posts:posts.length,photos:total-missing,missing};
 }
@@ -1275,7 +1275,7 @@ $("#bkgo").onclick=async()=>{
   if(bking)return;bking=true;const b=$("#bkgo"),say=t=>$("#bkmsg").textContent=t;b.disabled=true;say("글을 모으는 중입니다.");
   try{
     if(!navigator.onLine)throw Error("offline");
-    const x=await makeBackup(say),t=new Date(x.at),z=n=>String(n).padStart(2,"0"),name=`MYINFO-backup-${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())}.html`,a=h("a",{href:URL.createObjectURL(x.blob),download:name});
+    const x=await makeBackup(say),t=new Date(x.at),z=n=>String(n).padStart(2,"0"),name=`IROOM-backup-${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())}.html`,a=h("a",{href:URL.createObjectURL(x.blob),download:name});
     document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
     try{localStorage.setItem(bkKey(),x.at)}catch{}bkLast();
     say(`글 ${x.posts}개와 사진 ${x.photos}장을 담았습니다. 다운로드 폴더에서 "${name}" 파일을 확인하세요.`+(x.missing?` 사진 ${x.missing}장은 찾지 못해 빠졌습니다.`:""));

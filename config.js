@@ -1,5 +1,5 @@
 // Firebase 연결 정보입니다.
-window.SITE_NAME = "MYINFO";
+window.SITE_NAME = "이룸 IROOM";
 window.FIREBASE_CONFIG = {
   apiKey: "AIzaSyDS-ouQjo1I-iIW0jRR2G8kVWYuRkhgagE",
   authDomain: "our-info-5d81a.firebaseapp.com",

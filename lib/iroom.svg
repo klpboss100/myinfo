@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="이룸 IROOM">
+<rect width="64" height="64" rx="15" fill="#2743c4"/>
+<path d="M10 52.500h44" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/>
+<path fill="#ffc83d" d="M17 52.500V14a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v38.500z"/>
+<path fill="#fff" d="M17 12.800 36.500 18v40L17 52.800z"/>
+<circle cx="31" cy="37.500" r="2.500" fill="#2743c4"/>
+</svg>
