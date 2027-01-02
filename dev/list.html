@@ -169,7 +169,7 @@ function check(x){
   if(!obj(x)||x.app!=="iroom-list")throw new Error("app");const out={};
   if(x.iroom!=null){const r=x.iroom;
     if(r.v!==2||!Array.isArray(r.cols)||!r.cols.length||r.cols.length>12||!Array.isArray(r.rows)||!r.rows.length||r.rows.length>80||!Number.isInteger(r.g)||r.g<0||r.g>r.cols.length)throw new Error("sheet");
-    out.iroom={v:2,g:r.g,cols:r.cols.map(c=>String(c).slice(0,20)),rows:r.rows.map(w=>{if(!Number.isInteger(w.y)||w.y<1900||w.y>9999||!Array.isArray(w.c)||w.c.length!==r.cols.length)throw new Error("row");return{y:w.y,c:w.c.map(cellOf)}})}}
+    out.iroom={v:2,s:1,g:r.g,cols:r.cols.map(c=>String(c).slice(0,20)),rows:r.rows.map(w=>{if(!Number.isInteger(w.y)||w.y<1900||w.y>9999||!Array.isArray(w.c)||w.c.length!==r.cols.length)throw new Error("row");return{y:w.y,c:w.c.map(cellOf)}})}}
   if(x.plan!=null){if(!obj(x.plan))throw new Error("plan");out.plan={};
     for(const[y,m]of Object.entries(x.plan)){if(!/^\d{4}$/.test(y)||!obj(m))throw new Error("year");out.plan[y]={};for(const[k,c]of Object.entries(m)){if(!/^([1-9]|1[0-2])_[0-5]$/.test(k))throw new Error("week");out.plan[y][k]=cellOf(c)}}}
   return out;

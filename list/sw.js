@@ -1,5 +1,5 @@
 // 인터넷이 끊겨도 이룸 리스트가 열리게 합니다. 인터넷이 되면 늘 새것을 먼저 받고, 안 되거나 3초 넘게 걸리면 저장해 둔 것을 씁니다.
-const C="iroom-list-4",FIRST=["./","app.webmanifest","logo-192.png","logo.svg","../lib/font/font.css"];
+const C="iroom-list-5",FIRST=["./","app.webmanifest","logo-192.png","logo.svg","../lib/font/font.css"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FIRST)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("iroom-list-")&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
