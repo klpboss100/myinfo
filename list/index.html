@@ -79,7 +79,7 @@ button{cursor:pointer}
 .it{display:flex;align-items:flex-start;gap:7px}.it input,.sheet .it input{flex:none;width:16px;height:16px;margin:5px 0 0;padding:0;min-height:0;accent-color:#1c7441;cursor:pointer}.it:not(.has) input{display:none}
 .sheet .fin textarea,.wkcard .fin span{color:#1c7441;text-decoration:line-through;text-decoration-color:#7fb595}#plSheet .ok textarea{font-weight:400}
 .wkcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px 14px;margin:12px 0 0}.wkcard .head{margin:0 0 8px}.wkcard h3{margin:0;font-size:16px}.wkcard small{color:var(--sub);font-weight:400;font-size:12.5px}.wkin{display:grid;grid-template-columns:1fr 2fr;gap:18px}.wkin>div+div{border-left:1px solid var(--line);padding-left:18px}.wkcard ul{list-style:none;margin:4px 0 0;padding:0}.wkcard label{display:flex;gap:8px;align-items:flex-start;padding:4px 0;cursor:pointer;overflow-wrap:anywhere}.wkcard input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:#1c7441}.wkcard p{margin:6px 0 0;color:var(--sub)}
-#prMon{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#prMon button,#prYear button{border:1px solid var(--line);background:#fff;border-radius:9px;min-height:40px;font-weight:600}#prYear button{padding:0 16px}
+#prAll button{width:100%;min-height:48px;font-size:15px;white-space:normal}#prMon{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#prMon button,#prYear button{border:1px solid var(--line);background:#fff;border-radius:9px;min-height:40px;font-weight:600}#prYear button{padding:0 16px}
 #paper{display:none}
 #plSheet tr.q>*{border-top:2px solid #b7c1d6}#plSheet td.none{background:repeating-linear-gradient(135deg,#f4f6fa 0 6px,#fafbfd 6px 12px)}#plSheet tr.cur .y{background:var(--main)}#plSheet tr.cur .y b,#plSheet tr.cur .y small{color:#fff}
 #plSheet td.now{box-shadow:inset 0 0 0 2px var(--main)}#plSheet td.now .dt{color:var(--main);font-weight:700}
@@ -232,7 +232,7 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
 /* 손가락으로 누르는 기기: 버튼은 넉넉하게. 입력칸은 16px보다 작으면 아이폰이 화면을 확대합니다. */
 @media print{
  html,body{background:#fff!important;height:auto!important;overflow:visible!important}
- body:has(#paper>*)>*:not(#paper){display:none!important}#paper{display:block;color:#000;font-size:10pt;line-height:1.4;overflow-wrap:anywhere;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body:has(#paper>*)>*:not(#paper){display:none!important}#paper .pall>*+*{break-before:page}#paper{display:block;color:#000;font-size:10pt;line-height:1.4;overflow-wrap:anywhere;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  #paper h1{font-size:17pt;margin:0 0 5pt}#paper h1 small{font-size:12pt;font-weight:400}#paper .pg{margin:0 0 7pt;font-size:9.5pt}#paper ul{list-style:none;margin:0;padding:0}#paper li{display:flex;gap:4pt}#paper li i{font-style:normal}#paper small{color:#444}
  #paper table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8pt}#paper td,#paper th{border:.6pt solid #888;padding:2.5pt 4pt;vertical-align:top;text-align:left}#paper tbody td{height:35pt}#paper .pdream table{font-size:9.5pt}#paper .pdream tbody td{height:60pt}#paper .pdream .m{font-size:11pt;width:48pt;white-space:nowrap}#paper .m{width:34pt;text-align:center}#paper td small{font-size:7pt}#paper td.none{background:#eee}#paper tr,#paper .pw,#paper .pgoal{break-inside:avoid}#paper thead{display:table-header-group}
  #paper .pgoal{border:1.2pt solid #333;border-radius:5pt;padding:6pt 9pt;min-height:74pt;margin-bottom:8pt}#paper .pw{display:grid;grid-template-columns:78pt 1fr;border:.6pt solid #888;border-bottom:0;min-height:152pt}#paper .w5 .pw{min-height:121pt}#paper .pw:last-child{border-bottom:.6pt solid #888}#paper .pw>*{padding:6pt 8pt}#paper .pw>div{border-right:.6pt solid #888}#paper .pw small{display:block}
@@ -288,9 +288,10 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
 <div id="itmenu" popover role="group" aria-label="할 일 복사와 옮기기"><button type="button" data-a="text">📋 글자 복사</button><button type="button" data-a="cell">📋 이 칸 모두 글자 복사</button><button type="button" data-a="copy">➕ 다른 칸에 똑같이 넣기</button><button type="button" data-a="move">↔️ 다른 칸으로 옮기기</button></div>
 <div id="carry" role="status" hidden><b id="carrytxt"></b><button type="button" class="plain" id="carryoff">취소</button></div>
 <dialog id="prbox" aria-labelledby="prTitle"><div class="in">
-  <div class="bar"><h2 id="prTitle">🖨️ 계획표 인쇄</h2><button type="button" class="plain" data-close>닫기</button></div>
-  <b>한 해를 표 하나로</b><div id="prYear" class="acts"></div>
-  <b>한 달을 A4 한 장으로 (손으로 적을 자리 있음)</b><div id="prMon"></div>
+  <div class="bar"><h2 id="prTitle">🖨️ 무엇을 인쇄할까요?</h2><button type="button" class="plain" data-close>닫기</button></div>
+  <div id="prAll"></div>
+  <b>하나만 인쇄</b><div id="prYear" class="acts"></div>
+  <b id="prMonT"></b><div id="prMon"></div>
   <p class="desc">PDF 파일로 저장하려면 인쇄 창의 프린터 자리에서 "PDF로 저장"을 고르세요.</p>
 </div></dialog>
 <dialog id="howbox" aria-labelledby="howTitle"><div class="in">
@@ -567,7 +568,7 @@ function show(){
     return plan.show();
   }
   const had=document.activeElement?.dataset?.who;
-  $("#irWho").replaceChildren(who1(me,"내 리스트"),...PEOPLE.filter(p=>p.id!==me).map(p=>who1(p.id,p.name)),h("button",{type:"button",id:"irPrint","data-k":"irprint",onclick:printList},"🖨️ 인쇄"));
+  $("#irWho").replaceChildren(who1(me,"내 리스트"),...PEOPLE.filter(p=>p.id!==me).map(p=>who1(p.id,p.name)),h("button",{type:"button",id:"irPrint","data-k":"irprint",onclick:()=>view?printList():plan.ask()},"🖨️ 인쇄"));
   if(had)document.querySelector('#irWho [data-who="'+had+'"]')?.focus();
   $("#irTitle").textContent="🌟 연도 리스트";
   $("#irMine").hidden=$(".irb").hidden=!!f;$("#irView").hidden=!f;
@@ -583,11 +584,12 @@ function show(){
     h("tbody",{},...x.rows.filter(r=>r.c.some(c=>c.t.trim())).map(r=>h("tr",{},h("th",{class:"y",scope:"row"},r.y),...r.c.map((c,j)=>h("td",{class:j>=k?"goal":c.d?"ok":"","data-v":r.y+","+j},marks(c),j<k&&c.d?h("small",{},"✓ 이뤘어요!"):null))))))));
 }
 // 지금 보고 있는 연도 리스트를 인쇄합니다. 내 것은 빈 해도 넣어 손으로 적을 수 있게 합니다.
-function printList(){
+function printList(){const p=listPaper();if(p)printPaper(true,p)}
+function listPaper(){
   const f=PEOPLE.find(p=>p.id===view),x=f?f.iroom&&upgrade(f.iroom):D;if(!x)return toast("인쇄할 내용이 없습니다.");
   const rs=f?x.rows.filter(r=>r.c.some(c=>c.t.trim())):x.rows;if(!rs.length)return toast("인쇄할 내용이 없습니다.");
-  printPaper(true,h("div",{class:"pdream"},h("h1",{},"나의 이룸리스트"),h("p",{class:"pg"},h("b",{},"여기에 기록한 것은 100% 이루어진다. 매일 이루어진 것을 상상하고 행동하자. 세상은 나의 생각대로 움직인다.")),
-    h("table",{},h("thead",{},h("tr",{},h("th",{class:"m"},"연도"),...x.cols.map(c=>h("th",{},c)))),h("tbody",{},...rs.map(r=>h("tr",{},h("th",{class:"m"},r.y),...r.c.map(c=>h("td",{},marks(c)))))))));
+  return h("div",{class:"pdream"},h("h1",{},"나의 이룸리스트"),h("p",{class:"pg"},h("b",{},"여기에 기록한 것은 100% 이루어진다. 매일 이루어진 것을 상상하고 행동하자. 세상은 나의 생각대로 움직인다.")),
+    h("table",{},h("thead",{},h("tr",{},h("th",{class:"m"},"연도"),...x.cols.map(c=>h("th",{},c)))),h("tbody",{},...rs.map(r=>h("tr",{},h("th",{class:"m"},r.y),...r.c.map(c=>h("td",{},marks(c))))))));
 }
 function reset(){clearTimeout(timer);carryOff();ready=false;view=null;pane="year";$("#irq").value="";$("#irHits").hidden=true;$("#irHits").replaceChildren();$("#irView").replaceChildren();$("#irWho").replaceChildren();D=null;dirty=false;who=null;say("");T.tHead.replaceChildren();T.tBodies[0].replaceChildren();$("#irText").textContent=""}
 function xbtn(label,has,fn){const b=el("button","x",{type:"button",textContent:"×"});b.setAttribute("aria-label",label);b.title=label;b.onclick=()=>{if(!has()||b.classList.contains("sure"))return fn();b.classList.add("sure");b.textContent="지울까요?";setTimeout(()=>{b.classList.remove("sure");b.textContent="×"},3000)};return b}
@@ -643,7 +645,7 @@ const goals=y=>D?D.rows.filter(r=>r.y===y).flatMap(r=>r.c.slice(0,D.cols.length-
 addEventListener("resize",fit);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)flush()});
 addEventListener("beforeunload",e=>{if(dirty){flush()}});
-return{watch,reset,flush,show,upgrade,goals,pane:p=>pane=p};
+return{watch,reset,flush,show,upgrade,goals,paper:listPaper,pane:p=>pane=p};
 })();
 // 월/주간 계획: 본인 칸(saves)에만 저장하므로 나만 볼 수 있습니다. 고친 칸만 골라 저장합니다.
 // plan[연도][달_주]={t,d,k}, 주 0은 '이달의 목표'입니다. t는 한 줄에 할 일 하나, k는 줄마다 끝냈는지(1/0), d는 모두 끝냈는지입니다.
@@ -726,12 +728,15 @@ function paper(what){
     h("tbody",{},...MON.map((n,m)=>{const ws=weeksOf(y,m);return h("tr",{},h("th",{class:"m"},n),h("td",{},li(m,0)),...WK.map((_,i)=>ws[i]?h("td",{},h("small",{},ws[i]),li(m,i+1)):h("td",{class:"none"})))}))));
   const m=+what;return h("div",{class:"pmonth"+(weeksOf(y,m).length>4?" w5":"")},h("h1",{},y+"년 "+(m+1)+"월 ",h("small",{},MON[m])),goal,h("div",{class:"pgoal"},h("b",{},"이달의 목표"),li(m,0)),...weeksOf(y,m).map((d,i)=>h("div",{class:"pw"},h("div",{},h("b",{},WK[i]),h("small",{},d)),li(m,i+1))));
 }
-$("#plPrint").onclick=()=>{
-  if(!loaded)return;const c=weekNow(),b=(v,t)=>h("button",{type:"button","data-p":v,onclick:()=>print(v)},t);
-  $("#prYear").replaceChildren(b("year",year+"년 한 해 표 (가로)"));$("#prMon").replaceChildren(...MON.map((n,m)=>b(m,(m+1)+"월")));$("#prbox").showModal();
-};
+$("#plPrint").onclick=ask;
+// 인쇄할 것 고르기: 연도 리스트와 월/주간 계획을 한꺼번에, 또는 하나만
+function ask(){
+  if(!loaded)return;const c=weekNow();if(!year)year=Math.max(2027,c.y);const b=(v,t)=>h("button",{type:"button","data-p":v,onclick:()=>print(v)},t);
+  const all=b("all","🌟 연도 리스트 + 🗓️ "+year+"년 월/주간 계획 모두");all.className="primary";$("#prAll").replaceChildren(all);$("#prMonT").textContent=year+"년 한 달을 A4 한 장으로 (손으로 적을 자리 있음)";$("#prYear").replaceChildren(b("list","🌟 연도 리스트"),b("year","🗓️ "+year+"년 월/주간 계획"));$("#prMon").replaceChildren(...MON.map((n,m)=>b(m,(m+1)+"월")));$("#prbox").showModal();
+}
 function print(v){
-  $("#prbox").close();printPaper(v==="year",paper(v));
+  $("#prbox").close();const l=v==="all"||v==="list"?iroom.paper():null;if(v==="list"&&!l)return;
+  printPaper(typeof v==="string",v==="all"?h("div",{class:"pall"},l,paper("year")):v==="list"?l:paper(v));
 }
 // 찾기에 쓰는 할 일 목록과, 찾은 할 일이 있는 칸으로 가기
 const list=()=>Object.keys(P).sort().flatMap(y=>MON.flatMap((_,m)=>[0,...weeksOf(+y,m).map((_,i)=>i+1)].flatMap(w=>todos(P[y][(m+1)+"_"+w]).map((x,i)=>({...x,y:+y,k:(m+1)+"_"+w,i,goal:!w,where:y+"년 "+(m+1)+"월 "+(w?WK[w-1]:"이달의 목표")})))));
@@ -745,7 +750,7 @@ function reset(){clearTimeout(timer);P={};dirty=new Set();who=null;year=0;drawn=
 addEventListener("resize",fit);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)flush()});
 addEventListener("beforeunload",e=>{if(dirty.size){flush()}});
-return{watch,reset,flush,show,now,card,list,at,open};
+return{watch,reset,flush,show,ask,now,card,list,at,open};
 })();
 // 안내 띠: 카카오톡 안에서 열면 적은 내용이 카카오톡 안에만 남으므로 먼저 브라우저로 열게 합니다.
 const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),home=navigator.standalone||matchMedia("(display-mode:standalone)").matches;
