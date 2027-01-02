@@ -584,7 +584,7 @@ function render(){
   $("#nav").replaceChildren(lnk("홈","🏠","홈"),lnk(DREAM,"🌟",DREAM),lnk("전체","🗂️","전체 글",all.length),lnk("추천글","👍","추천글",liked.length),lnk(PHOTO,"📷",PHOTO,all.filter(isPhoto).length),h("p",{class:"cap"},"분류"),...CATS.map(c=>lnk(c,look(c)[0],c,all.filter(p=>catOf(p)===c).length)),h("p",{class:"cap"},"도움"),lnk(GUIDE,"❓",GUIDE),lnk(IDEA,"💬",IDEA,all.filter(p=>catOf(p)===IDEA).length));
   $("#people").replaceChildren(...PEOPLE.map(p=>h("button",{class:"lnk person",type:"button","data-k":"p"+p.id,"data-tip":p.name+" 님이 올린 글 보기","aria-pressed":author===p.id,onclick:()=>{go("전체")();author=p.id;render()}},av(p.id),p.name,h("span",{class:"n"},all.filter(x=>x.uid===p.id).length))));
   $("#meav").replaceChildren(av(me));
-  $("#cats").replaceChildren(...[...CATS,PHOTO,DREAM].map(c=>h("button",{type:"button","data-k":"c"+c,"aria-pressed":on(c),style:"--c:"+look(c)[1],onclick:go(c)},icon(c),c)));
+  $("#cats").replaceChildren(...[DREAM,PHOTO,...CATS].map(c=>h("button",{type:"button","data-k":"c"+c,"aria-pressed":on(c),style:"--c:"+look(c)[1],onclick:go(c)},icon(c),c)));
   const tb=(t,i,label,fn,cls)=>h("button",{type:"button",class:cls,"data-k":"t"+t,"data-tab":t,"aria-pressed":cls?null:on(t),onclick:fn||go(t)},h("i",{"aria-hidden":"true"},i),label);
   $("#tabs").replaceChildren(tb("홈","🏠","홈"),tb(DREAM,"🌟","이룸 리스트"),tb("write","+","글쓰기",()=>edit(),"plus"),tb("추천글","👍","추천글"),tb("menu","👤","내 정보",()=>{$("#side").classList.add("open");$("#sideclose").focus()}));
   const q=$("#q").value.trim().toLowerCase(); let out;shown=[];
