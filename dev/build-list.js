@@ -9,13 +9,15 @@ const css=cut(":root{color-scheme","</style>");
 let sec=cut('  <section id="iroom"',"</section>")+"</section>";
 sec=sec.replace(/ data-tip="[^"]*"| aria-description="[^"]*"/g,"");
 sec=swap(sec,'aria-labelledby="irTitle" hidden','aria-labelledby="irTitle"');
-sec=swap(sec,"친구들도 이 표를 볼 수 있습니다. 고치는 것은 나만 할 수 있습니다.","🔒 적은 내용은 이 기기에만 저장되고 나만 볼 수 있습니다.");
-sec=swap(sec,"월/주간 계획은 나만 볼 수 있습니다.","적은 내용은 이 기기에만 저장되고 나만 볼 수 있습니다.");
+sec=swap(sec,"친구들도 이 표를 볼 수 있습니다. 고치는 것은 나만 할 수 있습니다.","🔒 적은 내용은 이 기기에만 저장됩니다. 함께 쓰는 기기라면 비밀번호를 거세요.");
+sec=swap(sec,"월/주간 계획은 나만 볼 수 있습니다.","적은 내용은 이 기기에만 저장됩니다. 함께 쓰는 기기라면 비밀번호를 거세요.");
 const boxes=[line('<div id="paper"'),line('<div id="itmenu"'),line('<div id="carry"'),cut('<dialog id="prbox"',"</dialog>")+"</dialog>"].join("\n");
 const help=[line("const $="),cut("function h(tag","const db="),line("function toast("),line("function twice(")].join("\n");
 let core=cut("// 저장된 칸을 할 일 목록으로","let bking=false");core=core.slice(0,core.lastIndexOf("})();")+5);
 core=swap(core,"인터넷 연결을 확인한 뒤 한 글자 더 적어주세요.","기기의 저장 공간을 확인한 뒤 한 글자 더 적어주세요.",2);
 core=swap(core,"flush();e.preventDefault()","flush()",2); // 기기에는 바로 저장되므로 창을 닫을 때 묻지 않습니다.
+core=swap(core,"timer=setTimeout(flush,700)","timer=setTimeout(flush,250)",2);
+core=swap(core,'h("textarea",{rows:1,','h("textarea",{rows:1,autocomplete:"off",');
 let out=fs.readFileSync(__dirname+"/list.html","utf8");
 for(const[k,v]of Object.entries({CSS:css,SECTION:sec,BOXES:boxes,HELPERS:help,CORE:core}))out=out.split("/*"+k+"*/").length===2?out.replace("/*"+k+"*/",()=>v):(()=>{throw new Error(k)})();
 fs.mkdirSync(R+"/list",{recursive:true});fs.writeFileSync(R+"/list/index.html",out);

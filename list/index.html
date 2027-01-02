@@ -247,6 +247,7 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
 .col{margin:0 auto}#irWho{justify-content:flex-end}#irWho [data-who]{display:none}
 #warn{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff1d6;border:1px solid #e3b65a;border-radius:12px;padding:12px 16px;margin-top:14px}#warn p{margin:0;flex:1;min-width:220px}
 .in p,.in ol{margin:0}.in ol{padding-left:22px;display:grid;gap:7px}.in h3{margin:4px 0 -6px;font-size:16px}.btns{display:flex;flex-wrap:wrap;gap:8px}.btns button{min-height:42px}.soft{background:var(--soft);border-radius:10px;padding:11px 14px}
+.locked #iroom,.locked #keep,.locked #lock,.locked #warn{display:none!important}#gate{max-width:420px;margin:7vh auto 0;background:#fff;border:1px solid var(--line);border-radius:16px}#gate h2{margin:0;font-size:19px}#gate details{border-top:1px solid var(--line);padding-top:12px}#gate summary{cursor:pointer;min-height:32px}#gate .btns{margin-top:10px}.in .pw{font-size:16px;min-height:44px}
 .del{color:#b3261e}#toast{bottom:24px}
 @media(max-width:820px){.irh{margin-top:14px}#carry{bottom:calc(16px + env(safe-area-inset-bottom))}body:has(#carry:not([hidden])) #toast{bottom:98px}.col{padding-bottom:60px}}
 </style>
@@ -254,8 +255,15 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
 <body>
 <div class="col">
   <div class="top"><h1 class="logo"><img src="../lib/iroom.svg" alt="" width="64" height="64"><span><b>이룸 <i>리스트</i></b><small>적고, 믿고, 실천하기</small></span></h1>
-    <div><button type="button" class="primary" id="install" hidden>📲 앱 설치</button><button type="button" class="plain" id="keep">💾 내 기록 보관</button><button type="button" class="plain" id="how">❓ 사용 방법</button></div></div>
+    <div><button type="button" class="primary" id="install" hidden>📲 앱 설치</button><button type="button" class="plain" id="lock">🔒 비밀번호 걸기</button><button type="button" class="plain" id="keep">💾 내 기록 보관</button><button type="button" class="plain" id="how">❓ 사용 방법</button></div></div>
   <div id="warn" role="status" hidden></div>
+  <form class="in" id="gate" hidden novalidate>
+    <h2>🔒 잠겨 있습니다</h2>
+    <label>비밀번호<input type="password" class="pw" id="gpw" autocomplete="off" maxlength="100"></label>
+    <p class="err" id="gerr" role="alert" hidden></p>
+    <button class="primary" id="ggo">열기</button>
+    <details><summary>비밀번호를 잊었어요</summary><p>비밀번호는 어디에도 저장되지 않아 <b>아무도 찾아줄 수 없습니다.</b> 지우고 새로 시작한 뒤, 비밀번호 없이 저장해 둔 파일이 있으면 다시 불러오세요.</p><div class="btns"><button type="button" class="plain del" id="gwipe">모두 지우고 새로 시작</button></div></details>
+  </form>
   <section id="iroom" aria-labelledby="irTitle">
     <div class="irh"><div><h2 id="irTitle">🌟 나의 이룸 리스트</h2><p>이루고 싶은 것을 기록하고, 이미 이루어졌다고 믿으며, 그 모습으로 오늘을 사는 습관 들이기</p></div>
     <div class="prog"><span id="irText"></span><div class="track"><i id="irBar"></i></div></div></div>
@@ -267,13 +275,13 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
       <p id="plGoal"></p>
       <div id="plJump" role="group" aria-label="달 바로 가기"></div>
       <div class="sheet" id="plSheet"><table><thead></thead><tbody></tbody></table></div>
-      <p class="desc">🔒 적은 내용은 이 기기에만 저장되고 나만 볼 수 있습니다. 한 주는 월요일부터 일요일까지이고, 두 달에 걸친 주는 날짜가 더 많은 달에 들어갑니다.</p>
+      <p class="desc">🔒 적은 내용은 이 기기에만 저장됩니다. 함께 쓰는 기기라면 비밀번호를 거세요. 한 주는 월요일부터 일요일까지이고, 두 달에 걸친 주는 날짜가 더 많은 달에 들어갑니다.</p>
     </div>
     <div id="irWho" role="group" aria-label="누구의 이룸 리스트를 볼까요"></div>
     <div id="irView" hidden></div>
     <div class="sheet" id="irMine"><table><thead></thead><tbody></tbody></table></div>
     <div class="irb"><button type="button" class="primary" id="irRow">+ 연도 추가</button><button type="button" class="plain" id="irCol">+ 칸 추가</button><span id="irSave" role="status"></span></div>
-    <p class="desc" id="irNote" hidden>🔒 적은 내용은 이 기기에만 저장되고 나만 볼 수 있습니다.</p>
+    <p class="desc" id="irNote" hidden>🔒 적은 내용은 이 기기에만 저장됩니다. 함께 쓰는 기기라면 비밀번호를 거세요.</p>
   </section>
 </div>
 <div id="paper" aria-hidden="true"></div>
@@ -293,20 +301,33 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
     <li>Enter를 누르면 할 일이 한 줄씩 나뉩니다. 끝낸 일은 네모를 눌러 체크합니다.</li>
     <li><b>⠿</b>를 끌면 다른 칸으로 옮겨지고, 누르면 복사할 수 있습니다.</li>
   </ol>
-  <h3>누가 볼 수 있나요?</h3><p>나만 봅니다. 적은 내용은 <b>지금 쓰는 기기의 브라우저에만</b> 저장되고, 링크를 보내준 사람도 볼 수 없습니다. 이 기기를 함께 쓰는 사람은 볼 수 있습니다.</p>
+  <h3>누가 볼 수 있나요?</h3><p>나만 봅니다. 적은 내용은 <b>지금 쓰는 기기의 브라우저에만</b> 저장되고, 링크를 보내준 사람도 볼 수 없습니다. 이 기기를 함께 쓰는 사람도 못 보게 하려면 비밀번호를 거세요.</p>
+  <h3>비밀번호 걸기</h3><p>위쪽의 <b>🔒 비밀번호 걸기</b>를 누릅니다. 그러면 적은 내용이 암호로 바뀌어 저장되고, 열 때마다 비밀번호를 묻습니다. 다 쓴 뒤 <b>🔒 잠그기</b>를 누르세요. 5분 동안 쓰지 않아도 저절로 잠깁니다.</p>
   <h3>휴대폰에서 앱처럼 쓰기</h3>
   <ol><li><b>아이폰</b>: 사파리에서 공유 단추를 누르고 <b>홈 화면에 추가</b>를 누릅니다. 그다음 <b>새로 생긴 아이콘으로 열어서</b> 적기 시작하세요. 사파리에 적은 것은 아이콘으로 연 화면에 나오지 않을 수 있습니다.</li><li><b>안드로이드</b>: 크롬에서 위쪽의 <b>📲 앱 설치</b>를 누릅니다. 단추가 없으면 오른쪽 위 점 세 개를 누르고 <b>홈 화면에 추가</b>를 누릅니다.</li></ol><p>한 번 연 뒤에는 인터넷이 끊겨도 열립니다.</p>
   <h3>꼭 알아두세요</h3><p>인터넷 사용 기록을 지우거나 기기를 바꾸면 적은 내용이 사라집니다. 가끔 <b>💾 내 기록 보관</b>에서 파일로 저장해 두세요.</p>
 </div></dialog>
+<dialog id="pwbox" aria-labelledby="pwTitle"><form class="in" id="pwform" novalidate>
+  <div class="bar"><h2 id="pwTitle"></h2><button type="button" class="plain" data-close>닫기</button></div>
+  <p id="pwtxt"></p>
+  <label id="oldbox">지금 비밀번호<input type="password" class="pw" id="pw0" autocomplete="off" maxlength="100"></label>
+  <label>새 비밀번호<small>6자 이상. 생일이나 전화번호는 피하세요.</small><input type="password" class="pw" id="pw1" autocomplete="off" maxlength="100"></label>
+  <label>새 비밀번호 한 번 더<input type="password" class="pw" id="pw2" autocomplete="off" maxlength="100"></label>
+  <p class="soft"><b>잊으면 아무도 찾아줄 수 없습니다.</b> 적은 내용을 다시 볼 수 없으니 꼭 기억할 수 있는 것으로 정하세요.</p>
+  <p class="err" id="pwerr" role="alert" hidden></p>
+  <div class="btns"><button class="primary" id="pwgo"></button><button type="button" class="plain del" id="pwoff">비밀번호 없애기</button></div>
+</form></dialog>
 <dialog id="keepbox" aria-labelledby="keepTitle"><div class="in">
   <div class="bar"><h2 id="keepTitle">💾 내 기록 보관</h2><button type="button" class="plain" data-close>닫기</button></div>
   <p>적은 내용은 이 기기에만 있습니다. 파일로 저장해 두면 기기를 바꾸거나 내용이 지워져도 다시 불러올 수 있습니다.</p>
   <div class="btns"><button type="button" class="primary" id="out">파일로 저장하기</button><button type="button" class="plain" id="in">저장한 파일 불러오기</button></div>
   <input type="file" id="infile" accept=".txt,text/plain" hidden>
   <p id="last" class="soft"></p>
+  <p id="locknote" hidden>🔒 비밀번호를 걸어 두어서 파일도 잠긴 채로 저장됩니다. 불러올 때 <b>지금 비밀번호</b>가 필요합니다. <button type="button" class="plain" id="pwedit">비밀번호 바꾸기, 없애기</button></p>
+  <div id="fask" class="soft" hidden><label>이 파일의 비밀번호<input type="password" class="pw" id="fpw" autocomplete="off" maxlength="100"></label><div class="btns" style="margin-top:10px"><button type="button" class="primary" id="fgo">파일 열기</button></div></div>
   <div id="ask" class="soft" hidden><p id="asktxt"></p><div class="btns" style="margin-top:10px"><button type="button" class="danger" id="askyes">불러온 내용으로 바꾸기</button><button type="button" class="plain" id="askno">취소</button></div></div>
   <p class="err" id="inerr" role="alert" hidden></p>
-  <h3>여러 사람이 쓰는 컴퓨터인가요?</h3><p>다 쓴 뒤 파일로 저장하고, 이 기기에 남은 내용을 지우세요.</p>
+  <h3>여러 사람이 쓰는 컴퓨터인가요?</h3><p>계속 쓸 컴퓨터라면 <b>🔒 비밀번호</b>를 거세요. 다시 쓰지 않을 컴퓨터라면 파일로 저장한 뒤 이 기기에 남은 내용을 지우세요.</p>
   <div><button type="button" class="plain del" id="wipe">이 기기의 내용 모두 지우기</button></div>
 </div></dialog>
 <div id="toast" role="status" popover="manual"></div>
@@ -332,18 +353,37 @@ document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("di
 let timer,tab=DREAM,author=null,sel=null;
 const me="me",PEOPLE=[],fs=null,av=()=>null,render=()=>iroom.show(),subs=[];
 const obj=v=>v&&typeof v==="object"&&!Array.isArray(v);
-const load=()=>{const s=localStorage.getItem(KEY);return s?JSON.parse(s):{}};
+const raw=()=>{const s=localStorage.getItem(KEY);return s?JSON.parse(s):{}};
+// 비밀번호: 비밀번호로 열쇠를 만들어(PBKDF2) 내용 전체를 암호로 바꿉니다(AES-GCM). 비밀번호와 열쇠는 저장하지 않습니다.
+let mem={},key=null,meta=null,stopped=false,pending=0,chain=Promise.resolve();
+const load=()=>key?mem:raw();
+const b64=a=>{let s="";for(const x of new Uint8Array(a))s+=String.fromCharCode(x);return btoa(s)},un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function makeKey(pw,m){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw.normalize("NFC")),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:un64(m.salt),iterations:m.iter},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+const newMeta=()=>({salt:b64(crypto.getRandomValues(new Uint8Array(16))),iter:600000});
+async function shut(v,k,m){const iv=crypto.getRandomValues(new Uint8Array(12));return{...m,iv:b64(iv),data:b64(await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(JSON.stringify(v))))}}
+const unshut=async(l,k)=>JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:un64(l.iv)},k,un64(l.data))));
+const goodLock=l=>obj(l)&&[l.salt,l.iv,l.data].every(x=>typeof x==="string")&&Number.isInteger(l.iter)&&l.iter>0&&l.iter<=2e6;
+// 잠근 내용 저장하기. 순서대로 하나씩 씁니다.
+function seal(){pending++;const p=chain.then(async()=>{const s=JSON.stringify({lock:await shut(mem,key,meta)});if(!stopped)localStorage.setItem(KEY,s)}).finally(()=>pending--);chain=p.catch(()=>{});return p}
+const away=()=>{if(stopped)return;stopped=true;location.reload()};
 const merge=(a,b)=>{const o=obj(a)?{...a}:{};for(const[k,v]of Object.entries(b))o[k]=obj(v)?merge(o[k],v):v;return o};
 const doc=(_,c)=>c;
 let asked=false;
 async function setDoc(where,data){
-  if(where!=="saves")return;
-  localStorage.setItem(KEY,JSON.stringify(merge(load(),data)));
+  if(where!=="saves"||stopped)return;
+  const was=raw();if((was.lock?.salt||"")!==(key?meta.salt:""))return away(); // 다른 창에서 비밀번호를 걸거나 바꿨습니다.
+  if(key){mem=merge(mem,data);await seal()}else localStorage.setItem(KEY,JSON.stringify(merge(was,data)));
   if(!asked){asked=true;navigator.storage?.persist?.().catch(()=>{})} // 브라우저가 마음대로 지우지 않게 부탁합니다.
 }
 function onSnapshot(_,ok,bad){const f=()=>{try{const v=load();ok({metadata:{fromCache:false},exists:()=>true,data:()=>v})}catch(e){bad(e)}};subs.push(f);f();return()=>{}}
 // 같은 기기에서 창을 두 개 열었을 때 서로 맞춥니다.
-addEventListener("storage",e=>{if(e.key===KEY||e.key===null)subs.forEach(f=>f())});
+addEventListener("storage",async e=>{
+  if(e.key!==KEY&&e.key!==null)return;let v;try{v=raw()}catch{return}
+  if((v.lock?.salt||"")!==(key?meta.salt:"")){if(!key&&v.lock&&document.body.classList.contains("locked"))return;return away()}
+  if(key)try{const n=await unshut(v.lock,key);if(pending)return;mem=n}catch(x){console.error(x);return away()}
+  subs.forEach(f=>f());
+});
+addEventListener("beforeunload",e=>{if(key&&pending&&!stopped)e.preventDefault()});
 // 저장된 칸을 할 일 목록으로 바꿉니다. k가 없는 예전 칸은 칸 전체의 체크를 따릅니다.
 function todos(v){const a=(v?.t||"").split("\n").filter(x=>x.trim());return a.map((t,i)=>({t,d:v.k?.length===a.length?v.k[i]==="1":!!v.d}))}
 const pack=a=>{a=a.filter(x=>x.t.trim());return{t:a.map(x=>x.t).join("\n"),d:a.length>0&&a.every(x=>x.d),k:a.map(x=>x.d?1:0).join("")}};
@@ -356,7 +396,7 @@ function todoCell(td,items,{label,hint,save:save0,paste,live}){
   td.lay=(at,pos)=>{
     if(!td.items.length)td.items=[{t:"",d:false}];
     wrap.replaceChildren(...td.items.map((x,i)=>{
-      const c=h("input",{type:"checkbox","aria-label":"끝냄: "+x.t}),t=h("textarea",{rows:1,maxlength:300,"aria-label":label+" "+(i+1)+"번째",placeholder:i||td.items.length>1?"":hint||""}),g=h("button",{type:"button",class:"grip",title:"끌어서 옮기기, 누르면 복사","aria-label":"옮기기와 복사: "+x.t},"⠿"),e=h("div",{class:"it"},c,t,g);
+      const c=h("input",{type:"checkbox","aria-label":"끝냄: "+x.t}),t=h("textarea",{rows:1,autocomplete:"off",maxlength:300,"aria-label":label+" "+(i+1)+"번째",placeholder:i||td.items.length>1?"":hint||""}),g=h("button",{type:"button",class:"grip",title:"끌어서 옮기기, 누르면 복사","aria-label":"옮기기와 복사: "+x.t},"⠿"),e=h("div",{class:"it"},c,t,g);
       const look=()=>{const has=!!x.t.trim();if(!has)x.d=false;c.checked=x.d;c.setAttribute("aria-label","끝냄: "+x.t);e.classList.toggle("has",has);e.classList.toggle("fin",x.d)};
       t.value=x.t;look();grip(g,td,x,live);
       c.onchange=()=>{x.d=c.checked;look();save()};
@@ -481,7 +521,7 @@ const say=t=>$("#irSave").textContent=t;
 const norm=x=>x&&JSON.stringify([x.g,x.cols,x.rows.map(r=>[r.y,r.c.map(c=>{const p=pack(todos(c));return[p.t,p.k]})])]);
 const fit=()=>T.querySelectorAll("textarea").forEach(growBox);
 function count(x=D){if(x===D&&view)return;const a=x.rows.flatMap(r=>r.c.slice(0,x.cols.length-x.g)).flatMap(todos),d=a.filter(c=>c.d).length;$("#irText").replaceChildren("이룬 것 ",el("b","",{textContent:d})," / 적은 것 "+a.length);$("#irBar").style.width=(a.length?d/a.length*100:0)+"%"}
-function save(){dirty=true;say("저장하는 중입니다");count();clearTimeout(timer);timer=setTimeout(flush,700)}
+function save(){dirty=true;say("저장하는 중입니다");count();clearTimeout(timer);timer=setTimeout(flush,250)}
 async function flush(){
   clearTimeout(timer);if(!dirty||!D||!who)return;dirty=false;
   const id=who,copy=JSON.parse(JSON.stringify(D));
@@ -606,7 +646,7 @@ let P={},dirty=new Set(),who=null,timer,year=0,drawn="",loaded=false;
 const say=t=>$("#plSave").textContent=t;
 const get=(y,k)=>P[y]?.[k]||{t:"",d:false};
 const fit=()=>{if(!$("#plan").hidden)T.querySelectorAll("textarea").forEach(growBox)};
-function set(y,k,v){(P[y]=P[y]||{})[k]=v;dirty.add(y+"|"+k);say("저장하는 중입니다");clearTimeout(timer);timer=setTimeout(flush,700)}
+function set(y,k,v){(P[y]=P[y]||{})[k]=v;dirty.add(y+"|"+k);say("저장하는 중입니다");clearTimeout(timer);timer=setTimeout(flush,250)}
 async function flush(){
   clearTimeout(timer);if(!dirty.size||!who)return;
   const id=who,keys=[...dirty],out={};dirty=new Set();
@@ -710,12 +750,12 @@ const num=v=>{const all=[...(v.iroom?.rows||[]).flatMap(r=>r.c),...Object.values
 function last(){let t=0;try{t=+localStorage.getItem(BACK)}catch{}$("#last").textContent=t?"마지막으로 파일에 저장한 날: "+new Date(t).toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric"}):"아직 파일로 저장한 적이 없습니다."}
 const ierr=t=>{$("#inerr").textContent=t||"";$("#inerr").hidden=!t};
 const flushAll=()=>Promise.all([iroom.flush(),plan.flush()]);
-let coming=null;
-$("#keep").onclick=()=>{ierr();coming=null;$("#ask").hidden=true;last();$("#keepbox").showModal()};
+let coming=null,filed=null;
+$("#keep").onclick=()=>{ierr();coming=filed=null;$("#ask").hidden=$("#fask").hidden=true;$("#locknote").hidden=!key;last();$("#keepbox").showModal()};
 $("#out").onclick=async()=>{
   ierr();await flushAll();let v;try{v=load()}catch(e){console.error(e);return ierr("내용을 읽지 못했습니다.")}
   if(!some(v))return ierr("아직 적은 내용이 없습니다.");
-  const d=new Date(),z=n=>String(n).padStart(2,"0"),name=`iroom-list-${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}.txt`,file=new File([JSON.stringify({app:"iroom-list",version:1,at:+d,iroom:v.iroom,plan:v.plan})],name,{type:"text/plain"});
+  const d=new Date(),z=n=>String(n).padStart(2,"0"),name=`iroom-list-${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}.txt`,file=new File([JSON.stringify({app:"iroom-list",version:1,at:+d,...(key?{lock:await shut({app:"iroom-list",iroom:v.iroom,plan:v.plan},key,meta)}:{iroom:v.iroom,plan:v.plan})})],name,{type:"text/plain"});
   const done=()=>{try{localStorage.setItem(BACK,+d)}catch{}last()};
   if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[file]})){
     try{await navigator.share({files:[file]});return done()}catch(e){if(e.name==="AbortError")return;console.error(e)}
@@ -735,16 +775,74 @@ function check(x){
 }
 $("#in").onclick=()=>$("#infile").click();
 $("#infile").onchange=async e=>{
-  const f=e.target.files[0];e.target.value="";if(!f)return;ierr();$("#ask").hidden=true;coming=null;
-  try{if(f.size>5e6)throw new Error("size");coming=check(JSON.parse(await f.text()))}catch(x){console.error("file refused:",x.message);return ierr("이룸 리스트에서 저장한 파일이 아니거나 파일이 상했습니다. 지금 내용은 그대로 있습니다.")}
+  const f=e.target.files[0];e.target.value="";if(!f)return;ierr();$("#ask").hidden=$("#fask").hidden=true;coming=filed=null;
+  try{if(f.size>5e6)throw new Error("size");const x=JSON.parse(await f.text());if(x?.app==="iroom-list"&&x.lock){if(!goodLock(x.lock))throw new Error("lock");filed=x.lock;$("#fpw").value="";$("#fask").hidden=false;$("#fpw").focus();return}coming=check(x)}catch(x){console.error("file refused:",x.message);return ierr("이룸 리스트에서 저장한 파일이 아니거나 파일이 상했습니다. 지금 내용은 그대로 있습니다.")}
+  return offer();
+};
+$("#fpw").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)$("#fgo").click()};
+$("#fgo").onclick=async()=>{
+  if(!filed)return;ierr();const b=$("#fgo");b.disabled=true;
+  try{coming=check(await unshut(filed,await makeKey($("#fpw").value,filed)))}catch(x){console.error("file not opened:",x.name);return ierr("비밀번호가 맞지 않습니다.")}finally{b.disabled=false;$("#fpw").value=""}
+  $("#fask").hidden=true;filed=null;return offer();
+};
+async function offer(){
   await flushAll();let now={};try{now=load()}catch{}
   if(!some(now))return swap();
   $("#asktxt").replaceChildren(h("b",{},"지금 이 기기에 적힌 할 일 "+num(now)+"개가 지워지고, 파일에 있는 "+num(coming)+"개로 바뀝니다.")," 지금 것도 필요하면 먼저 '파일로 저장하기'를 누르세요.");$("#ask").hidden=false;
-};
-async function swap(){await flushAll();try{localStorage.setItem(KEY,JSON.stringify(coming))}catch(e){console.error(e);return ierr("저장 공간이 모자라 불러오지 못했습니다.")}location.reload()}
+}
+async function swap(){await flushAll();const was=mem;try{if(key){mem=coming;await seal()}else localStorage.setItem(KEY,JSON.stringify(coming))}catch(e){console.error(e);mem=was;return ierr("저장 공간이 모자라 불러오지 못했습니다.")}coming=null;$("#keepbox").close();start();toast("파일의 내용을 불러왔습니다.")}
 $("#askyes").onclick=swap;$("#askno").onclick=()=>{coming=null;$("#ask").hidden=true};
-twice($("#wipe"),"정말 지울까요? 한 번 더 누르세요",async()=>{await flushAll();localStorage.removeItem(KEY);localStorage.removeItem(BACK);location.reload()});
-iroom.watch();plan.watch();iroom.show();
+twice($("#wipe"),"정말 지울까요? 한 번 더 누르세요",wipe);
+async function wipe(){await chain;stopped=true;localStorage.removeItem(KEY);localStorage.removeItem(BACK);location.reload()}
+// 잠그기와 열기
+function start(){iroom.reset();plan.reset();subs.length=0;iroom.watch();plan.watch();iroom.show();$("#lock").textContent=key?"🔒 잠그기":"🔒 비밀번호 걸기"}
+const note=(id,t)=>{$(id).textContent=t||"";$(id).hidden=!t};
+function gate(){document.body.classList.add("locked");$("#gate").hidden=false;$("#gpw").focus()}
+$("#gate").onsubmit=async e=>{
+  e.preventDefault();const pw=$("#gpw").value,b=$("#ggo");if(!pw||b.disabled)return;note("#gerr");b.disabled=true;b.textContent="여는 중입니다";
+  try{const l=raw().lock;if(!goodLock(l))throw new Error("lock");const k=await makeKey(pw,l);mem=await unshut(l,k);key=k;meta={salt:l.salt,iter:l.iter}}
+  catch(x){console.error("not opened:",x.name);note("#gerr",x.name==="OperationError"?"비밀번호가 맞지 않습니다.":"내용을 열지 못했습니다. 새로고침한 뒤 다시 해주세요.");$("#gpw").select();return}
+  finally{b.disabled=false;b.textContent="열기"}
+  $("#gpw").value="";$("#gate").hidden=true;document.body.classList.remove("locked");used=Date.now();start();
+};
+twice($("#gwipe"),"정말 지울까요? 한 번 더 누르세요",wipe);
+async function lockNow(){await flushAll();try{await seal()}catch(e){console.error(e);return toast("저장하지 못해 잠그지 않았습니다. 기기의 저장 공간을 확인해 주세요.")}away()}
+function pwOpen(){
+  note("#pwerr");["#pw0","#pw1","#pw2"].forEach(x=>$(x).value="");$("#oldbox").hidden=$("#pwoff").hidden=!key;
+  $("#pwTitle").textContent=key?"🔒 비밀번호 바꾸기, 없애기":"🔒 비밀번호 걸기";$("#pwgo").textContent=key?"바꾸기":"비밀번호 걸기";
+  $("#pwtxt").textContent=key?"없앨 때는 지금 비밀번호만 적으면 됩니다.":"이 기기를 함께 쓰는 사람이 내 내용을 볼 수 없게 합니다. 열 때마다 비밀번호를 묻고, 5분 동안 쓰지 않으면 저절로 잠깁니다.";
+  $("#pwbox").showModal();$(key?"#pw0":"#pw1").focus();
+}
+$("#lock").onclick=()=>key?lockNow():pwOpen();
+$("#pwedit").onclick=()=>{$("#keepbox").close();pwOpen()};
+const isMine=async()=>{const l=await shut({},key,meta);try{await unshut(l,await makeKey($("#pw0").value,meta));return true}catch{return false}};
+let working=false;
+const work=f=>async e=>{e.preventDefault();if(working)return;working=true;note("#pwerr");$("#pwgo").disabled=$("#pwoff").disabled=true;try{await f()}catch(x){console.error(x);note("#pwerr","저장하지 못했습니다. 지금 내용은 그대로 있습니다.")}finally{working=false;$("#pwgo").disabled=$("#pwoff").disabled=false}};
+$("#pwform").onsubmit=work(async()=>{
+  const a=$("#pw1").value,had=!!key;
+  if(a.length<6)return note("#pwerr","새 비밀번호를 6자 이상으로 적어주세요.");
+  if(a!==$("#pw2").value)return note("#pwerr","새 비밀번호 두 개가 서로 다릅니다.");
+  if(had&&!await isMine())return note("#pwerr","지금 비밀번호가 맞지 않습니다.");
+  await flushAll();await chain;
+  const v=load();if(v.lock)return away();
+  // 다시 열리는지 먼저 확인한 다음에만 바꿔 씁니다.
+  const m=newMeta(),k=await makeKey(a,m),l=await shut(v,k,m);if(JSON.stringify(await unshut(l,await makeKey(a,l)))!==JSON.stringify(v))throw new Error("check");
+  localStorage.setItem(KEY,JSON.stringify({lock:l}));mem=v;key=k;meta=m;used=Date.now();
+  $("#pwbox").close();["#pw0","#pw1","#pw2"].forEach(x=>$(x).value="");start();toast(had?"비밀번호를 바꿨습니다.":"비밀번호를 걸었습니다. 다 쓴 뒤 '잠그기'를 누르세요.");
+});
+$("#pwoff").onclick=work(async()=>{
+  if(!await isMine())return note("#pwerr","지금 비밀번호가 맞지 않습니다.");
+  await flushAll();await chain;localStorage.setItem(KEY,JSON.stringify(mem));key=meta=null;mem={};$("#pwbox").close();$("#pw0").value="";start();toast("비밀번호를 없앴습니다.");
+});
+// 5분 동안 쓰지 않으면 잠급니다. 휴대폰에서 다른 앱을 보다가 돌아왔을 때도 확인합니다.
+let used=Date.now();const idle=()=>{if(key&&!stopped&&!working&&Date.now()-used>3e5)lockNow()};
+["pointerdown","pointermove","keydown","input","wheel","touchmove"].forEach(k=>addEventListener(k,()=>{if(Date.now()-used<=3e5)used=Date.now()},{passive:true}));
+setInterval(idle,1e4);document.addEventListener("visibilitychange",()=>{if(!document.hidden)idle()});
+// '뒤로' 단추로 돌아와도 잠긴 화면이 나오게 합니다.
+addEventListener("pagehide",()=>{if(key)document.documentElement.hidden=true});addEventListener("pageshow",e=>{if(e.persisted&&key)away()});
+if(!globalThis.crypto?.subtle)$("#lock").hidden=true;
+let first={};try{first=raw()}catch(e){console.error(e)}
+if(first.lock)gate();else start();
 // 앱처럼 설치하기, 인터넷이 끊겨도 열리게 하기
 let inst=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();inst=e;$("#install").hidden=false});
