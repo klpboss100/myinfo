@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!-- dev/build-list.js가 만드는 파일입니다. 직접 고치지 말고 index.html이나 dev/list.html을 고친 뒤 다시 만드세요. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- connect-src 'none': 적은 내용을 인터넷으로 보낼 수 없게 막습니다. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<title>이룸 리스트</title>
+<link rel="icon" href="../lib/iroom.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../lib/iroom-icon.png">
+<link rel="manifest" href="app.webmanifest">
+<meta name="apple-mobile-web-app-title" content="이룸 리스트">
+<meta name="theme-color" content="#edf0f5">
+<meta name="description" content="이루고 싶은 것을 적고, 이번 주에 실천합니다. 가입 없이 바로 쓰는 나만의 계획 노트.">
+<meta property="og:title" content="이룸 리스트">
+<meta property="og:description" content="이루고 싶은 것을 적고, 이번 주에 실천합니다. 가입 없이 바로 쓰는 나만의 계획 노트.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://klpboss100.github.io/myinfo/list/">
+<meta property="og:image" content="https://klpboss100.github.io/myinfo/list/share.png">
+<link rel="stylesheet" href="../lib/font/font.css">
+<style>
+/*CSS*/
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.top h1{margin:0}.top>div{display:flex;gap:6px}
+.col{margin:0 auto}#irWho{justify-content:flex-end}#irWho [data-who]{display:none}
+#warn{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff1d6;border:1px solid #e3b65a;border-radius:12px;padding:12px 16px;margin-top:14px}#warn p{margin:0;flex:1;min-width:220px}
+.in p,.in ol{margin:0}.in ol{padding-left:22px;display:grid;gap:7px}.in h3{margin:4px 0 -6px;font-size:16px}.btns{display:flex;flex-wrap:wrap;gap:8px}.btns button{min-height:42px}.soft{background:var(--soft);border-radius:10px;padding:11px 14px}
+.del{color:#b3261e}#toast{bottom:24px}
+@media(max-width:820px){.irh{margin-top:14px}#carry{bottom:calc(16px + env(safe-area-inset-bottom))}body:has(#carry:not([hidden])) #toast{bottom:98px}.col{padding-bottom:60px}}
+</style>
+</head>
+<body>
+<div class="col">
+  <div class="top"><h1 class="logo"><img src="../lib/iroom.svg" alt="" width="64" height="64"><span><b>이룸 <i>리스트</i></b><small>적고, 믿고, 실천하기</small></span></h1>
+    <div><button type="button" class="primary" id="install" hidden>📲 앱 설치</button><button type="button" class="plain" id="keep">💾 내 기록 보관</button><button type="button" class="plain" id="how">❓ 사용 방법</button></div></div>
+  <div id="warn" role="status" hidden></div>
+/*SECTION*/
+</div>
+/*BOXES*/
+<dialog id="howbox" aria-labelledby="howTitle"><div class="in">
+  <div class="bar"><h2 id="howTitle">❓ 사용 방법</h2><button type="button" class="plain" data-close>닫기</button></div>
+  <ol>
+    <li><b>연도 리스트</b>의 빈칸을 누르고 그 해에 이루고 싶은 것을 적습니다. 저장은 저절로 됩니다.</li>
+    <li><b>월/주간 계획</b>에서 이달의 목표와 이번 주에 할 일을 적습니다.</li>
+    <li>Enter를 누르면 할 일이 한 줄씩 나뉩니다. 끝낸 일은 네모를 눌러 체크합니다.</li>
+    <li><b>⠿</b>를 끌면 다른 칸으로 옮겨지고, 누르면 복사할 수 있습니다.</li>
+  </ol>
+  <h3>누가 볼 수 있나요?</h3><p>나만 봅니다. 적은 내용은 <b>지금 쓰는 기기의 브라우저에만</b> 저장되고, 링크를 보내준 사람도 볼 수 없습니다. 이 기기를 함께 쓰는 사람은 볼 수 있습니다.</p>
+  <h3>휴대폰에서 앱처럼 쓰기</h3>
+  <ol><li><b>아이폰</b>: 사파리에서 공유 단추를 누르고 <b>홈 화면에 추가</b>를 누릅니다. 그다음 <b>새로 생긴 아이콘으로 열어서</b> 적기 시작하세요. 사파리에 적은 것은 아이콘으로 연 화면에 나오지 않을 수 있습니다.</li><li><b>안드로이드</b>: 크롬에서 위쪽의 <b>📲 앱 설치</b>를 누릅니다. 단추가 없으면 오른쪽 위 점 세 개를 누르고 <b>홈 화면에 추가</b>를 누릅니다.</li></ol><p>한 번 연 뒤에는 인터넷이 끊겨도 열립니다.</p>
+  <h3>꼭 알아두세요</h3><p>인터넷 사용 기록을 지우거나 기기를 바꾸면 적은 내용이 사라집니다. 가끔 <b>💾 내 기록 보관</b>에서 파일로 저장해 두세요.</p>
+</div></dialog>
+<dialog id="keepbox" aria-labelledby="keepTitle"><div class="in">
+  <div class="bar"><h2 id="keepTitle">💾 내 기록 보관</h2><button type="button" class="plain" data-close>닫기</button></div>
+  <p>적은 내용은 이 기기에만 있습니다. 파일로 저장해 두면 기기를 바꾸거나 내용이 지워져도 다시 불러올 수 있습니다.</p>
+  <div class="btns"><button type="button" class="primary" id="out">파일로 저장하기</button><button type="button" class="plain" id="in">저장한 파일 불러오기</button></div>
+  <input type="file" id="infile" accept=".txt,text/plain" hidden>
+  <p id="last" class="soft"></p>
+  <div id="ask" class="soft" hidden><p id="asktxt"></p><div class="btns" style="margin-top:10px"><button type="button" class="danger" id="askyes">불러온 내용으로 바꾸기</button><button type="button" class="plain" id="askno">취소</button></div></div>
+  <p class="err" id="inerr" role="alert" hidden></p>
+  <h3>여러 사람이 쓰는 컴퓨터인가요?</h3><p>다 쓴 뒤 파일로 저장하고, 이 기기에 남은 내용을 지우세요.</p>
+  <div><button type="button" class="plain del" id="wipe">이 기기의 내용 모두 지우기</button></div>
+</div></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<script>
+"use strict";
+(()=>{ // 오래된 브라우저에서는 빈 화면 대신 이유를 보여줍니다.
+  const w=document.getElementById("warn");
+  if(!("popover" in HTMLElement.prototype)){w.hidden=false;w.textContent="브라우저가 오래되어 쓸 수 없습니다. 크롬이나 사파리를 새 버전으로 바꾼 뒤 다시 열어주세요.";throw new Error("old browser")}
+const DREAM="이룸 리스트",KEY="iroom-list",BACK="iroom-list-saved";
+/*HELPERS*/
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+// 저장소: 이룸 IROOM에서는 Firebase에 저장하지만 여기서는 이 기기의 브라우저에 저장합니다.
+let timer,tab=DREAM,author=null,sel=null;
+const me="me",PEOPLE=[],fs=null,av=()=>null,render=()=>iroom.show(),subs=[];
+const obj=v=>v&&typeof v==="object"&&!Array.isArray(v);
+const load=()=>{const s=localStorage.getItem(KEY);return s?JSON.parse(s):{}};
+const merge=(a,b)=>{const o=obj(a)?{...a}:{};for(const[k,v]of Object.entries(b))o[k]=obj(v)?merge(o[k],v):v;return o};
+const doc=(_,c)=>c;
+let asked=false;
+async function setDoc(where,data){
+  if(where!=="saves")return;
+  localStorage.setItem(KEY,JSON.stringify(merge(load(),data)));
+  if(!asked){asked=true;navigator.storage?.persist?.().catch(()=>{})} // 브라우저가 마음대로 지우지 않게 부탁합니다.
+}
+function onSnapshot(_,ok,bad){const f=()=>{try{const v=load();ok({metadata:{fromCache:false},exists:()=>true,data:()=>v})}catch(e){bad(e)}};subs.push(f);f();return()=>{}}
+// 같은 기기에서 창을 두 개 열었을 때 서로 맞춥니다.
+addEventListener("storage",e=>{if(e.key===KEY||e.key===null)subs.forEach(f=>f())});
+/*CORE*/
+// 안내 띠: 카카오톡 안에서 열면 적은 내용이 카카오톡 안에만 남으므로 먼저 브라우저로 열게 합니다.
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),home=navigator.standalone||matchMedia("(display-mode:standalone)").matches;
+function warn(){
+  const w=$("#warn"),no=(k,...x)=>{let off=false;try{off=!!localStorage.getItem(k)}catch{}if(off)return;w.hidden=false;w.replaceChildren(...x,h("button",{type:"button",class:"plain",onclick:()=>{try{localStorage.setItem(k,"1")}catch{}w.hidden=true}},"닫기"))};
+  try{localStorage.setItem(KEY+"-test","1");localStorage.removeItem(KEY+"-test")}catch(e){console.error(e);w.hidden=false;return w.replaceChildren(h("p",{},h("b",{},"이 브라우저에서는 저장이 되지 않습니다. ")," 비공개 창이라면 보통 창으로 다시 열어주세요."))}
+  if(/KAKAOTALK/i.test(ua)){w.hidden=false;return w.replaceChildren(h("p",{},h("b",{},"적기 전에 인터넷 브라우저로 열어주세요.")," 여기에 적으면 카카오톡 안에만 남아 나중에 찾기 어렵습니다."),h("button",{type:"button",class:"primary",onclick:()=>{location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.href.split("#")[0])}},"브라우저로 열기"))}
+  if(/NAVER\(|Instagram|FBAN|FBAV|Line\//i.test(ua)){w.hidden=false;return w.replaceChildren(h("p",{},h("b",{},"적기 전에 인터넷 브라우저로 열어주세요.")," 이 화면의 메뉴에서 '다른 브라우저로 열기'를 누르세요. 여기에 적으면 이 앱 안에만 남습니다."))}
+  if(ios&&!home)no(KEY+"-ios",h("p",{},h("b",{},"아이폰은 홈 화면에 먼저 추가하세요.")," 공유 단추를 누르고 '홈 화면에 추가'를 누른 뒤, 새로 생긴 아이콘으로 열어서 적으면 내용이 더 안전하게 남습니다."));
+}
+warn();
+$("#how").onclick=()=>$("#howbox").showModal();
+// 보관: 파일로 저장하고 다시 불러옵니다.
+const some=v=>!!v&&((v.iroom?.rows||[]).some(r=>r.c.some(c=>c.t.trim()))||Object.values(v.plan||{}).some(y=>Object.values(y).some(c=>c.t.trim())));
+const num=v=>{const all=[...(v.iroom?.rows||[]).flatMap(r=>r.c),...Object.values(v.plan||{}).flatMap(y=>Object.values(y))];return all.flatMap(todos).length};
+function last(){let t=0;try{t=+localStorage.getItem(BACK)}catch{}$("#last").textContent=t?"마지막으로 파일에 저장한 날: "+new Date(t).toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric"}):"아직 파일로 저장한 적이 없습니다."}
+const ierr=t=>{$("#inerr").textContent=t||"";$("#inerr").hidden=!t};
+const flushAll=()=>Promise.all([iroom.flush(),plan.flush()]);
+let coming=null;
+$("#keep").onclick=()=>{ierr();coming=null;$("#ask").hidden=true;last();$("#keepbox").showModal()};
+$("#out").onclick=async()=>{
+  ierr();await flushAll();let v;try{v=load()}catch(e){console.error(e);return ierr("내용을 읽지 못했습니다.")}
+  if(!some(v))return ierr("아직 적은 내용이 없습니다.");
+  const d=new Date(),z=n=>String(n).padStart(2,"0"),name=`iroom-list-${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}.txt`,file=new File([JSON.stringify({app:"iroom-list",version:1,at:+d,iroom:v.iroom,plan:v.plan})],name,{type:"text/plain"});
+  const done=()=>{try{localStorage.setItem(BACK,+d)}catch{}last()};
+  if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[file]})){
+    try{await navigator.share({files:[file]});return done()}catch(e){if(e.name==="AbortError")return;console.error(e)}
+  }
+  const a=h("a",{href:URL.createObjectURL(file),download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);done();toast("파일로 저장했습니다. '다운로드' 폴더를 확인하세요.");
+};
+// 파일은 모양이 맞는지 하나씩 확인하고, 아는 것만 받아들입니다.
+const cellOf=c=>{if(!obj(c)||typeof c.t!=="string"||c.t.length>7000)throw new Error("cell");return pack(todos({t:c.t,d:!!c.d,k:typeof c.k==="string"?c.k:""}))};
+function check(x){
+  if(!obj(x)||x.app!=="iroom-list")throw new Error("app");const out={};
+  if(x.iroom!=null){const r=x.iroom;
+    if(r.v!==2||!Array.isArray(r.cols)||!r.cols.length||r.cols.length>12||!Array.isArray(r.rows)||!r.rows.length||r.rows.length>80||!Number.isInteger(r.g)||r.g<0||r.g>r.cols.length)throw new Error("sheet");
+    out.iroom={v:2,g:r.g,cols:r.cols.map(c=>String(c).slice(0,20)),rows:r.rows.map(w=>{if(!Number.isInteger(w.y)||w.y<1900||w.y>9999||!Array.isArray(w.c)||w.c.length!==r.cols.length)throw new Error("row");return{y:w.y,c:w.c.map(cellOf)}})}}
+  if(x.plan!=null){if(!obj(x.plan))throw new Error("plan");out.plan={};
+    for(const[y,m]of Object.entries(x.plan)){if(!/^\d{4}$/.test(y)||!obj(m))throw new Error("year");out.plan[y]={};for(const[k,c]of Object.entries(m)){if(!/^([1-9]|1[0-2])_[0-5]$/.test(k))throw new Error("week");out.plan[y][k]=cellOf(c)}}}
+  return out;
+}
+$("#in").onclick=()=>$("#infile").click();
+$("#infile").onchange=async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;ierr();$("#ask").hidden=true;coming=null;
+  try{if(f.size>5e6)throw new Error("size");coming=check(JSON.parse(await f.text()))}catch(x){console.error("file refused:",x.message);return ierr("이룸 리스트에서 저장한 파일이 아니거나 파일이 상했습니다. 지금 내용은 그대로 있습니다.")}
+  await flushAll();let now={};try{now=load()}catch{}
+  if(!some(now))return swap();
+  $("#asktxt").replaceChildren(h("b",{},"지금 이 기기에 적힌 할 일 "+num(now)+"개가 지워지고, 파일에 있는 "+num(coming)+"개로 바뀝니다.")," 지금 것도 필요하면 먼저 '파일로 저장하기'를 누르세요.");$("#ask").hidden=false;
+};
+async function swap(){await flushAll();try{localStorage.setItem(KEY,JSON.stringify(coming))}catch(e){console.error(e);return ierr("저장 공간이 모자라 불러오지 못했습니다.")}location.reload()}
+$("#askyes").onclick=swap;$("#askno").onclick=()=>{coming=null;$("#ask").hidden=true};
+twice($("#wipe"),"정말 지울까요? 한 번 더 누르세요",async()=>{await flushAll();localStorage.removeItem(KEY);localStorage.removeItem(BACK);location.reload()});
+iroom.watch();plan.watch();iroom.show();
+// 앱처럼 설치하기, 인터넷이 끊겨도 열리게 하기
+let inst=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();inst=e;$("#install").hidden=false});
+addEventListener("appinstalled",()=>{inst=null;$("#install").hidden=true;toast("설치했습니다. 홈 화면에서 여세요.")});
+$("#install").onclick=async()=>{if(!inst)return;const e=inst;inst=null;$("#install").hidden=true;e.prompt();await e.userChoice};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(e=>console.error("offline copy not ready",e.name));
+})();
+</script>
+</body>
+</html>
