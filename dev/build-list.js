@@ -17,8 +17,11 @@ let core=cut("// 저장된 칸을 할 일 목록으로","let bking=false");core=
 core=swap(core,"인터넷 연결을 확인한 뒤 한 글자 더 적어주세요.","기기의 저장 공간을 확인한 뒤 한 글자 더 적어주세요.",2);
 core=swap(core,"flush();e.preventDefault()","flush()",2); // 기기에는 바로 저장되므로 창을 닫을 때 묻지 않습니다.
 core=swap(core,"timer=setTimeout(flush,700)","timer=setTimeout(flush,250)",2);
+core=swap(core,'"🌟 "+(f?f.name+" 님의":"나의")+" 이룸 리스트"','"🌟 연도 리스트"'); // 앱 이름과 겹치지 않게 합니다.
+core=swap(core,'(f?f.name+" 님의":"나의")+" 이룸 리스트"','"나의 이룸리스트"');
+sec=swap(sec,"🌟 나의 이룸 리스트</h2>","🌟 연도 리스트</h2>");
 core=swap(core,'h("textarea",{rows:1,','h("textarea",{rows:1,autocomplete:"off",');
 let out=fs.readFileSync(__dirname+"/list.html","utf8");
 for(const[k,v]of Object.entries({CSS:css,SECTION:sec,BOXES:boxes,HELPERS:help,CORE:core}))out=out.split("/*"+k+"*/").length===2?out.replace("/*"+k+"*/",()=>v):(()=>{throw new Error(k)})();
 fs.mkdirSync(R+"/list",{recursive:true});fs.writeFileSync(R+"/list/index.html",out);
-fs.writeFileSync(R+"/list/app.webmanifest",JSON.stringify({name:"이룸 리스트",short_name:"이룸 리스트",lang:"ko",start_url:"./",scope:"./",display:"standalone",background_color:"#edf0f5",theme_color:"#edf0f5",icons:[{src:"logo-192.png",sizes:"192x192",type:"image/png"},{src:"logo-512.png",sizes:"512x512",type:"image/png"}]},null,1));
+fs.writeFileSync(R+"/list/app.webmanifest",JSON.stringify({name:"나의 이룸리스트",short_name:"나의 이룸리스트",lang:"ko",start_url:"./",scope:"./",display:"standalone",background_color:"#edf0f5",theme_color:"#edf0f5",icons:[{src:"logo-192.png",sizes:"192x192",type:"image/png"},{src:"logo-512.png",sizes:"512x512",type:"image/png"}]},null,1));

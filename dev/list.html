@@ -7,18 +7,18 @@
 <!-- connect-src 'none': 적은 내용을 인터넷으로 보낼 수 없게 막습니다. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
-<title>이룸 리스트</title>
+<title>나의 이룸리스트</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo-192.png">
 <link rel="manifest" href="app.webmanifest">
-<meta name="apple-mobile-web-app-title" content="이룸 리스트">
+<meta name="apple-mobile-web-app-title" content="나의 이룸리스트">
 <meta name="theme-color" content="#edf0f5">
 <meta name="description" content="이루고 싶은 것을 적고, 이번 주에 실천합니다. 가입 없이 바로 쓰는 나만의 계획 노트.">
-<meta property="og:title" content="이룸 리스트">
+<meta property="og:title" content="나의 이룸리스트">
 <meta property="og:description" content="이루고 싶은 것을 적고, 이번 주에 실천합니다. 가입 없이 바로 쓰는 나만의 계획 노트.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://klpboss100.github.io/myinfo/list/">
-<meta property="og:image" content="https://klpboss100.github.io/myinfo/list/logo-share.png">
+<meta property="og:image" content="https://klpboss100.github.io/myinfo/list/logo-share2.png">
 <link rel="stylesheet" href="../lib/font/font.css">
 <style>
 /*CSS*/
@@ -33,7 +33,7 @@
 </head>
 <body>
 <div class="col">
-  <div class="top"><h1 class="logo"><img src="logo.svg" alt="" width="64" height="64"><span><b>이룸 <i>리스트</i></b><small>기록하고, 매일 보고, 믿고, 실천하기</small></span></h1>
+  <div class="top"><h1 class="logo"><img src="logo.svg" alt="" width="64" height="64"><span><b>나의 <i>이룸리스트</i></b><small>기록하고, 매일 보고, 믿고, 실천하기</small></span></h1>
     <div><button type="button" class="primary" id="install" hidden>📲 앱 설치</button><button type="button" class="plain" id="lock">🔒 비밀번호 걸기</button><button type="button" class="plain" id="keep">💾 내 기록 보관</button><button type="button" class="plain" id="how">❓ 사용 방법</button></div></div>
   <div id="warn" role="status" hidden></div>
   <form class="in" id="gate" hidden novalidate>
@@ -171,7 +171,7 @@ function check(x){
 $("#in").onclick=()=>$("#infile").click();
 $("#infile").onchange=async e=>{
   const f=e.target.files[0];e.target.value="";if(!f)return;ierr();$("#ask").hidden=$("#fask").hidden=true;coming=filed=null;
-  try{if(f.size>5e6)throw new Error("size");const x=JSON.parse(await f.text());if(x?.app==="iroom-list"&&x.lock){if(!goodLock(x.lock))throw new Error("lock");filed=x.lock;$("#fpw").value="";$("#fask").hidden=false;$("#fpw").focus();return}coming=check(x)}catch(x){console.error("file refused:",x.message);return ierr("이룸 리스트에서 저장한 파일이 아니거나 파일이 상했습니다. 지금 내용은 그대로 있습니다.")}
+  try{if(f.size>5e6)throw new Error("size");const x=JSON.parse(await f.text());if(x?.app==="iroom-list"&&x.lock){if(!goodLock(x.lock))throw new Error("lock");filed=x.lock;$("#fpw").value="";$("#fask").hidden=false;$("#fpw").focus();return}coming=check(x)}catch(x){console.error("file refused:",x.message);return ierr("나의 이룸리스트에서 저장한 파일이 아니거나 파일이 상했습니다. 지금 내용은 그대로 있습니다.")}
   return offer();
 };
 $("#fpw").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)$("#fgo").click()};

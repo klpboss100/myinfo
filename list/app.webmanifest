@@ -1,6 +1,6 @@
 {
- "name": "이룸 리스트",
- "short_name": "이룸 리스트",
+ "name": "나의 이룸리스트",
+ "short_name": "나의 이룸리스트",
  "lang": "ko",
  "start_url": "./",
  "scope": "./",
