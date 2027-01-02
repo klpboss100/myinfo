@@ -11,7 +11,7 @@ const shot=(p,n)=>O?p.screenshot({path:P.join(O,n+'.png')}):0;
  ok('opens without login',await A.isVisible('#irMine')&&await cell(A,'0,0').count()===1);ok('no warning on desktop',!await A.isVisible('#warn'));await shot(A,'l-empty');
  ok('no words about friends',!/친구|회원|로그인/.test(await A.evaluate(()=>document.querySelector('.col').innerText)));
  await cell(A,'0,0').fill('제주 한 달 살기');await cell(A,'0,1').fill('매일 30분 걷기\n책 읽기');await A.locator('[data-at="0,0"] input').check();await A.waitForTimeout(900);
- ok('year list kept in browser',(await store(A)).iroom.rows[0].c[0].t==='제주 한 달 살기'&&(await store(A)).iroom.rows[0].c[1].k==='00');ok('says saved',(await A.innerText('#irSave'))==='저장했습니다');ok('progress',/이룬 것 1/.test(await A.innerText('#irText')));await shot(A,'l-year');
+ ok('year list kept in browser',(await store(A)).iroom.rows[0].c[0].t==='제주 한 달 살기'&&(await store(A)).iroom.rows[0].c[1].k==='00');ok('says saved',(await A.innerText('#irSave'))==='저장했습니다');ok('vow',await A.evaluate(()=>{const v=document.querySelector('.vow');return /100% 이루어진다/.test(v.textContent)&&+getComputedStyle(v).fontWeight>=700}));ok('progress',/이룬 것 1/.test(await A.innerText('#irText')));await shot(A,'l-year');
  await A.click('[data-pane=plan]');await A.locator('[data-pl="1_0"] textarea').fill('여행비 모으기');await A.locator('[data-pl="1_2"] textarea').fill('항공권 알아보기');ok('plan shows year goals',/제주 한 달 살기/.test(await A.innerText('#plGoal')));await shot(A,'l-plan');
  await A.reload(); // 0.7초를 기다리지 않고 바로 새로고침해도 남아야 합니다.
  ok('year after reload',await cell(A,'0,0').inputValue()==='제주 한 달 살기');await A.click('[data-pane=plan]');ok('plan after quick reload',await A.locator('[data-pl="1_2"] textarea').inputValue()==='항공권 알아보기');
