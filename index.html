@@ -296,7 +296,7 @@ label small{font-weight:400;color:var(--sub);font-size:12.5px}
     <div id="irWho" role="group" aria-label="누구의 이룸 리스트를 볼까요"></div>
     <div id="irView" hidden></div>
     <div class="sheet" id="irMine"><table><thead></thead><tbody></tbody></table></div>
-    <div class="irb"><button type="button" class="primary" id="irRow">+ 연도 추가</button><button type="button" class="plain" id="irCol">+ 칸 추가</button><button type="button" class="plain" id="irEx" hidden>🧹 예시 지우기</button><span id="irSave" role="status"></span></div>
+    <div class="irb"><button type="button" class="primary" id="irRow">+ 연도 추가</button><button type="button" class="plain" id="irCol">+ 칸 추가</button><button type="button" class="plain" id="irName" hidden>✏️ 칸 이름을 개인·가족·그외이룸으로</button><button type="button" class="plain" id="irEx" hidden>🧹 예시 지우기</button><span id="irSave" role="status"></span></div>
     <p class="desc" id="irNote" hidden>친구들도 이 표를 볼 수 있습니다. 고치는 것은 나만 할 수 있습니다.</p>
   </section>
   <p style="margin-top:20px"><button class="plain" id="more" hidden>더 오래된 글 불러오기</button></p>
@@ -998,11 +998,12 @@ const EX="예시) ",SAMPLE=[["매일 30분 걷기","책 12권 읽기"],["부모�
 const el=(t,c,p)=>Object.assign(document.createElement(t),{className:c||""},p||{});
 const cell=()=>({t:"",d:false}),fresh=()=>sample({v:2,g:1,cols:[...NAMES,GOAL],rows:Array.from({length:7},(_,i)=>({y:FIRST+i,c:Array.from({length:4},cell)}))});
 function sample(x){const r=x.rows.find(r=>r.y===FIRST);if(r&&!x.s&&!filled(x))NAMES.forEach((n,i)=>{const j=x.cols.indexOf(n);if(j>=0)r.c[j]=pack(SAMPLE[i].map(t=>({t:EX+t,d:false})))});return x}
-const rename=x=>{x.cols=x.cols.map(n=>NAMES[["이룸 1","이룸 2","이룸 3"].indexOf(n)]||n);return x};
+const OLD=["이룸 1","이룸 2","이룸 3"],rename=x=>{x.cols=x.cols.map(n=>NAMES[OLD.indexOf(n)]||n);return x};
 // g: 오른쪽 끝에 있는 목표 칸의 수
 const goalAt=j=>j-(D.cols.length-D.g);
 // 예전 모양의 표를 새 모양으로 바꿉니다. 내용이 적힌 칸과 줄은 그대로 둡니다.
-const upgrade=x=>rename(upgrade2(x));
+// 사용자가 만든 표는 칸 이름까지 그대로 둡니다. 이름은 단추를 눌렀을 때만 바꿉니다.
+const upgrade=x=>{x=upgrade2(x);return x.s||filled(x)?x:rename(x)};
 function upgrade2(x){
   x=JSON.parse(JSON.stringify(x)); if(x.v===2)return x;
   x.v=2;
@@ -1021,7 +1022,7 @@ const filled=x=>x.rows.some(r=>r.c.some(c=>c.t.trim()));
 const say=t=>$("#irSave").textContent=t;
 const norm=x=>x&&JSON.stringify([x.g,x.cols,x.rows.map(r=>[r.y,r.c.map(c=>{const p=pack(todos(c));return[p.t,p.k]})])]);
 const fit=()=>T.querySelectorAll("textarea").forEach(growBox);
-function count(x=D){if(x===D&&view)return;const a=x.rows.flatMap(r=>r.c.slice(0,x.cols.length-x.g)).flatMap(todos),d=a.filter(c=>c.d).length;$("#irText").replaceChildren("이룬 것 ",el("b","",{textContent:d})," / 적은 것 "+a.length);$("#irBar").style.width=(a.length?d/a.length*100:0)+"%";if(x===D)$("#irEx").hidden=!a.some(c=>c.t.startsWith(EX))}
+function count(x=D){if(x===D&&view)return;const a=x.rows.flatMap(r=>r.c.slice(0,x.cols.length-x.g)).flatMap(todos),d=a.filter(c=>c.d).length;$("#irText").replaceChildren("이룬 것 ",el("b","",{textContent:d})," / 적은 것 "+a.length);$("#irBar").style.width=(a.length?d/a.length*100:0)+"%";if(x===D){$("#irName").hidden=!x.cols.some(n=>OLD.includes(n));$("#irEx").hidden=!a.some(c=>c.t.startsWith(EX))}}
 function save(){D.s=1;dirty=true;say("저장하는 중입니다");count();clearTimeout(timer);timer=setTimeout(flush,700)}
 async function flush(){
   clearTimeout(timer);if(!dirty||!D||!who)return;dirty=false;
@@ -1107,6 +1108,7 @@ function draw(focus){
 function addRow(){D.rows.push({y:Math.max(...D.rows.map(r=>r.y))+1,c:D.cols.map(cell)})}
 function addCol(){const k=D.cols.length-D.g;D.cols.splice(k,0,"이룸 "+(k+1));D.rows.forEach(r=>r.c.splice(k,0,cell()))}
 $("#irRow").onclick=()=>{if(!D||D.rows.length>=80)return;addRow();save();draw([D.rows.length-1,0])};
+$("#irName").onclick=()=>{if(!D)return;rename(D);save();draw()};
 $("#irEx").onclick=()=>{if(!D)return;D.rows.forEach(r=>r.c.forEach(c=>{const a=todos(c),b=a.filter(x=>!x.t.startsWith(EX));if(b.length<a.length)Object.assign(c,pack(b))}));save();draw([0,0])};
 $("#irCol").onclick=()=>{if(!D||D.cols.length>=12)return;addCol();save();draw([0,D.cols.length-D.g-1])};
 document.querySelectorAll("#irTabs button").forEach(b=>b.onclick=()=>{pane=b.dataset.pane;show();if(pane==="plan")plan.now(false)});
