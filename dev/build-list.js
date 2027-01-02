@@ -21,4 +21,4 @@ core=swap(core,'h("textarea",{rows:1,','h("textarea",{rows:1,autocomplete:"off",
 let out=fs.readFileSync(__dirname+"/list.html","utf8");
 for(const[k,v]of Object.entries({CSS:css,SECTION:sec,BOXES:boxes,HELPERS:help,CORE:core}))out=out.split("/*"+k+"*/").length===2?out.replace("/*"+k+"*/",()=>v):(()=>{throw new Error(k)})();
 fs.mkdirSync(R+"/list",{recursive:true});fs.writeFileSync(R+"/list/index.html",out);
-fs.writeFileSync(R+"/list/app.webmanifest",JSON.stringify({name:"이룸 리스트",short_name:"이룸 리스트",lang:"ko",start_url:"./",scope:"./",display:"standalone",background_color:"#edf0f5",theme_color:"#edf0f5",icons:[{src:"icon-192.png",sizes:"192x192",type:"image/png"},{src:"icon-512.png",sizes:"512x512",type:"image/png"}]},null,1));
+fs.writeFileSync(R+"/list/app.webmanifest",JSON.stringify({name:"이룸 리스트",short_name:"이룸 리스트",lang:"ko",start_url:"./",scope:"./",display:"standalone",background_color:"#edf0f5",theme_color:"#edf0f5",icons:[{src:"logo-192.png",sizes:"192x192",type:"image/png"},{src:"logo-512.png",sizes:"512x512",type:"image/png"}]},null,1));
